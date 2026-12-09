@@ -27,21 +27,31 @@
 <link rel="preload" as="image" fetchpriority="high" media="not ((min-width: 35rem) and (min-aspect-ratio: 5/4))" imagesrcset="img/hero-a-tall-720.webp 720w, img/hero-a-tall-1080.webp 1080w" imagesizes="100vw">
 <script>document.documentElement.className='js'</script>
 <style>
+/* Hallmark · shape: Photographic · genre: editorial · theme: brand · redesign: full · job: request a call
+ * paper: oklch(0.995 0.004 160) · accent: oklch(0.275 0.05 160) · display: Cabin · body: Cabin · hero: poster · nav: overlay bar, logo left, three links and one action right · footer: green mast, logo beside the contacts, legal line under · signature: the McLaren at night, full bleed, settling as the heading rises
+ * axes: white/Cabin/racing green · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V4 · weakest: E, the car photos are stand-ins until Dan sends his own jobs, so each card names the type of car, never a sale */
+/* Hallmark · waive 59 · facts band directly under the hero · it is a stone strip against the dark photo, so the colour change is the seam and the band keeps its own 48px padding */
 @font-face{font-family:'Cabin';src:url('fonts/Cabin.woff2') format('woff2');font-weight:400 700;font-stretch:75% 100%;font-display:swap}
 :root{
---white:#fff;--stone:#F4F2EC;--ink:#111513;--green:#0D2F1F;--green-hover:#153D2A;--mid:#4A504C;--err:#9B1C1C;
+--white:oklch(99.5% .004 160);--stone:#F4F2EC;--ink:#111513;--green:#0D2F1F;--green-hover:#153D2A;--mid:#4A504C;--err:#9B1C1C;--pale:#D5D8CC;
 --line:rgb(17 21 19 / .14);--field:rgb(17 21 19 / .6);
+--shade-1:rgb(17 21 19 / .35);--shade-2:rgb(17 21 19 / .62);--shade-3:rgb(17 21 19 / .85);
+--rule-on-green:rgb(255 255 255 / .2);--rule-on-photo:rgb(255 255 255 / .55);
+--font:'Cabin',-apple-system,'Helvetica Neue',Arial,sans-serif;
 --fs-small:1rem;--fs-body:1.125rem;--fs-lead:clamp(1.25rem,1.15rem + .5vw,1.5rem);--fs-h3:1.5rem;
---fs-h2:clamp(1.75rem,1.3rem + 2.2vw,2.75rem);--fs-h1:clamp(2.25rem,1.25rem + 5vw,4.25rem);--fs-fig:clamp(1.5rem,1.2rem + 1.4vw,2.25rem);
+--fs-h2:clamp(1.75rem,1.3rem + 2.2vw,2.75rem);--fs-h1:clamp(2.5rem,1.4rem + 5vw,4.75rem);--fs-big:clamp(2.5rem,1.9rem + 2.6vw,4rem);--fs-fact:clamp(2rem,.6rem + 2.8vw,3.5rem);
+--ease:cubic-bezier(.1,0,0,1);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--white);color:var(--ink);font-family:'Cabin',-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:var(--fs-body);font-size-adjust:from-font;line-height:1.6}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-synthesis:none}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--font);font-size:var(--fs-body);font-size-adjust:from-font;line-height:1.6}
 img{display:block;max-inline-size:100%;block-size:auto}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
 ul,ol{padding:0;list-style:none}
-h1,h2,h3{font-weight:600;letter-spacing:-.012em;text-wrap:balance}
-h1{font-size:var(--fs-h1);line-height:1.05}
+h1,h2,h3{font-weight:600;letter-spacing:-.012em;text-wrap:balance;overflow-wrap:break-word;min-inline-size:0}
+h1{font-size:var(--fs-h1);line-height:1.02}
 h2{font-size:var(--fs-h2);line-height:1.1}
 h3{font-size:var(--fs-h3);line-height:1.35}
 p,li,dd{text-wrap:pretty}
@@ -57,150 +67,174 @@ a:hover{color:var(--ink)}
 .vh{position:absolute;inline-size:1px;block-size:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:absolute;inset-inline-start:1rem;inset-block-start:-6rem;background:var(--white);padding:.5rem 1rem;z-index:5}
 .skip:focus{inset-block-start:1rem}
+@media (min-width:60rem){.wrap{inline-size:min(75rem, 100% - 4rem)}}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-block-size:3rem;padding-inline:2rem;border-radius:4px;border:1.5px solid var(--green);font:inherit;font-weight:600;line-height:1.35;text-decoration:none;cursor:pointer;transition:background-color .15s ease-out,color .15s ease-out,border-color .15s ease-out}
 .btn-solid{background:var(--green);color:var(--white)}
 .btn-solid:hover{background:var(--green-hover);border-color:var(--green-hover);color:var(--white)}
 .btn-line{background:transparent;color:var(--green)}
 .btn-line:hover{background:var(--stone);color:var(--green)}
+.btn:active{transform:translateY(1px)}
 .btn[disabled]{background:var(--mid);border-color:var(--mid);cursor:progress}
 .stage{position:relative}
 .site-head{position:absolute;inset-block-start:0;inset-inline:0;z-index:2}
-.head-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-block-size:6rem}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1rem}
 .brand{display:block;flex:none}
-.brand img{block-size:5rem;inline-size:auto}
+.brand img{block-size:4.5rem;inline-size:auto}
 .nav{display:none}
 .nav a{color:var(--white);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-block-size:3rem}
-.nav a:hover{text-decoration:underline}
+.nav a:hover{color:var(--white);text-decoration:underline}
 .head-in .btn{padding-inline:1rem;min-block-size:2.75rem}
-.site-head .btn-line,.hero .btn-line{border-color:var(--white);color:var(--white)}
-.site-head .btn-line{background:rgb(17 21 19 / .65)}
-.site-head .btn-line:hover,.hero .btn-line:hover{background:var(--white);border-color:var(--white);color:var(--ink)}
+.site-head .btn-line{border-color:var(--white);color:var(--white);background:var(--shade-2)}
+.site-head .btn-line:hover{background:var(--white);border-color:var(--white);color:var(--ink)}
 .site-head :focus-visible,.hero :focus-visible{outline-color:var(--white)}
-@media (max-width:22.4rem){.brand img{block-size:4rem}.head-in .btn{padding-inline:.75rem;font-size:1rem}}
+@media (max-width:22.4rem){.brand img{block-size:3.75rem}.head-in .btn{padding-inline:.75rem;font-size:1rem}}
 @media (min-width:60rem){
+.head-in{gap:2rem;padding-block:2.5rem 1.5rem}
 .nav{display:flex;gap:2rem;margin-inline-start:auto}
-.head-in{min-block-size:7rem;gap:2rem}
-.brand img{block-size:6rem}
+.brand img{block-size:5.5rem}
 .head-in .btn{padding-inline:2rem;min-block-size:3rem}
 }
-.hero{
---hero-h:100svh;
---box:clamp(calc((4.5rem + 38vw) / .64),calc((var(--hero-h) - 25rem) / .64),109.26vw);
---cap:calc(var(--box) * .76 + 21.5rem);
---fade:linear-gradient(to bottom,rgb(17 21 19 / .6) 0,rgb(17 21 19 / 0) 26%,rgb(17 21 19 / 0) 50%,rgb(17 21 19 / .62) 68%,rgb(17 21 19 / .92) 84%,var(--ink) 100%);
-position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(1rem,1fr) minmax(0,75rem) minmax(1rem,1fr);align-content:end;min-block-size:min(var(--hero-h),calc(var(--cap) + max(0px,(var(--cap) - var(--hero-h) + 3rem) * 999)));background:var(--ink);color:var(--white)}
-.hero-media{position:absolute;z-index:-1;inset-block-start:0;inset-inline:0;block-size:var(--box);overflow:hidden}
-.hero-media img{position:absolute;inset:0;inline-size:100%;block-size:100%;max-inline-size:none;object-fit:cover;object-position:50% 64%}
-.hero-media::after{content:"";position:absolute;inset:0;background:var(--fade)}
-.hero-text{grid-column:2;padding-block:calc(var(--box) * .64 + 1rem) 2rem}
-.hero-text .lead{margin-block-start:1rem;max-inline-size:34ch}
-.hero-acts{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-block-start:2rem}
-.hero-acts .btn{padding-inline:1.5rem}
+.hero{position:relative;isolation:isolate;display:grid;background:var(--ink);color:var(--white)}
+.hero-media{position:relative;z-index:-1;block-size:clamp(16rem,100svh - 22rem,92vw);overflow:hidden}
+.hero-media img{position:absolute;inset:0;inline-size:100%;block-size:100%;max-inline-size:none;object-fit:cover;object-position:50% 30%}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,var(--shade-2),transparent 30%,transparent 50%,var(--ink))}
+.hero-text{padding-block:0 2rem;margin-block-start:-3rem}
+@media (min-width:35rem){.hero-text{margin-block-start:-6rem}}
+.hero-text .lead{margin-block-start:1rem;max-inline-size:30ch;text-wrap:balance}
+.hero-acts{display:flex;flex-wrap:wrap;align-items:center;column-gap:1.5rem;row-gap:.5rem;margin-block-start:1.5rem}
 .hero .btn-solid{background:var(--white);border-color:var(--white);color:var(--ink)}
 .hero .btn-solid:hover{background:var(--stone);border-color:var(--stone);color:var(--ink)}
-.hero-ring{margin-block-start:1rem}
-.hero-ring a{color:var(--white);font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;min-block-size:2.75rem}
-.hero-ring a:hover{color:var(--white);text-decoration-thickness:2.5px}
-@media (max-width:22.4rem){.hero-acts{gap:.5rem}.hero-acts .btn{padding-inline:.75rem;font-size:1rem}.hero-text .lead{font-size:var(--fs-body)}}
+.hero-ring{color:var(--white);font-weight:600;display:inline-flex;align-items:center;min-block-size:2.75rem}
+.hero-ring:hover{color:var(--white);text-decoration-thickness:2.5px}
+@media (max-width:22.4rem){.hero-text .lead{font-size:var(--fs-body)}}
 @media (min-width:35rem) and (min-aspect-ratio:5/4){
-.hero{min-block-size:var(--hero-h);--fade:linear-gradient(to bottom,rgb(17 21 19 / .72),rgb(17 21 19 / 0) 30%),linear-gradient(to top,rgb(17 21 19 / .5),rgb(17 21 19 / 0) 55%),linear-gradient(to right,rgb(17 21 19 / .5),rgb(17 21 19 / 0) 50%)}
-.hero-media{block-size:auto;inset-block-end:0}
+.hero{min-block-size:100svh;align-content:end}
+.hero-media{position:absolute;inset:0;block-size:auto}
 .hero-media img{object-position:85% 25%}
-.hero-text{padding-block:9rem 3rem}
-.hero h1{max-inline-size:13ch}
-.hero-acts .btn{padding-inline:2rem}
+.hero-media::after{background:linear-gradient(to bottom,var(--shade-3),transparent 30%),radial-gradient(ellipse 62% 70% at 0% 100%,var(--shade-3),var(--shade-1) 55%,transparent 80%)}
+.hero-text{margin-block-start:0;padding-block:10rem 4rem}
+.hero h1{max-inline-size:12ch}
 }
 @media (min-width:35rem) and (min-aspect-ratio:5/4) and (max-height:32rem){
-.head-in{min-block-size:5rem}
-.brand img{block-size:4rem}
+.head-in{padding-block:.5rem}
+.brand img{block-size:3.75rem}
 .hero-text{padding-block:6rem 1rem}
 .hero h1{font-size:var(--fs-h2);max-inline-size:none}
-.hero-text .lead{font-size:var(--fs-body);max-inline-size:44ch}
-.hero-acts{margin-block-start:1.5rem}
-.hero-ring{margin-block-start:.5rem}
+.hero-text .lead{font-size:var(--fs-body);max-inline-size:44ch;margin-block-start:.5rem}
+.hero-acts{margin-block-start:1rem}
 }
-.tag{position:absolute;inset-block-end:.5rem;inset-inline-start:.5rem;background:var(--white);color:var(--ink);padding:.25rem .5rem;border-radius:2px;font-size:var(--fs-small);line-height:1.5}
 .mw{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .14em;margin:0 -.04em -.14em}
 .mi{display:inline-block}
 @keyframes rise{from{transform:translateY(110%)}to{transform:none}}
 @keyframes settle{from{transform:scale(1.06)}to{transform:none}}
-@keyframes draw{from{transform:scaleX(0)}to{transform:none}}
+@keyframes lift{from{opacity:.001;transform:translateY(2rem)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:no-preference){
 html{scroll-behavior:smooth}
-.hero h1 .mi{animation:rise .85s cubic-bezier(.1,0,0,1) both;animation-delay:calc(var(--i) * 45ms)}
-.hero-media img{animation:settle 1.2s cubic-bezier(.1,0,0,1) both}
+.hero h1 .mi{animation:rise .85s var(--ease) both;animation-delay:calc(var(--i) * 45ms)}
+.hero-media img{animation:settle 1.4s var(--ease) both}
 }
-h2.cl::after{content:"";display:block;inline-size:4rem;block-size:3px;background:var(--green);margin-block-start:1rem;transform-origin:left}
-@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){h2.cl::after{animation:draw linear both;animation-timeline:view();animation-range:entry 20% cover 30%}}}
-.facts{background:var(--stone);border-block-end:1px solid var(--line)}
-.facts-grid{display:grid;gap:1px;background:var(--line)}
-.fact{background:var(--stone);padding-block:2rem}
-.fact b{display:block;font-size:var(--fs-fig);font-weight:600;line-height:1.15;letter-spacing:-.012em}
-.fact span{display:block;margin-block-start:.5rem;color:var(--mid);max-inline-size:26ch}
-@media (min-width:40rem) and (max-width:59.99rem){.facts-grid{grid-template-columns:1fr 1fr}.fact:nth-child(odd){padding-inline-end:2rem}.fact:nth-child(even){padding-inline-start:2rem}}
-@media (min-width:60rem){.facts-grid{grid-template-columns:repeat(4,1fr)}.fact{padding-inline-end:2rem}.fact + .fact{padding-inline-start:2rem}}
-.doc{padding-block:4rem}
-.doc + .doc{border-block-start:1px solid var(--line)}
-.doc-stone{background:var(--stone)}
-.doc-stone,.doc-stone + .doc{border-block-start:0}
-.doc h2 + .lead{margin-block-start:1rem}
-@media (min-width:60rem){.wrap{inline-size:min(75rem, 100% - 4rem)}.doc{padding-block:6rem}}
-.range-head h2{max-inline-size:20ch}
-.range-head .lead{max-inline-size:34ch}
-.mosaic{display:grid;gap:1rem;margin-block-start:2rem}
-.mosaic figure{position:relative}
-.mosaic img{inline-size:100%;block-size:100%;object-fit:cover;border-radius:4px}
-.m-tall img{aspect-ratio:4 / 5}
-.m-wide img{aspect-ratio:11 / 5}
-.range-note{margin-block-start:1rem}
-.range-note a{font-weight:600;white-space:nowrap}
+.cars h2.cl::after{content:"";display:block;inline-size:4rem;block-size:3px;background:var(--green);margin-block-start:1rem;transform-origin:left}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+.lift{animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+}}
+.facts{background:var(--stone)}
+.facts-grid{display:grid}
+.fact{padding-block:1.25rem}
+.fact + .fact{border-block-start:1px solid var(--line)}
+.fact b{display:block;white-space:nowrap;font-size:var(--fs-fact);font-weight:600;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fact > span{display:block;margin-block-start:.5rem;color:var(--mid);text-wrap:balance}
+@media (min-width:48rem){
+.facts-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr)}
+.fact{padding-block:3rem;padding-inline:2rem}
+.fact:first-child{padding-inline-start:0}
+.fact + .fact{border-block-start:0;border-inline-start:1px solid var(--line)}
+}
+.sec{padding-block:4rem}
+.sec-head .lead{margin-block-start:1rem;max-inline-size:40ch}
+@media (min-width:60rem){.sec{padding-block:6rem}}
+.cars-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1.5rem}
+.cars-head h2{max-inline-size:18ch}
+.rail-nav{display:flex;gap:.5rem}
+.no-js .rail-nav{display:none}
+.arrow{display:grid;place-items:center;inline-size:3rem;block-size:3rem;padding:0;border-radius:50%;border:1.5px solid var(--green);background:var(--white);color:var(--green);cursor:pointer;transition:background-color .15s ease-out,color .15s ease-out,opacity .15s ease-out}
+.arrow svg{inline-size:1.25rem;block-size:1.25rem}
+.arrow:hover{background:var(--green);color:var(--white)}
+.arrow[disabled]{cursor:not-allowed;background:var(--stone);color:var(--mid);border-color:var(--line)}
+.rail{--gut:calc((100% - min(75rem, 100% - 2rem)) / 2);--h:22rem;margin-block-start:2rem;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);padding-block-end:1rem}
+.js .rail{scrollbar-width:none}
+.js .rail::-webkit-scrollbar{display:none}
+.rail:focus-visible{outline-offset:-3px}
+.rail-list{display:flex;gap:1rem;inline-size:max-content;padding-inline:var(--gut)}
+.card{position:relative;flex:none;block-size:var(--h);inline-size:calc(var(--h) * .8);overflow:hidden;border-radius:4px;background:var(--ink);color:var(--white);scroll-snap-align:start}
+.card-wide{inline-size:calc(var(--h) * 1.6)}
+.card img{position:absolute;inset:0;inline-size:100%;block-size:100%;max-inline-size:none;object-fit:cover}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--shade-3),var(--shade-1) 30%,transparent 55%)}
+.card-txt{position:absolute;z-index:1;inset-inline:1.5rem;inset-block-end:1.5rem}
+.card-tag{display:inline-block;padding:.25rem .75rem;border:1px solid var(--rule-on-photo);border-radius:2rem;font-size:var(--fs-small);line-height:1.5}
+.card-spec{margin-block-start:.75rem;font-size:var(--fs-h3);font-weight:600;line-height:1.25}
+.card-ask{display:grid;align-content:end;gap:1rem;padding:1.5rem;background:var(--green);color:var(--white)}
+.card-ask::after{content:none}
+.card-ask p{font-size:var(--fs-h2);font-weight:600;line-height:1.1;letter-spacing:-.012em}
+.card-ask a{color:var(--white);font-weight:600;display:inline-flex;align-items:center;min-block-size:2.75rem;justify-self:start}
+.card-ask a:hover{color:var(--pale)}
+.card-ask :focus-visible{outline-color:var(--white)}
+.rail-note{margin-block-start:1rem}
+@media (max-width:34.99rem){.card-txt{inset-inline:1rem;inset-block-end:1rem}.card-spec{margin-block-start:.5rem;font-size:var(--fs-lead);line-height:1.3}}
+@media (max-width:34.99rem){.rail{--h:20rem}.card{inline-size:calc(var(--h) * .75)}.card-wide{inline-size:calc(100vi - 3rem)}}
+@media (min-width:60rem){.rail{--gut:calc((100% - min(75rem, 100% - 4rem)) / 2);--h:28rem}}
+.how{background:var(--green);color:var(--white)}
+.steps{display:grid;gap:2rem;margin-block-start:3rem}
+.steps li{display:grid;grid-template-columns:3.5rem minmax(0,1fr);column-gap:1rem;padding-block-start:1.5rem;border-block-start:1px solid var(--rule-on-green);align-content:start}
+.step-n{grid-row:1 / 3;font-size:var(--fs-h2);font-weight:600;line-height:1;letter-spacing:-.02em;color:var(--pale);font-variant-numeric:tabular-nums}
+.steps p{margin-block-start:.5rem;color:var(--pale);max-inline-size:28ch}
 @media (min-width:40rem){
-.mosaic{grid-template-columns:5fr 7fr;grid-template-rows:1fr 1fr}
-.m-tall{grid-row:1 / 3}
-.m-wide{min-block-size:0}
-.m-wide img{position:absolute;inset:0;aspect-ratio:auto}
+.steps{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem;row-gap:3rem}
+.steps li{grid-template-columns:minmax(0,1fr)}
+.step-n{grid-row:auto;font-size:var(--fs-big);margin-block-end:1.5rem}
 }
-.feat{display:grid}
-.feat-photo{position:relative;order:-1}
-.feat-photo img{inline-size:100%;aspect-ratio:4 / 3;object-fit:cover;object-position:50% 58%;border-radius:4px 4px 0 0}
-.feat-words{background:var(--stone);padding:2rem 1rem;border-radius:0 0 4px 4px}
-.steps{counter-reset:step;margin-block:2rem 1rem;border-block-start:1px solid var(--line)}
-.steps li{counter-increment:step;display:grid;grid-template-columns:2rem 1fr;column-gap:.5rem;padding-block:1rem;border-block-end:1px solid var(--line)}
-.steps li::before{content:counter(step);font-size:var(--fs-h3);font-weight:600;line-height:1.35;color:var(--green)}
-.steps p{grid-column:2;color:var(--mid)}
-.feat-words .fee{max-inline-size:34ch}
-.feat-words .go{display:inline-flex;align-items:center;min-block-size:3rem;font-weight:600}
-@media (min-width:40rem){.feat-photo img{aspect-ratio:16 / 9}.feat-words{padding:2rem}}
-@media (min-width:75rem){
-.feat{grid-template-columns:5fr 7fr}
-.feat-photo{order:0}
-.feat-photo img{position:absolute;inset:0;block-size:100%;aspect-ratio:auto;border-radius:0 4px 4px 0}
-.feat-words{border-radius:4px 0 0 4px}
+@media (min-width:60rem){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:22.4rem){.steps li{grid-template-columns:2.5rem minmax(0,1fr);column-gap:.75rem}}
+.about-in{display:grid}
+.about-photo img{inline-size:100%;aspect-ratio:4 / 5;object-fit:cover;object-position:50% 30%;border-radius:4px 4px 0 0}
+.about-words{background:var(--stone);padding:2rem 1rem;border-radius:0 0 4px 4px}
+.about-words p{max-inline-size:52ch}
+.about-words h2 + p{margin-block-start:1.5rem}
+.about-words p + p{margin-block-start:1rem}
+.about-facts{display:grid;gap:1rem;margin-block-start:2rem;padding-block-start:1.5rem;border-block-start:1px solid var(--line)}
+.about-facts dt{color:var(--mid);font-size:var(--fs-small)}
+.about-facts dd{font-weight:600}
+@media (min-width:40rem){.about-words{padding:3rem 2rem}.about-photo img{aspect-ratio:16 / 10}.about-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:60rem){
+.about-in{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.about-photo{position:relative}
+.about-photo img{position:absolute;inset:0;block-size:100%;aspect-ratio:auto;border-radius:4px 0 0 4px}
+.about-words{padding:4rem 3rem;border-radius:0 4px 4px 0}
 }
-.why{display:grid;gap:2rem}
-.why-photo{position:relative}
-.why-photo img{inline-size:100%;aspect-ratio:4 / 5;object-fit:cover;border-radius:4px}
-.why-list{margin-block:2rem 1rem}
-.why details{border-block-end:1px solid var(--line)}
-.why details:first-of-type{border-block-start:1px solid var(--line)}
-.why summary{display:flex;align-items:center;gap:.5rem;min-block-size:4rem;padding-block:.5rem;cursor:pointer;list-style:none;font-size:var(--fs-lead);font-weight:600;line-height:1.35;text-wrap:balance}
-.why summary::-webkit-details-marker{display:none}
-.why summary::before{content:"+";content:"+" / "";flex:none;inline-size:2rem;font-size:var(--fs-h3);font-weight:400;line-height:1;color:var(--green)}
-.why details[open] summary::before{content:"\2212";content:"\2212" / ""}
-.why details p{padding:0 0 1rem 2.5rem;max-inline-size:60ch}
+.faq-in{display:grid;gap:2rem}
+.faq details{border-block-end:1px solid var(--line)}
+.faq details:first-of-type{border-block-start:1px solid var(--line)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-block-size:4rem;padding-block:.75rem;cursor:pointer;list-style:none;font-size:var(--fs-lead);font-weight:600;line-height:1.35}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";content:"+" / "";flex:none;inline-size:2rem;text-align:center;font-size:var(--fs-h3);font-weight:400;line-height:1;color:var(--green);transition:transform .25s var(--ease)}
+.faq details[open] summary::after{content:"\2212";content:"\2212" / ""}
+.faq summary:hover{color:var(--green)}
+.faq summary:focus-visible{outline-offset:-3px}
+.faq details p{padding-block-end:1.5rem;max-inline-size:56ch;color:var(--mid)}
 details::details-content{interpolate-size:allow-keywords;overflow:clip;contain:layout}
 details:not([open])::details-content{block-size:0}
 @media (prefers-reduced-motion:no-preference){
 details::details-content{transition:block-size,content-visibility,display;transition-duration:.25s;transition-timing-function:ease-out;transition-behavior:allow-discrete}
 }
-@media (min-width:40rem) and (max-width:59.99rem){.why-photo{max-inline-size:20rem}}
-@media (min-width:60rem){.why{grid-template-columns:4fr 8fr;gap:4rem;align-items:start}}
-.call{display:grid;gap:2rem}
-.call-words .lead{max-inline-size:30ch}
-.reach{margin-block-start:2rem;display:grid;gap:.5rem;justify-items:start}
-.reach .tel{font-size:var(--fs-fig);font-weight:600;line-height:1.15;letter-spacing:-.012em;display:inline-flex;align-items:center;min-block-size:3rem}
-.reach .mail{display:inline-flex;align-items:center;min-block-size:2.75rem;font-weight:600;overflow-wrap:anywhere}
-.panel{background:var(--stone);padding:2rem 1rem;border-radius:4px;min-inline-size:0}
+@media (min-width:60rem){.faq-in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4rem;align-items:start}}
+.call-band{background:var(--stone)}
+.call{display:grid;gap:2rem;grid-template-areas:"words" "panel" "reach"}
+.call-words{grid-area:words}
+.call-words h2{max-inline-size:16ch}
+.call-words .lead{margin-block-start:1rem;max-inline-size:30ch}
+.panel{grid-area:panel;background:var(--white);padding:2rem 1rem;border-radius:4px;min-inline-size:0}
+.reach{grid-area:reach;display:grid;gap:.5rem;justify-items:start;align-content:start}
+.reach a{display:inline-flex;align-items:center;min-block-size:2.75rem;font-weight:600;overflow-wrap:anywhere}
+.reach .tel{font-size:var(--fs-h2);line-height:1.1;letter-spacing:-.012em;min-block-size:3rem}
 .no-js form{display:none}
 form{display:grid;gap:1.5rem;min-inline-size:0}
 fieldset{min-inline-size:0;margin:0;padding:0;border:0}
@@ -216,11 +250,13 @@ input:user-invalid,input[aria-invalid="true"]{border-color:var(--err)}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
 .opt{display:flex;align-items:center;gap:.5rem;min-block-size:3rem;padding-inline:.75rem;background:var(--white);border:1.5px solid var(--field);border-radius:4px;cursor:pointer;line-height:1.35}
 .opt input{flex:none;inline-size:1.25rem;block-size:1.25rem;margin:0;accent-color:var(--green)}
+.opt:hover{border-color:var(--green)}
 .opt:has(:checked){border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);font-weight:600}
 .opt:has(:focus-visible){outline:3px solid var(--green);outline-offset:1px}
 .opt input:focus-visible{outline:none}
 .error-msg{display:none;gap:.5rem;align-items:flex-start;color:var(--err);font-weight:600;line-height:1.35}
 .error-msg svg{flex:none;inline-size:1.25rem;block-size:1.25rem;margin-block-start:.1em}
+.error-msg .k{stroke:var(--white);fill:var(--white)}
 input:user-invalid + .error-msg,input[aria-invalid="true"] + .error-msg{display:flex}
 .hp{position:absolute;inset-inline-start:-9999px;inline-size:1px;block-size:1px;overflow:hidden}
 .form-foot{display:grid;gap:1rem;justify-items:start}
@@ -231,24 +267,29 @@ input:user-invalid + .error-msg,input[aria-invalid="true"] + .error-msg{display:
 .done:focus-visible{outline-offset:8px}
 .nojs-note{font-size:var(--fs-lead);line-height:1.45}
 html:not(.no-js) .nojs-note{display:none}
-@media (min-width:40rem){.panel{padding:2rem}.opts{grid-template-columns:repeat(4,1fr)}}
-@media (min-width:60rem){.call{grid-template-columns:5fr 7fr;gap:4rem;align-items:start}.opts{grid-template-columns:1fr 1fr}}
-@media (min-width:75rem){.opts{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:40rem){.panel{padding:2rem}.opts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:60rem){
+.call{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"words panel" "reach panel";grid-template-rows:auto minmax(0,1fr);column-gap:4rem;row-gap:2rem;align-items:start}
+.opts{grid-template-columns:1fr 1fr}
+}
+@media (min-width:75rem){.opts{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .ft{background:var(--green);color:var(--white);padding-block:4rem}
 .ft-in a{color:var(--white)}
-.ft-in a:hover{color:#D5D8CC}
+.ft-in a:hover{color:var(--pale)}
 .ft :focus-visible{outline-color:var(--white)}
 .ft-in{display:grid;gap:2rem}
 .ft-logo{inline-size:min(20rem,100%)}
 .ft-list{display:grid;gap:.5rem;justify-items:start}
 .ft-list a{display:inline-flex;align-items:center;min-block-size:2.75rem;font-weight:600;overflow-wrap:anywhere}
 .ft-place{margin-block-start:1rem}
-.ft-base{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2rem;margin-block-start:4rem;padding-block-start:2rem;border-block-start:1px solid rgb(255 255 255 / .2)}
-.ft-legal{font-size:var(--fs-small);line-height:1.5;color:#D5D8CC;max-inline-size:60ch}
+.ft-base{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2rem;margin-block-start:4rem;padding-block-start:2rem;border-block-start:1px solid var(--rule-on-green)}
+.ft-legal{font-size:var(--fs-small);line-height:1.5;color:var(--pale);max-inline-size:60ch}
 .ft-legal a{color:var(--white);display:inline-flex;align-items:center;min-block-size:2.75rem}
-.ft-legal a:hover{color:#D5D8CC}
-@media (min-width:60rem){.ft-in{grid-template-columns:5fr 7fr;gap:4rem;align-items:start}.ft{padding-block:6rem 4rem}}
-.band{background:var(--green)}
+.ft-legal a:hover{color:var(--pale)}
+@media (min-width:60rem){.ft-in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4rem;align-items:start}.ft{padding-block:6rem 4rem}}
+.doc{padding-block:4rem}
+@media (min-width:60rem){.doc{padding-block:6rem}}
+.band{background:var(--green);color:var(--white)}
 .band .head-in .btn-line{border-color:var(--white);color:var(--white)}
 .band .head-in .btn-line:hover{background:var(--white);color:var(--ink)}
 .band :focus-visible{outline-color:var(--white)}
@@ -298,109 +339,127 @@ transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
     <source media="(min-width: 35rem) and (min-aspect-ratio: 5/4)" srcset="img/hero-a-wide-1280.webp 1280w, img/hero-a-wide-1920.webp 1920w" sizes="100vw" width="1920" height="1080">
     <img src="img/hero-a-tall-1080.webp" srcset="img/hero-a-tall-720.webp 720w, img/hero-a-tall-1080.webp 1080w" sizes="100vw" width="1080" height="1180" alt="White McLaren on a city road at night with its headlights on" fetchpriority="high">
   </picture></div>
-  <div class="hero-text">
+  <div class="hero-text wrap">
     <h1><span class="mw"><span class="mi" style="--i:0">Professional</span></span> <span class="mw"><span class="mi" style="--i:1">car</span></span> <span class="mw"><span class="mi" style="--i:2">sourcing</span></span></h1>
-    <p class="lead">Tell me the make, model, spec and budget. I'll search the UK, check every detail and bring the right car to you.</p>
-    <div class="hero-acts"><a class="btn btn-solid" href="#call">Request a call</a><a class="btn btn-line" href="#how">How it works</a></div>
-    <p class="hero-ring">Or ring Dan on <a href="tel:+447791513695">07791 513695</a></p>
+    <p class="lead">The car you want, found and checked anywhere in the UK.</p>
+    <div class="hero-acts">
+      <a class="btn btn-solid" href="#call">Request a call</a>
+      <a class="hero-ring" href="tel:+447791513695">Or ring Dan on 07791&nbsp;513695</a>
+    </div>
   </div>
 </section>
 
-<section class="facts" id="facts" aria-label="Why people use Dan"><div class="wrap facts-grid">
-  <div class="fact"><b>UK-wide</b><span>I search the whole country, not one forecourt.</span></div>
-  <div class="fact"><b>Every car checked</b><span>History, mileage and MOT record, before you see it.</span></div>
-  <div class="fact"><b>One person</b><span>You deal with me from first call to keys.</span></div>
-  <div class="fact"><b>Nearly 10 years</b><span>Looking after clients in financial services.</span></div>
+<section class="facts" aria-label="Dan in three facts"><div class="wrap facts-grid">
+  <div class="fact"><b>Age <span class="n" data-count="15">15</span></b><span>when I started, at a Porsche specialist</span></div>
+  <div class="fact"><b>Nearly <span class="n" data-count="10">10</span> years</b><span>looking after clients</span></div>
+  <div class="fact"><b>Whole UK</b><span>searched for your car</span></div>
 </div></section>
 
-<section class="doc" id="cars"><div class="wrap">
-  <div class="range-head">
-    <h2 class="cl">Supercars, sports cars, <span class="nw">high-end</span> SUVs and saloons.</h2>
-    <p class="lead">Porsche, Ferrari, Lamborghini, Aston Martin, Bentley, Range Rover, BMW M.</p>
+<section class="sec cars" id="cars">
+  <div class="wrap cars-head lift">
+    <div class="sec-head">
+      <h2 class="cl">Supercars, sports cars, <span class="nw">high-end</span> SUVs and saloons</h2>
+      <p class="lead">Porsche, Ferrari, Lamborghini, Aston Martin, Range Rover, BMW&nbsp;M and top-end Audi and Mercedes.</p>
+    </div>
+    <div class="rail-nav">
+      <button class="arrow" type="button" data-dir="-1" aria-controls="rail" aria-label="Previous cars" disabled><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="arrow" type="button" data-dir="1" aria-controls="rail" aria-label="Next cars"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
   </div>
-  <div class="mosaic">
-    <figure class="m-tall">
-      <img src="img/porsche-1000.webp" srcset="img/porsche-600.webp 600w, img/porsche-1000.webp 1000w" sizes="(min-width: 80rem) 493px, (min-width: 40rem) 42vw, 100vw" width="1000" height="1250" alt="Grey Porsche 911 Turbo S parked on a cobbled street" loading="lazy">
-      <figcaption class="tag">Porsche 911 Turbo S</figcaption>
-    </figure>
-    <figure class="m-wide">
-      <img src="img/bentley-1400.webp" srcset="img/bentley-800.webp 800w, img/bentley-1400.webp 1400w" sizes="(min-width: 80rem) 691px, (min-width: 40rem) 58vw, 100vw" width="1400" height="637" alt="Dark blue Bentley Continental GT seen from the side" loading="lazy">
-      <figcaption class="tag">Bentley Continental GT</figcaption>
-    </figure>
-    <figure class="m-wide">
-      <img src="img/audi-1400.webp" srcset="img/audi-800.webp 800w, img/audi-1400.webp 1400w" sizes="(min-width: 80rem) 691px, (min-width: 40rem) 58vw, 100vw" width="1400" height="636" alt="Two grey Audi RS cars parked side by side" loading="lazy">
-      <figcaption class="tag">Audi RS6 Avant</figcaption>
-    </figure>
+  <div class="rail" id="rail" role="region" aria-label="Cars I source" tabindex="0">
+    <ul class="rail-list">
+      <li class="card">
+        <img src="img/porsche-1000.webp" srcset="img/porsche-600.webp 600w, img/porsche-1000.webp 1000w" sizes="(min-width: 60rem) 358px, 240px" width="1000" height="1250" alt="Grey Porsche 911 Turbo S parked on a cobbled street" loading="lazy">
+        <div class="card-txt"><span class="card-tag">Sports car</span><p class="card-spec">Porsche 911 Turbo S</p></div>
+      </li>
+      <li class="card card-wide">
+        <img src="img/bentley-1400.webp" srcset="img/bentley-800.webp 800w, img/bentley-1400.webp 1400w" sizes="(min-width: 60rem) 717px, (min-width: 35rem) 563px, calc(100vw - 3rem)" width="1400" height="637" alt="Dark blue Bentley Continental GT seen from the side" loading="lazy">
+        <div class="card-txt"><span class="card-tag">Grand tourer</span><p class="card-spec">Bentley Continental GT</p></div>
+      </li>
+      <li class="card card-wide">
+        <img src="img/audi-1400.webp" srcset="img/audi-800.webp 800w, img/audi-1400.webp 1400w" sizes="(min-width: 60rem) 717px, (min-width: 35rem) 563px, calc(100vw - 3rem)" width="1400" height="636" alt="Two grey Audi RS cars parked side by side" loading="lazy">
+        <div class="card-txt"><span class="card-tag">Performance estate</span><p class="card-spec">Audi RS6 Avant</p></div>
+      </li>
+      <li class="card">
+        <img src="img/aston-1200.webp" srcset="img/aston-720.webp 720w, img/aston-1200.webp 1200w" sizes="(min-width: 60rem) 358px, 240px" width="1200" height="1500" alt="Aston Martin Vantage seen from the front" loading="lazy">
+        <div class="card-txt"><span class="card-tag">Sports car</span><p class="card-spec">Aston Martin Vantage</p></div>
+      </li>
+      <li class="card card-ask">
+        <p>After something else?</p>
+        <a href="tel:+447791513695">Ring me and ask</a>
+      </li>
+    </ul>
   </div>
-  <p class="range-note">After something else? <a href="tel:+447791513695">Ring me and ask.</a></p>
-  <p class="grey">Photos show the kind of car I source.</p>
-</div></section>
+  <p class="wrap grey rail-note">Photos show the kind of car I source.</p>
+</section>
 
-<section class="doc" id="how"><div class="wrap feat">
-  <div class="feat-words">
-    <h2 class="cl">How it works</h2>
+<section class="sec how" id="how"><div class="wrap">
+  <div class="sec-head lift">
+    <h2>How it works</h2>
     <p class="lead">From the first call to handing you the keys.</p>
-    <ol class="steps">
-      <li><h3>We talk</h3><p>A quick call about the car you want, the spec, your budget and when you need it.</p></li>
-      <li><h3>I search</h3><p>Dealers, auctions and private sellers across the UK. You get a shortlist, not a hundred adverts.</p></li>
-      <li><h3>I check</h3><p>History, mileage, MOTs and condition, before you commit to anything.</p></li>
-      <li><h3>You drive away</h3><p>Collected, or delivered to your door, with the paperwork done.</p></li>
-    </ol>
-    <p class="fee">I'll explain my fee on our first call, before you commit to anything.</p>
-    <a class="go" href="#call">Request a call</a>
   </div>
-  <figure class="feat-photo">
-    <img src="img/aston-1200.webp" srcset="img/aston-720.webp 720w, img/aston-1200.webp 1200w" sizes="(min-width: 75rem) 700px, 100vw" width="1200" height="1500" alt="Aston Martin Vantage seen from the front" loading="lazy">
-    <figcaption class="tag">Aston Martin Vantage</figcaption>
-  </figure>
+  <ol class="steps">
+    <li><span class="step-n" aria-hidden="true">01</span><h3>Tell me the car</h3><p>Make, model, spec, budget and when you need it.</p></li>
+    <li><span class="step-n" aria-hidden="true">02</span><h3>I search the UK</h3><p>Dealers, auctions and private sellers. You get a shortlist, not a hundred adverts.</p></li>
+    <li><span class="step-n" aria-hidden="true">03</span><h3>I check and negotiate</h3><p>History, mileage, MOT record and condition, then the price.</p></li>
+    <li><span class="step-n" aria-hidden="true">04</span><h3>You get the keys</h3><p>Collected or delivered to your door, with the paperwork done.</p></li>
+  </ol>
 </div></section>
 
-<section class="doc" id="about"><div class="wrap why">
-  <figure class="why-photo">
-    <img src="img/dan-720.webp" srcset="img/dan-480.webp 480w, img/dan-720.webp 720w" sizes="(min-width: 60rem) 379px, (min-width: 40rem) 320px, calc(100vw - 2rem)" width="720" height="900" alt="Dan Carroll, who runs DC Motoring" loading="lazy">
-    <figcaption class="tag">Dan Carroll</figcaption>
+<section class="sec" id="about"><div class="wrap about-in">
+  <figure class="about-photo">
+    <img src="img/dan-720.webp" srcset="img/dan-480.webp 480w, img/dan-720.webp 720w" sizes="(min-width: 75rem) 500px, (min-width: 60rem) 40vw, calc(100vw - 2rem)" width="720" height="900" alt="Dan Carroll, who runs DC Motoring" loading="lazy">
   </figure>
+  <div class="about-words">
+    <h2>I’m Dan Carroll</h2>
+    <p class="lead">I’ve been around specialist cars since I was 15, when I ran online sales for a Porsche parts specialist.</p>
+    <p>For nearly ten years since, I’ve worked in financial services, looking after clients. It taught me to listen and to keep people informed at every step.</p>
+    <p>DC Motoring brings the two together. You tell me the car you want. I find it and look after you until it’s yours.</p>
+    <dl class="about-facts">
+      <div><dt>Based in</dt><dd>Chorley, Lancashire</dd></div>
+      <div><dt>Favourite car</dt><dd>Lamborghini Aventador</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section class="sec faq" id="questions"><div class="wrap faq-in">
+  <h2 class="lift">Questions people ask</h2>
   <div>
-    <h2 class="cl">I'm Dan Carroll.</h2>
-    <p class="lead">I started DC Motoring to make buying a car simple. You tell me what you want. I find it, check it and get it to you.</p>
-    <div class="why-list">
-      <details open>
-        <summary>You deal with one person</summary>
-        <p>I pick up the phone, and I do what I said I'd do. You deal with me from the first call to the day you get your keys.</p>
-      </details>
-      <details>
-        <summary>I know these cars</summary>
-        <p>I started at 14 in a specialist Porsche parts garage. Working with cars is what I've always wanted to do.</p>
-      </details>
-      <details>
-        <summary>Every car is checked before you see it</summary>
-        <p>History, mileage, MOT record and condition. You get a shortlist, not a hundred adverts.</p>
-      </details>
-    </div>
-    <p class="grey">Based in Chorley, Lancashire. Sourcing across the UK.</p>
+    <details open>
+      <summary>What cars do you source?</summary>
+      <p>Supercars, sports cars and high-end SUVs and saloons. If you’re after something else, ring me and ask.</p>
+    </details>
+    <details>
+      <summary>Do you cover my area?</summary>
+      <p>Yes. I’m based in Chorley and search the whole UK.</p>
+    </details>
+    <details>
+      <summary>Can you arrange finance?</summary>
+      <p>No, I don’t arrange finance.</p>
+    </details>
+    <details>
+      <summary>How does your fee work?</summary>
+      <p>I’ll explain it on our first call, before you commit to anything.</p>
+    </details>
   </div>
 </div></section>
 
-<section class="doc" id="call"><div class="wrap call">
+<section class="sec call-band" id="call"><div class="wrap call">
   <div class="call-words">
-    <h2 class="cl">Let's find your car</h2>
-    <p class="lead">Leave your details and the best time to ring. I'll call you back.</p>
-    <div class="reach">
-      <a class="tel" href="tel:+447791513695">07791 513695</a>
-      <a class="mail" href="mailto:dan@dcmotoring.co.uk">dan@dcmotoring.co.uk</a>
-    </div>
+    <h2>Tell me the car you’re after</h2>
+    <p class="lead">Leave your details and the best time to ring. I’ll call you back.</p>
   </div>
   <div class="panel">
     <form id="call-form" method="post" action="#call" data-webhook="">
       <div class="f">
         <label for="cf-name">Your name</label>
         <input id="cf-name" name="name" type="text" autocomplete="name" enterkeyhint="next" required aria-invalid="false" data-error="cf-name-err">
-        <p class="error-msg" id="cf-name-err"><svg viewBox="0 0 20 20" role="img" aria-label="Error"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M10 5.5v5.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="14.25" r="1.25" fill="#fff"/></svg><span>Enter your name.</span></p>
+        <p class="error-msg" id="cf-name-err"><svg viewBox="0 0 20 20" role="img" aria-label="Error"><circle cx="10" cy="10" r="9" fill="currentColor"/><path class="k" d="M10 5.5v5.5" stroke-width="2" stroke-linecap="round"/><circle class="k" cx="10" cy="14.25" r="1.25"/></svg><span>Enter your name.</span></p>
       </div>
       <div class="f">
         <label for="cf-tel">Phone number</label>
-        <input id="cf-tel" name="phone" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next" required pattern="[0-9+ \(\)\-]{9,20}" aria-invalid="false" data-error="cf-tel-err" data-missing="Enter your phone number." data-mismatch="That doesn't look like a phone number. Use digits only, for example 07700 900123.">
-        <p class="error-msg" id="cf-tel-err"><svg viewBox="0 0 20 20" role="img" aria-label="Error"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M10 5.5v5.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="14.25" r="1.25" fill="#fff"/></svg><span>Enter your phone number.</span></p>
+        <input id="cf-tel" name="phone" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next" required pattern="[0-9+ \(\)\-]{9,20}" aria-invalid="false" data-error="cf-tel-err" data-missing="Enter your phone number." data-mismatch="That doesn’t look like a phone number. Use digits only, for example 07700 900123.">
+        <p class="error-msg" id="cf-tel-err"><svg viewBox="0 0 20 20" role="img" aria-label="Error"><circle cx="10" cy="10" r="9" fill="currentColor"/><path class="k" d="M10 5.5v5.5" stroke-width="2" stroke-linecap="round"/><circle class="k" cx="10" cy="14.25" r="1.25"/></svg><span>Enter your phone number.</span></p>
       </div>
       <fieldset class="f">
         <legend>Best time to ring</legend>
@@ -418,18 +477,21 @@ transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
       <div class="hp" aria-hidden="true"><label for="cf-website">Leave this empty</label><input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
       <div class="form-foot">
         <button class="btn btn-solid" type="submit">Request a call</button>
-        <p>I'll only use your details to call you back and help with your car. <a href="privacy/">Privacy</a></p>
+        <p>I’ll only use your details to call you back and help with your car. <a href="privacy/">Privacy</a></p>
         <p class="form-status" role="status"></p>
       </div>
       <p class="vh" id="cf-live" aria-live="polite"></p>
     </form>
     <div class="done" id="call-done" tabindex="-1" hidden>
       <h3>Thanks.</h3>
-      <p class="lead">I've got your details and I'll ring you back.</p>
+      <p class="lead">I’ve got your details and I’ll ring you back.</p>
       <p class="grey" id="call-example" hidden>This is the example website, so nothing was sent.</p>
     </div>
     <p class="nojs-note">This form needs JavaScript. Ring me on <a href="tel:+447791513695">07791&nbsp;513695</a> instead.</p>
   </div>
+  <ul class="reach">
+    <li><a class="tel" href="tel:+447791513695">07791 513695</a></li>
+  </ul>
 </div></section>
 </main>
 </div>
@@ -544,6 +606,53 @@ transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
       .then(function (r) { if (!r.ok) throw new Error(r.status); finish(data, false); })
       .catch(function () { fail("Sorry, that didn't send. Please try again, or ring me on " + PHONE + '.'); })
       .then(function () { clearTimeout(timer); });
+  });
+})();
+
+// Cars rail: arrow buttons scroll it; each one switches off at its end.
+(function () {
+  var rail = document.getElementById('rail');
+  var btns = document.querySelectorAll('[data-dir]');
+  if (!rail || !btns.length) return;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function ends() {
+    var max = rail.scrollWidth - rail.clientWidth - 2;
+    btns.forEach(function (b) {
+      b.disabled = +b.dataset.dir < 0 ? rail.scrollLeft <= 2 : rail.scrollLeft >= max;
+    });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      rail.scrollBy({ left: Math.max(rail.clientWidth * 0.75, 280) * +b.dataset.dir, behavior: still.matches ? 'auto' : 'smooth' });
+    });
+  });
+  rail.addEventListener('scroll', ends, { passive: true });
+  window.addEventListener('resize', ends);
+  ends();
+})();
+
+// Count-up on the facts band. Numbers stay as written with reduced motion or no observer.
+(function () {
+  var els = document.querySelectorAll('[data-count]');
+  if (!els.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      var el = e.target, to = +el.dataset.count, t0 = null;
+      function step(t) {
+        if (t0 === null) t0 = t;
+        var p = Math.min((t - t0) / 900, 1);
+        el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.6 });
+  els.forEach(function (el) {
+    if (el.getBoundingClientRect().top < innerHeight) return;   // already on screen: leave it as written
+    el.textContent = '0';
+    io.observe(el);
   });
 })();
 </script>
