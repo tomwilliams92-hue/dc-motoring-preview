@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DC Motoring - phone view</title>
+<style>
+@font-face{font-family:Cabin;src:url(../fonts/Cabin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+*{box-sizing:border-box;margin:0}
+html{font-family:Cabin,system-ui,sans-serif;color:#111513;background:#F4F2EC}
+body{min-block-size:100dvh;display:grid;place-items:center;padding:2rem 1rem}
+.ph{display:grid;gap:3rem;align-items:center;justify-items:center}
+.side{max-inline-size:22rem;display:grid;gap:1.5rem}
+h1{font-size:1.75rem;font-weight:600;line-height:1.2}
+p{font-size:1.125rem;line-height:1.5;color:#4A504C}
+.sizes{display:flex;flex-wrap:wrap;gap:.5rem}
+button{font:inherit;font-size:1rem;min-block-size:2.75rem;padding:0 1rem;border:1px solid rgb(17 21 19 / .2);border-radius:4px;background:#fff;color:#111513;cursor:pointer;transition:background .15s}
+button[aria-pressed=true]{background:#0D2F1F;border-color:#0D2F1F;color:#fff}
+.qr{display:flex;gap:1rem;align-items:center}
+.qr svg{inline-size:7.5rem;block-size:auto;flex:none;border-radius:4px}
+a{color:#0D2F1F;font-weight:600;text-decoration:none}
+.dev{padding:.75rem;border-radius:2.75rem;background:#111513}
+iframe{display:block;inline-size:390px;block-size:min(844px,calc(100dvh - 5.5rem));border:0;border-radius:2rem;background:#fff;transition:inline-size .2s cubic-bezier(.1,0,0,1)}
+@media (min-width:56rem){.ph{grid-template-columns:auto auto}}
+@media (max-width:30rem){.dev{display:none}}
+@media (prefers-reduced-motion:reduce){iframe{transition:none}}
+</style>
+</head>
+<body>
+<main class="ph">
+  <div class="side">
+    <h1>The DC Motoring site on a phone</h1>
+    <p>This is the homepage at phone width. Scroll inside the frame. Pick a size to see a smaller or larger phone.</p>
+    <div class="sizes" role="group" aria-label="Phone size">
+      <button type="button" data-w="360" data-h="780" aria-pressed="false">Small, 360</button>
+      <button type="button" data-w="390" data-h="844" aria-pressed="true">iPhone, 390</button>
+      <button type="button" data-w="430" data-h="932" aria-pressed="false">Large, 430</button>
+    </div>
+    <div class="qr"><svg width="185" height="185" class="segno"><g transform="scale(5)"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#111513" d="M2 2.5h7m2 0h1m1 0h1m4 0h4m3 0h1m2 0h7m-33 1h1m5 0h1m4 0h1m3 0h1m2 0h1m2 0h1m4 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m3 0h3m2 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h1m1 0h1m4 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h10m2 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m2 0h1m9 0h2m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h5m3 0h1m2 0h3m1 0h2m-25 1h1m1 0h5m3 0h5m1 0h2m2 0h1m1 0h1m1 0h1m1 0h5m-27 1h2m2 0h1m3 0h3m1 0h1m1 0h2m3 0h1m2 0h2m1 0h2m1 0h1m-33 1h2m4 0h1m1 0h3m2 0h4m3 0h1m1 0h1m2 0h2m1 0h1m1 0h2m-29 1h2m3 0h1m1 0h4m1 0h1m5 0h1m1 0h1m1 0h1m2 0h3m1 0h1m-33 1h1m2 0h2m1 0h6m2 0h1m1 0h2m1 0h2m1 0h1m2 0h1m1 0h3m1 0h2m-32 1h3m1 0h1m3 0h1m5 0h1m1 0h1m1 0h2m2 0h1m2 0h2m3 0h2m-31 1h2m2 0h2m6 0h3m1 0h1m1 0h3m2 0h2m1 0h4m-31 1h4m6 0h3m1 0h1m2 0h1m1 0h2m1 0h1m1 0h3m1 0h2m-28 1h1m1 0h2m1 0h2m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h2m3 0h1m-33 1h1m1 0h1m2 0h1m2 0h1m1 0h5m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m-33 1h4m2 0h2m1 0h2m1 0h2m1 0h3m2 0h1m1 0h1m2 0h4m1 0h1m-31 1h2m2 0h1m3 0h2m1 0h1m1 0h2m1 0h1m2 0h1m1 0h2m2 0h1m1 0h4m1 0h1m-32 1h2m3 0h1m2 0h1m5 0h1m1 0h2m4 0h3m1 0h3m-30 1h1m1 0h2m3 0h5m3 0h2m1 0h3m2 0h1m2 0h1m2 0h1m2 0h1m-33 1h1m1 0h5m2 0h1m1 0h4m6 0h1m2 0h2m1 0h1m1 0h1m1 0h1m-32 1h1m4 0h1m2 0h3m1 0h3m1 0h1m2 0h1m1 0h2m7 0h1m-31 1h1m1 0h2m2 0h1m1 0h2m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m1 0h5m3 0h1m-25 1h1m1 0h1m1 0h2m2 0h5m3 0h1m3 0h1m1 0h1m1 0h1m-33 1h7m2 0h2m1 0h1m2 0h1m1 0h1m2 0h5m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m1 0h2m1 0h1m2 0h1m3 0h5m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h1m1 0h4m4 0h3m1 0h1m1 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h4m2 0h2m2 0h6m1 0h1m2 0h2m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h5m5 0h1m1 0h1m2 0h2m1 0h1m-30 1h1m5 0h1m2 0h1m2 0h1m2 0h1m5 0h3m1 0h2m1 0h3m-31 1h7m1 0h5m1 0h2m1 0h2m3 0h6m3 0h1"/></g></svg><p>Scan to open it on your own phone</p></div>
+    <p><a href="../">Open the full site</a></p>
+  </div>
+  <div class="dev"><iframe src="../" title="DC Motoring homepage at phone width"></iframe></div>
+</main>
+<script>
+var f=document.querySelector('iframe');
+document.querySelectorAll('[data-w]').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('[data-w]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  f.style.inlineSize=b.dataset.w+'px';f.style.blockSize='min('+b.dataset.h+'px, calc(100dvh - 5.5rem))';
+})});
+</script>
+</body>
+</html>

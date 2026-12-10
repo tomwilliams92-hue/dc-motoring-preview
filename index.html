@@ -55,8 +55,8 @@ h1{font-size:var(--fs-h1);line-height:1.02}
 h2{font-size:var(--fs-h2);line-height:1.1}
 h3{font-size:var(--fs-h3);line-height:1.35}
 p,li,dd{text-wrap:pretty}
-a{color:var(--green);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1.5px;transition:color .15s var(--ease)}
-a:hover{color:var(--ink)}
+a{color:var(--green);font-weight:600;text-decoration:none;transition:color .15s var(--ease)}
+a:hover{color:var(--mid)}
 :focus-visible{outline:3px solid var(--green);outline-offset:3px}
 [id]{scroll-margin-block-start:2rem}
 [hidden]{display:none !important}
@@ -82,7 +82,7 @@ a:hover{color:var(--ink)}
 .brand img{block-size:4.5rem;inline-size:auto}
 .nav{display:none}
 .nav a{color:var(--white);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-block-size:3rem}
-.nav a:hover{color:var(--white);text-decoration:underline}
+.nav a:hover{color:var(--pale)}
 .head-in .btn{padding-inline:1rem;min-block-size:2.75rem}
 .site-head .btn-line{border-color:var(--white);color:var(--white);background:var(--shade-2)}
 .site-head .btn-line:hover{background:var(--white);border-color:var(--white);color:var(--ink)}
@@ -105,7 +105,7 @@ a:hover{color:var(--ink)}
 .hero .btn-solid{background:var(--white);border-color:var(--white);color:var(--ink)}
 .hero .btn-solid:hover{background:var(--stone);border-color:var(--stone);color:var(--ink)}
 .hero-ring{color:var(--white);font-weight:600;display:inline-flex;align-items:center;min-block-size:2.75rem}
-.hero-ring:hover{color:var(--white);text-decoration-thickness:2.5px}
+.hero-ring:hover{color:var(--pale)}
 @media (max-width:22.4rem){.hero-text .lead{font-size:var(--fs-body)}}
 @media (min-width:35rem) and (min-aspect-ratio:5/4){
 .hero{min-block-size:100svh;align-content:end}
@@ -133,7 +133,6 @@ html{scroll-behavior:smooth}
 .hero h1 .mi{animation:rise .85s var(--ease) both;animation-delay:calc(var(--i) * 45ms)}
 .hero-media img{animation:settle 1.4s var(--ease) both}
 }
-.cars h2.cl::after{content:"";display:block;inline-size:4rem;block-size:3px;background:var(--green);margin-block-start:1rem;transform-origin:left}
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
 .lift{animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
 }}
@@ -182,31 +181,67 @@ html{scroll-behavior:smooth}
 @media (max-width:34.99rem){.card-txt{inset-inline:1rem;inset-block-end:1rem}.card-spec{margin-block-start:.5rem;font-size:var(--fs-lead);line-height:1.35}}
 @media (max-width:34.99rem){.rail{--h:20rem}.card{inline-size:calc(var(--h) * .75)}.card-wide{inline-size:calc(100vi - 3rem)}}
 @media (min-width:60rem){.rail{--gut:calc((100% - min(75rem, 100% - 4rem)) / 2);--h:28rem}}
-.how{background:var(--green);color:var(--white);overflow-x:hidden;overflow-x:clip}
-.how-in{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem}
-.how-fig{--fw:min(100% * 400 / 352, 32rem);position:relative;aspect-ratio:400/246;inline-size:var(--fw);margin-inline-start:calc(var(--fw) * -.06);--hairline-plate:var(--green);--hairline-hi:var(--white);--hairline-edge:#A3AEA0;--hairline-mid:#6F8273;--hairline-lo:#46604F;--hairline-stroke:1}
-.how-fig img{inline-size:100%;block-size:100%;object-fit:cover;object-position:50% 62%}
-.how-stage{position:absolute;inset:0;aspect-ratio:auto;display:none}
-.steps{display:grid}
-.steps li{position:relative;display:grid;grid-template-columns:2rem minmax(0,1fr);column-gap:1rem;padding-block-end:2rem;align-content:start}
-.steps li:last-child{padding-block-end:0}
-.steps li:not(:last-child)::before{content:"";position:absolute;inset-inline-start:calc(1rem - .5px);inset-block:2rem 0;inline-size:1px;background:var(--rule-on-green)}
-.step-n{grid-row:1 / 3;align-self:start;display:grid;place-items:center;inline-size:2rem;block-size:2rem;border:1px solid var(--pale);border-radius:50%;font-size:1rem;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease)}
-.steps h3{transition:color .2s var(--ease)}
-.steps p{margin-block-start:.5rem;color:var(--pale);max-inline-size:28ch}
-@media (min-width:48rem){
-.how-in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"head fig" "steps fig";grid-template-rows:auto 1fr;column-gap:2rem}
-.how-in .sec-head{grid-area:head}
-.how-in .steps{grid-area:steps}
-.how-fig{--fw:calc(100% * 400 / 352);grid-area:fig;align-self:center;justify-self:start;aspect-ratio:5/4}
-}
+.how{background:var(--green);color:var(--white)}
+.how-in{display:grid;gap:3rem}
+.how-head .lead{color:var(--pale)}
+.tl{display:grid}
+.tl-step{--nw:calc(var(--fs-fact) * 1.25);position:relative;display:grid;grid-template-columns:var(--nw) minmax(0,1fr);column-gap:1rem;padding-block-end:3rem}
+.tl-step:last-child{padding-block-end:0}
+.tl-n{font-size:var(--fs-fact);font-weight:600;line-height:1;letter-spacing:-.02em;text-align:center;font-variant-numeric:tabular-nums}
+.tl-body{padding-block-start:.25rem}
+.tl-body > p:not(.tl-get){margin-block-start:.5rem;color:var(--pale);max-inline-size:60ch}
+.tl-get{margin-block-start:1rem;padding-block-start:1rem;border-block-start:1px solid var(--rule-on-green);max-inline-size:60ch}
+.tl-body p{text-wrap:balance}
+.tl-get b{display:block;font-size:var(--fs-small);font-weight:400;color:var(--pale)}
+.tl-link{position:relative;font-weight:600;color:var(--white);white-space:nowrap}
+.tl-link::before{content:"";position:absolute;inset:-.75rem -.25rem}
+.tl-link::after{content:"\2193";content:"\2193" / "";margin-inline-start:.5rem}
+.tl-link:hover{color:var(--pale)}
+.how :focus-visible{outline-color:var(--white)}
+.tl-step:not(:last-child)::before,.tl-step:not(:last-child)::after{content:"";position:absolute;inset-inline-start:calc(var(--nw) / 2 - 1px);inset-block:calc(var(--fs-fact) + .5rem) .5rem;inline-size:2px;background:var(--rule-on-green)}
+.tl-step::after{display:none}
 @media (min-width:60rem){
-.how-in{column-gap:4rem;row-gap:3rem}
-.how-stage{display:block}
-.how-fig.live img{visibility:hidden}
-.how.live .steps h3{color:var(--pale)}
-.how.live .steps li.on h3{color:var(--white)}
-.how.live .steps li.on .step-n{background:var(--white);border-color:var(--white);color:var(--green)}
+.how-in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:4rem;align-items:start}
+.how-head{position:sticky;inset-block-start:3rem}
+.tl-step{column-gap:2rem}
+}
+@keyframes fill{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes lit{from{opacity:.35}to{opacity:1}}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+.tl-step{view-timeline:--step block}
+.tl-step:not(:last-child)::after{display:block;background:var(--white);transform:scaleY(0);transform-origin:top;animation:fill auto linear both;animation-timeline:--step;animation-range:cover 35% cover 75%}
+.tl-n{animation:lit auto linear both;animation-timeline:--step;animation-range:cover 15% cover 35%}
+}}
+.checks{background:var(--stone)}
+.checks-head{display:grid;gap:2rem;align-items:end}
+.ck-count{display:flex;align-items:baseline;gap:1rem}
+.ck-count b{font-size:var(--fs-big);font-weight:600;line-height:1;letter-spacing:-.02em;color:var(--green);font-variant-numeric:tabular-nums}
+.ck-count span{color:var(--mid);max-inline-size:16ch;line-height:1.35}
+.ck-groups{display:grid;gap:3rem;margin-block-start:3rem}
+.ck-group h3{padding-block-end:1rem;border-block-end:2px solid var(--green)}
+.ck-list li{position:relative;padding-block:.75rem;padding-inline-start:2rem;border-block-end:1px solid var(--line);line-height:1.45}
+.ck-list li::before{content:"";position:absolute;inset-inline-start:.25rem;inset-block-start:1.05rem;inline-size:.5rem;block-size:.9rem;border:solid var(--green);border-width:0 2px 2px 0;transform:rotate(45deg)}
+@media (min-width:48rem){.checks-head{grid-template-columns:minmax(0,1fr) auto}}
+@media (min-width:60rem){.ck-groups{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:3rem}}
+.sec.compare{padding-block-start:0}
+.cmp{inline-size:100%;margin-block-start:2rem;border-collapse:collapse;text-align:start}
+.cmp th,.cmp td{padding:1rem;border-block-end:1px solid var(--line);text-align:start;vertical-align:top;line-height:1.45}
+.cmp thead th{font-size:var(--fs-small);font-weight:600;color:var(--mid)}
+.cmp thead .cmp-me{color:var(--green)}
+.cmp tbody th{font-weight:600;padding-inline-start:0}
+.cmp td{color:var(--mid)}
+.cmp td.cmp-me{background:var(--stone);color:var(--ink);font-weight:600}
+.cmp td.cmp-me::before{content:"";display:inline-block;inline-size:.45rem;block-size:.8rem;margin-inline-end:.75rem;border:solid var(--green);border-width:0 2px 2px 0;transform:translateY(-.1em) rotate(45deg)}
+@media (min-width:48rem){.cmp th[scope=row]{inline-size:22%}.cmp thead .cmp-me{background:var(--stone)}}
+@media (max-width:47.99rem){
+.cmp thead{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
+.cmp tr{display:grid;padding-block:1rem;border-block-end:1px solid var(--line)}
+.cmp th,.cmp td{display:block;border:0;padding:0}
+.cmp tbody th{font-size:var(--fs-lead);margin-block-end:.75rem}
+.cmp td{padding-block:.5rem}
+.cmp td.cmp-me{padding:.75rem 1rem;border-radius:4px}
+.cmp td::before{content:attr(data-label);display:block;font-size:var(--fs-small);font-weight:400;color:var(--mid)}
+.cmp td.cmp-me::before{content:attr(data-label);display:block;inline-size:auto;block-size:auto;margin:0;border:0;transform:none;color:var(--green);font-weight:600}
 }
 .about-in{display:grid}
 .about-photo img{inline-size:100%;aspect-ratio:4 / 5;object-fit:cover;object-position:50% 30%;border-radius:4px 4px 0 0}
@@ -359,13 +394,13 @@ transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
     <p class="lead">The car you want, found and checked anywhere in the UK.</p>
     <div class="hero-acts">
       <a class="btn btn-solid" href="#call">Request a call</a>
-      <a class="hero-ring" href="tel:+447791513695">Or ring Dan on 07791&nbsp;513695</a>
+      <a class="hero-ring" href="#how">See how it works</a>
     </div>
   </div>
 </section>
 
 <section class="facts" aria-label="Dan in three facts"><div class="wrap facts-grid">
-  <div class="fact"><b>Age <span class="n" data-count="15">15</span></b><span>when I started, at a Porsche specialist</span></div>
+  <div class="fact"><b>Porsche</b><span>specialist where I started out</span></div>
   <div class="fact"><b>Nearly <span class="n" data-count="10">10</span> years</b><span>looking after clients</span></div>
   <div class="fact"><b>Whole UK</b><span>searched for your car</span></div>
 </div></section>
@@ -373,7 +408,7 @@ transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 <section class="sec cars" id="cars">
   <div class="wrap cars-head lift">
     <div class="sec-head">
-      <h2 class="cl">Supercars, sports cars, <span class="nw">high-end</span> SUVs and saloons</h2>
+      <h2>Supercars, sports cars, <span class="nw">high-end</span> SUVs and saloons</h2>
       <p class="lead">Porsche, Ferrari, Lamborghini, Aston Martin, Range Rover, BMW&nbsp;M and top-end Audi and Mercedes.</p>
     </div>
     <div class="rail-nav">
@@ -401,7 +436,7 @@ transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
       </li>
       <li class="card card-ask">
         <p>After something else?</p>
-        <a href="tel:+447791513695">Ring me and ask</a>
+        <a href="#call">Tell me what you’re after</a>
       </li>
     </ul>
   </div>
@@ -409,17 +444,111 @@ transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 </section>
 
 <section class="sec how" id="how"><div class="wrap how-in">
-  <div class="sec-head lift">
+  <div class="how-head sec-head lift">
     <h2>How it works</h2>
-    <p class="lead">From the first call to handing you the keys.</p>
+    <p class="lead">Six steps from the first call to handing you the keys. You know where things stand at every one.</p>
   </div>
-  <div class="how-fig"><img src="img/how-figure.svg" width="400" height="320" alt="" loading="lazy" decoding="async"></div>
-  <ol class="steps" role="list">
-    <li><span class="step-n" aria-hidden="true">1</span><h3>Tell me the car</h3><p>Make, model, spec, budget and when you need it.</p></li>
-    <li><span class="step-n" aria-hidden="true">2</span><h3>I search the UK</h3><p>Dealers, auctions and private sellers. You get a shortlist, not a hundred adverts.</p></li>
-    <li><span class="step-n" aria-hidden="true">3</span><h3>I check and negotiate</h3><p>History, mileage, MOT record and condition, then the price.</p></li>
-    <li><span class="step-n" aria-hidden="true">4</span><h3>You get the keys</h3><p>Collected or delivered to your door, with the paperwork done.</p></li>
+  <ol class="tl" role="list">
+    <li class="tl-step">
+      <span class="tl-n" aria-hidden="true">01</span>
+      <div class="tl-body">
+        <h3>Tell me the car</h3>
+        <p>One call. Make, model, spec, colour, mileage, budget and when you need it by.</p>
+        <p class="tl-get"><b>You get</b> a written brief we both agree on</p>
+      </div>
+    </li>
+    <li class="tl-step">
+      <span class="tl-n" aria-hidden="true">02</span>
+      <div class="tl-body">
+        <h3>I search the UK</h3>
+        <p>Dealers, specialists, auctions and private sellers, including cars that never reach the big websites.</p>
+        <p class="tl-get"><b>You get</b> updates from me as I go</p>
+      </div>
+    </li>
+    <li class="tl-step">
+      <span class="tl-n" aria-hidden="true">03</span>
+      <div class="tl-body">
+        <h3>I shortlist the best few</h3>
+        <p>Not a hundred adverts. The few cars worth your time, and what I honestly think of each one.</p>
+        <p class="tl-get"><b>You get</b> a short report on each car and what I’d do next</p>
+      </div>
+    </li>
+    <li class="tl-step">
+      <span class="tl-n" aria-hidden="true">04</span>
+      <div class="tl-body">
+        <h3>I see it, check it and drive it</h3>
+        <p>Before you commit, I go and see the car in person, go through my checks and take it for a proper test drive. <a class="tl-link" href="#checks">See what I check</a></p>
+        <p class="tl-get"><b>You get</b> photos and notes on everything I found</p>
+      </div>
+    </li>
+    <li class="tl-step">
+      <span class="tl-n" aria-hidden="true">05</span>
+      <div class="tl-body">
+        <h3>I negotiate</h3>
+        <p>I agree the price and the terms with the seller, so you don’t have to haggle.</p>
+        <p class="tl-get"><b>You get</b> a final price to say yes or no to</p>
+      </div>
+    </li>
+    <li class="tl-step">
+      <span class="tl-n" aria-hidden="true">06</span>
+      <div class="tl-body">
+        <h3>You get the keys</h3>
+        <p>Collected or delivered to your door, with the paperwork done.</p>
+        <p class="tl-get"><b>You get</b> your car</p>
+      </div>
+    </li>
   </ol>
+</div></section>
+
+<section class="sec checks" id="checks"><div class="wrap">
+  <div class="checks-head lift">
+    <div class="sec-head">
+      <h2>What I check before you buy</h2>
+      <p class="lead">Before you commit to a car, I see it in person, go through these checks and take it for a drive.</p>
+    </div>
+    <p class="ck-count"><b class="n" data-count="24">24</b><span>checks on every car, written up for you</span></p>
+  </div>
+  <div class="ck-groups">
+    <div class="ck-group">
+      <h3>The paperwork</h3>
+      <ul class="ck-list" role="list">
+        <li class="ck-i">MOT history and advisories on the DVSA record</li>
+        <li class="ck-i">Mileage matches the MOT and service records</li>
+        <li class="ck-i">Finance, stolen and write-off check</li>
+        <li class="ck-i">V5C logbook matches the seller and the car</li>
+        <li class="ck-i">Service history and invoices</li>
+        <li class="ck-i">Recalls and software updates done</li>
+        <li class="ck-i">Number of previous owners</li>
+        <li class="ck-i">Both keys and the handbook</li>
+      </ul>
+    </div>
+    <div class="ck-group">
+      <h3>On the car</h3>
+      <ul class="ck-list" role="list">
+        <li class="ck-i">Paint depth on every panel</li>
+        <li class="ck-i">Panel gaps and signs of accident repair</li>
+        <li class="ck-i">Tyres: matching brand, tread and age</li>
+        <li class="ck-i">Brake discs and pads</li>
+        <li class="ck-i">Wheels for kerb damage and cracks</li>
+        <li class="ck-i">Underneath for leaks and rust</li>
+        <li class="ck-i">Engine bay, oil and coolant</li>
+        <li class="ck-i">Interior wear matches the mileage</li>
+      </ul>
+    </div>
+    <div class="ck-group">
+      <h3>On the road</h3>
+      <ul class="ck-list" role="list">
+        <li class="ck-i">Starts cleanly from cold</li>
+        <li class="ck-i">No warning lights once it’s running</li>
+        <li class="ck-i">Gearbox and clutch through every gear</li>
+        <li class="ck-i">Brakes pull up straight with no judder</li>
+        <li class="ck-i">Steering runs true with no pull</li>
+        <li class="ck-i">No knocks or clunks from the suspension</li>
+        <li class="ck-i">Every electric works</li>
+        <li class="ck-i">Air conditioning blows cold</li>
+      </ul>
+    </div>
+  </div>
 </div></section>
 
 <section class="sec" id="about"><div class="wrap about-in">
@@ -428,7 +557,7 @@ transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
   </figure>
   <div class="about-words">
     <h2>I’m Dan Carroll</h2>
-    <p class="lead">I’ve been around specialist cars since I was 15, when I ran online sales for a Porsche parts specialist.</p>
+    <p class="lead">I started out running online sales for a Porsche parts specialist, and I’ve been around specialist cars ever since.</p>
     <p>For nearly ten years since, I’ve worked in financial services, looking after clients. It taught me to listen and to keep people informed at every step.</p>
     <p>DC Motoring brings the two together. You tell me the car you want. I find it and look after you until it’s yours.</p>
     <dl class="about-facts">
@@ -438,12 +567,33 @@ transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
   </div>
 </div></section>
 
+<section class="sec compare" id="compare"><div class="wrap">
+  <div class="sec-head lift">
+    <h2>On your own, or with me</h2>
+    <p class="lead">What changes when I find the car for you.</p>
+  </div>
+  <table class="cmp">
+    <caption class="vh">Buying a car on your own compared with buying through DC Motoring</caption>
+    <thead>
+      <tr><td></td><th scope="col">On your own</th><th scope="col" class="cmp-me">With me</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Finding it</th><td data-label="On your own">Evenings on the big websites, chasing adverts that have already sold</td><td class="cmp-me" data-label="With me">I search dealers, specialists, auctions and private sellers across the UK</td></tr>
+      <tr><th scope="row">Checking it</th><td data-label="On your own">A quick look round and the seller’s word</td><td class="cmp-me" data-label="With me">I see it in person and go through 24 checks</td></tr>
+      <tr><th scope="row">Driving it</th><td data-label="On your own">A short drive with the seller in the passenger seat</td><td class="cmp-me" data-label="With me">A proper test drive on different roads</td></tr>
+      <tr><th scope="row">The price</th><td data-label="On your own">You haggle on your own</td><td class="cmp-me" data-label="With me">I negotiate the price and terms for you</td></tr>
+      <tr><th scope="row">Your time</th><td data-label="On your own">Days off and long drives to see cars that aren’t right</td><td class="cmp-me" data-label="With me">One call to start, then updates from me until it’s yours</td></tr>
+      <tr><th scope="row">Paperwork</th><td data-label="On your own">Yours to sort</td><td class="cmp-me" data-label="With me">Done before you get the keys</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
 <section class="sec faq" id="questions"><div class="wrap faq-in">
   <h2 class="lift">Questions people ask</h2>
   <div>
     <details open>
       <summary>What cars do you source?</summary>
-      <p>Supercars, sports cars and high-end SUVs and saloons. If you’re after something else, ring me and ask.</p>
+      <p>Supercars, sports cars and high-end SUVs and saloons. If you’re after something else, just ask.</p>
     </details>
     <details>
       <summary>Do you cover my area?</summary>
@@ -670,32 +820,6 @@ transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
     el.textContent = '0';
     io.observe(el);
   });
-})();
-
-// How it works: the live figure is for wide screens only. Phones keep the still and never fetch the script.
-(function () {
-  var how = document.getElementById('how');
-  if (!how || !('IntersectionObserver' in window) || !window.matchMedia || !window.PointerEvent) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var wide = window.matchMedia('(min-width:60rem)');
-  var io = null, done = false;
-  function load() {
-    if (done) return; done = true;
-    if (io) io.disconnect();
-    var s = document.createElement('script');
-    s.src = 'js/how-figure.js';
-    s.fetchPriority = 'low';
-    document.head.appendChild(s);
-  }
-  function watch() {
-    if (done || io || !wide.matches) return;
-    io = new IntersectionObserver(function (entries) {
-      for (var i = 0; i < entries.length; i++) if (entries[i].isIntersecting) { load(); return; }
-    }, { rootMargin: '600px 0px' });
-    io.observe(how);
-  }
-  watch();
-  if (wide.addEventListener) wide.addEventListener('change', watch);
 })();
 </script>
 </body>
