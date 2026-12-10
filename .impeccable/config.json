@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-09T21:39:12.541Z",
+        "reason": "Claude: static file scan has no layout and misreads leading; rendered scan at 1280 and 390 finds no text under 1.3x (body and lead text 1.35-1.6)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-09T21:39:12.565Z",
+        "reason": "Claude: full-bleed sections take their inline padding from the inner .wrap, and card text is absolutely inset 1rem; rendered scan at 1280 and 390 reports none"
+      }
+    ]
+  }
+}
