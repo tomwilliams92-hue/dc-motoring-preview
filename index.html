@@ -733,12 +733,12 @@ transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
     <form id="call-form" method="post" action="#call" data-webhook="">
       <div class="f">
         <label for="cf-name">Your name</label>
-        <input id="cf-name" name="name" type="text" autocomplete="name" enterkeyhint="next" required aria-invalid="false" data-error="cf-name-err">
+        <input id="cf-name" name="name" type="text" maxlength="80" autocomplete="name" enterkeyhint="next" required aria-invalid="false" data-error="cf-name-err">
         <p class="error-msg" id="cf-name-err"><svg viewBox="0 0 20 20" role="img" aria-label="Error"><circle cx="10" cy="10" r="9" fill="currentColor"/><path class="k" d="M10 5.5v5.5" stroke-width="2" stroke-linecap="round"/><circle class="k" cx="10" cy="14.25" r="1.25"/></svg><span>Enter your name.</span></p>
       </div>
       <div class="f">
         <label for="cf-tel">Phone number</label>
-        <input id="cf-tel" name="phone" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next" required pattern="[0-9+ \(\)\-]{9,20}" aria-invalid="false" data-error="cf-tel-err" data-missing="Enter your phone number." data-mismatch="That doesn’t look like a phone number. Use digits only, for example 07700 900123.">
+        <input id="cf-tel" name="phone" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" enterkeyhint="next" required pattern="[0-9+ \(\)\-]{9,20}" aria-invalid="false" data-error="cf-tel-err" data-missing="Enter your phone number." data-mismatch="That doesn’t look like a phone number. Use digits only, for example 07700 900123.">
         <p class="error-msg" id="cf-tel-err"><svg viewBox="0 0 20 20" role="img" aria-label="Error"><circle cx="10" cy="10" r="9" fill="currentColor"/><path class="k" d="M10 5.5v5.5" stroke-width="2" stroke-linecap="round"/><circle class="k" cx="10" cy="14.25" r="1.25"/></svg><span>Enter your phone number.</span></p>
       </div>
       <fieldset class="f">
@@ -752,7 +752,7 @@ transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
       </fieldset>
       <div class="f">
         <label for="cf-car">What car are you after? <span class="opt-word">(optional)</span></label>
-        <textarea id="cf-car" name="car" rows="3" enterkeyhint="enter"></textarea>
+        <textarea id="cf-car" name="car" rows="3" maxlength="600" enterkeyhint="enter"></textarea>
       </div>
       <div class="hp" aria-hidden="true"><label for="cf-website">Leave this empty</label><input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
       <div class="form-foot">
