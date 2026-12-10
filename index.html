@@ -166,7 +166,11 @@ html{scroll-behavior:smooth}
 .rail-list{display:flex;gap:1rem;inline-size:max-content;padding-inline:var(--gut)}
 .card{position:relative;flex:none;block-size:var(--h);inline-size:calc(var(--h) * .8);overflow:hidden;border-radius:4px;background:var(--ink);color:var(--white);scroll-snap-align:start}
 .card-wide{inline-size:calc(var(--h) * 1.6)}
-.card img{position:absolute;inset:0;inline-size:100%;block-size:100%;max-inline-size:none;object-fit:cover}
+.card img{position:absolute;inset:0;inline-size:100%;block-size:100%;max-inline-size:none;object-fit:cover;transition:transform .6s var(--ease)}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+.card:not(.card-ask){cursor:default}
+.card:hover img{transform:scale(1.07) translate(calc(var(--px,0) * 3%),calc(var(--py,0) * 3%))}
+}
 .card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--shade-3),var(--shade-1) 30%,transparent 55%)}
 .card-txt{position:absolute;z-index:1;inset-inline:1.5rem;inset-block-end:1.5rem}
 .card-tag{display:inline-block;padding:.25rem .75rem;border:1px solid var(--rule-on-photo);border-radius:4px;font-size:var(--fs-small);line-height:1.5}
@@ -184,6 +188,13 @@ html{scroll-behavior:smooth}
 .how{background:var(--green);color:var(--white)}
 .how-in{display:grid;gap:3rem}
 .how-head .lead{color:var(--pale)}
+.how-fig{display:none;position:relative;aspect-ratio:400/320;inline-size:100%;max-inline-size:30rem;margin-block-start:2rem;opacity:0;transition:opacity .6s var(--ease);--hairline-plate:var(--green);--hairline-hi:var(--white);--hairline-edge:#A3AEA0;--hairline-mid:#6F8273;--hairline-lo:#46604F;--hairline-stroke:1}
+.how-fig.live{opacity:1}
+.how-stage{position:absolute;inset:0}
+.how-stage svg{display:block;inline-size:100%;block-size:100%}
+.how.live .tl-step h3{transition:color .3s var(--ease)}
+.how.live .tl-step.on h3{color:var(--white)}
+.how.live .tl-step:not(.on) h3{color:var(--pale)}
 .tl{display:grid}
 .tl-step{--nw:calc(var(--fs-fact) * 1.25);position:relative;display:grid;grid-template-columns:var(--nw) minmax(0,1fr);column-gap:1rem;padding-block-end:3rem}
 .tl-step:last-child{padding-block-end:0}
@@ -203,6 +214,7 @@ html{scroll-behavior:smooth}
 @media (min-width:60rem){
 .how-in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:4rem;align-items:start}
 .how-head{position:sticky;inset-block-start:3rem}
+@media (hover:hover){.js .how-fig{display:block}}
 .tl-step{column-gap:2rem}
 }
 @keyframes fill{from{transform:scaleY(0)}to{transform:scaleY(1)}}
@@ -218,7 +230,9 @@ html{scroll-behavior:smooth}
 .ck-count b{font-size:var(--fs-big);font-weight:600;line-height:1;letter-spacing:-.02em;color:var(--green);font-variant-numeric:tabular-nums}
 .ck-count span{color:var(--mid);max-inline-size:16ch;line-height:1.35}
 .ck-groups{display:grid;gap:3rem;margin-block-start:3rem}
-.ck-group h3{padding-block-end:1rem;border-block-end:2px solid var(--green)}
+.ck-group h3{display:flex;align-items:center;gap:1rem;padding-block-end:1rem;border-block-end:2px solid var(--green)}
+.ck-ico{display:grid;place-items:center;flex:none;inline-size:3rem;block-size:3rem;border-radius:8px;background:var(--green);color:var(--white)}
+.ck-ico svg{inline-size:1.5rem;block-size:1.5rem}
 .ck-list li{position:relative;padding-block:.75rem;padding-inline-start:2rem;border-block-end:1px solid var(--line);line-height:1.45}
 .ck-list li::before{content:"";position:absolute;inset-inline-start:.25rem;inset-block-start:1.05rem;inline-size:.5rem;block-size:.9rem;border:solid var(--green);border-width:0 2px 2px 0;transform:rotate(45deg)}
 @media (min-width:48rem){.checks-head{grid-template-columns:minmax(0,1fr) auto}}
@@ -227,21 +241,22 @@ html{scroll-behavior:smooth}
 .cmp{inline-size:100%;margin-block-start:2rem;border-collapse:collapse;text-align:start}
 .cmp th,.cmp td{padding:1rem;border-block-end:1px solid var(--line);text-align:start;vertical-align:top;line-height:1.45}
 .cmp thead th{font-size:var(--fs-small);font-weight:600;color:var(--mid)}
-.cmp thead .cmp-me{color:var(--green)}
+.cmp thead th.cmp-me{background:var(--green);color:var(--white);font-size:var(--fs-lead);border-radius:8px 8px 0 0;border-block-end-color:var(--rule-on-green)}
 .cmp tbody th{font-weight:600;padding-inline-start:0}
 .cmp td{color:var(--mid)}
-.cmp td.cmp-me{background:var(--stone);color:var(--ink);font-weight:600}
-.cmp td.cmp-me::before{content:"";display:inline-block;inline-size:.45rem;block-size:.8rem;margin-inline-end:.75rem;border:solid var(--green);border-width:0 2px 2px 0;transform:translateY(-.1em) rotate(45deg)}
-@media (min-width:48rem){.cmp th[scope=row]{inline-size:22%}.cmp thead .cmp-me{background:var(--stone)}}
+.cmp td.cmp-me{background:var(--green);color:var(--white);font-weight:600;border-block-end-color:var(--rule-on-green)}
+.cmp tbody tr:last-child td.cmp-me{border-block-end:0;border-radius:0 0 8px 8px}
+.cmp td.cmp-me::before{content:"";display:inline-block;inline-size:.45rem;block-size:.8rem;margin-inline-end:.75rem;border:solid var(--white);border-width:0 2px 2px 0;transform:translateY(-.1em) rotate(45deg)}
+@media (min-width:48rem){.cmp th[scope=row]{inline-size:22%}.cmp td.cmp-me,.cmp thead th.cmp-me{padding-inline:1.5rem}}
 @media (max-width:47.99rem){
 .cmp thead{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
 .cmp tr{display:grid;padding-block:1rem;border-block-end:1px solid var(--line)}
 .cmp th,.cmp td{display:block;border:0;padding:0}
 .cmp tbody th{font-size:var(--fs-lead);margin-block-end:.75rem}
 .cmp td{padding-block:.5rem}
-.cmp td.cmp-me{padding:.75rem 1rem;border-radius:4px}
+.cmp td.cmp-me{padding:1rem;border-radius:8px}
 .cmp td::before{content:attr(data-label);display:block;font-size:var(--fs-small);font-weight:400;color:var(--mid)}
-.cmp td.cmp-me::before{content:attr(data-label);display:block;inline-size:auto;block-size:auto;margin:0;border:0;transform:none;color:var(--green);font-weight:600}
+.cmp td.cmp-me::before{content:attr(data-label);display:block;inline-size:auto;block-size:auto;margin:0;border:0;transform:none;color:var(--pale);font-weight:600}
 }
 .about-in{display:grid}
 .about-photo img{inline-size:100%;aspect-ratio:4 / 5;object-fit:cover;object-position:50% 30%;border-radius:4px 4px 0 0}
@@ -400,9 +415,9 @@ transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 </section>
 
 <section class="facts" aria-label="Dan in three facts"><div class="wrap facts-grid">
-  <div class="fact"><b>Porsche</b><span>specialist where I started out</span></div>
-  <div class="fact"><b>Nearly <span class="n" data-count="10">10</span> years</b><span>looking after clients</span></div>
-  <div class="fact"><b>Whole UK</b><span>searched for your car</span></div>
+  <div class="fact"><b>Ex-Porsche</b><span>specialist, where my love for cars started</span></div>
+  <div class="fact"><b>Nearly <span class="n" data-count="10">10</span> years</b><span>of relationship management experience</span></div>
+  <div class="fact"><b>UK-wide</b><span>car search</span></div>
 </div></section>
 
 <section class="sec cars" id="cars">
@@ -447,6 +462,7 @@ transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
   <div class="how-head sec-head lift">
     <h2>How it works</h2>
     <p class="lead">Six steps from the first call to handing you the keys. You know where things stand at every one.</p>
+    <div class="how-fig" aria-hidden="true"></div>
   </div>
   <ol class="tl" role="list">
     <li class="tl-step">
@@ -510,7 +526,7 @@ transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
   </div>
   <div class="ck-groups">
     <div class="ck-group">
-      <h3>The paperwork</h3>
+      <h3><span class="ck-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h8l4 4v14h-12z"/><path d="M14.5 3v4h4"/><path d="M9.5 12h6M9.5 15.5h6M9.5 8.5h2.5"/></svg></span>The paperwork</h3>
       <ul class="ck-list" role="list">
         <li class="ck-i">MOT history and advisories on the DVSA record</li>
         <li class="ck-i">Mileage matches the MOT and service records</li>
@@ -523,7 +539,7 @@ transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
       </ul>
     </div>
     <div class="ck-group">
-      <h3>On the car</h3>
+      <h3><span class="ck-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 15.5v-2.2l3-1.3 3.2-3.4h5.6l3.9 3.4 3.3.9v2.6"/><path d="M8.7 8.6l-.9 3.4h9.7"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/><path d="M9 16h6M2.5 16H5M19 16h2.5"/></svg></span>On the car</h3>
       <ul class="ck-list" role="list">
         <li class="ck-i">Paint depth on every panel</li>
         <li class="ck-i">Panel gaps and signs of accident repair</li>
@@ -536,7 +552,7 @@ transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
       </ul>
     </div>
     <div class="ck-group">
-      <h3>On the road</h3>
+      <h3><span class="ck-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M3.3 10.3c3.2-.9 5.7-.6 6.4 1M20.7 10.3c-3.2-.9-5.7-.6-6.4 1M12 14.5V21"/></svg></span>On the road</h3>
       <ul class="ck-list" role="list">
         <li class="ck-i">Starts cleanly from cold</li>
         <li class="ck-i">No warning lights once it’s running</li>
@@ -821,6 +837,56 @@ transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
     io.observe(el);
   });
 })();
+
+// How it works: the supercar drawing. Wide screens with a mouse only, fetched when the section is near.
+(function () {
+  var box = document.querySelector('.how-fig');
+  if (!box || !('IntersectionObserver' in window)) return;
+  var wide = window.matchMedia('(min-width: 60rem) and (hover: hover)');
+  var loaded = false;
+  var io = new IntersectionObserver(function (entries) {
+    if (loaded || !entries[0].isIntersecting || !wide.matches) return;
+    loaded = true;
+    io.disconnect();
+    var s = document.createElement('script');
+    s.src = 'js/how-figure.js';
+    document.body.appendChild(s);
+  }, { rootMargin: '600px 0px' });
+  io.observe(document.getElementById('how'));
+})();
+
+// Car photos: on a mouse, the photo eases in a little and drifts towards the pointer.
+(function () {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.card:not(.card-ask)').forEach(function (card) {
+    card.addEventListener('pointermove', function (e) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--px', (((e.clientX - r.left) / r.width) - 0.5).toFixed(3));
+      card.style.setProperty('--py', (((e.clientY - r.top) / r.height) - 0.5).toFixed(3));
+    });
+    card.addEventListener('pointerleave', function () {
+      card.style.setProperty('--px', 0);
+      card.style.setProperty('--py', 0);
+    });
+  });
+})();
+</script>
+<div class="gp" role="group" aria-label="Try a background colour"><span><b></b></span><button type="button" data-c="#F4F2EC" aria-pressed="false" title="Stone" aria-label="Stone" style="--c:#F4F2EC"><i></i></button><button type="button" data-c="#F1F2F1" aria-pressed="false" title="Grey" aria-label="Grey" style="--c:#F1F2F1"><i></i></button><button type="button" data-c="#ECF1ED" aria-pressed="false" title="Green tint" aria-label="Green tint" style="--c:#ECF1ED"><i></i></button><button type="button" data-c="#FFFFFF" aria-pressed="false" title="White" aria-label="White" style="--c:#FFFFFF"><i></i></button></div>
+<style>
+.gp{position:fixed;z-index:50;inset-block-end:.75rem;inset-inline-start:.75rem;display:flex;align-items:center;gap:.5rem;padding:.25rem .25rem .25rem .75rem;border-radius:8px;background:var(--ink);color:var(--pale);font-size:.875rem}
+.gp b{color:var(--white);font-weight:600}
+.gp button{inline-size:2.75rem;block-size:2.75rem;display:grid;place-items:center;border:0;border-radius:4px;background:none;cursor:pointer}
+.gp button i{inline-size:1.5rem;block-size:1.5rem;border-radius:50%;background:var(--c);outline:1px solid rgb(255 255 255 / .35)}
+.gp button[aria-pressed=true] i{outline:2px solid var(--white);outline-offset:3px}
+.white-ground .facts,.white-ground .checks,.white-ground .call-band{border-block:1px solid var(--line)}
+</style>
+<script>
+(function(){var bs=document.querySelectorAll('.gp button'),r=document.documentElement,lab=document.querySelector('.gp b');
+function set(c){var hit=null;bs.forEach(function(b){var on=b.dataset.c===c;b.setAttribute('aria-pressed',on);if(on)hit=b});if(!hit)return;r.style.setProperty('--stone',c);r.classList.toggle('white-ground',c==='#FFFFFF');lab.textContent=hit.title;try{localStorage.setItem('dc-ground',c)}catch(e){}}
+bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.c)})});
+var q=new URLSearchParams(location.search).get('ground'),saved;try{saved=localStorage.getItem('dc-ground')}catch(e){}
+set('#F4F2EC');if(saved)set(saved);if(q)set('#'+q.toUpperCase());})();
 </script>
 </body>
 </html>
