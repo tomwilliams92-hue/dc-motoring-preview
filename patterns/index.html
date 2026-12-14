@@ -13,14 +13,17 @@ html{background:#EEEDEA;color:var(--ink);font:400 16px/1.5 Geist,system-ui,sans-
 img{display:block}
 .wrap{max-width:1440px;margin:0 auto;padding:48px 32px 96px}
 header.top{display:grid;gap:12px;max-width:880px;margin-bottom:32px}
-.kicker{font:500 13px/1 "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+.kicker{font:500 13px/1.5 "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
 h1{font-weight:600;font-size:clamp(32px,4vw,52px);line-height:1.05;letter-spacing:-.04em}
 header.top p{color:var(--grey);font-size:18px;max-width:720px}
 h2{font-weight:600;font-size:28px;letter-spacing:-.03em;line-height:1.1;margin:64px 0 16px}
 
-.lbl{font:500 13px/1 "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin-bottom:8px}
-.switch{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:24px}
+.lbl{font:500 13px/1.5 "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin-bottom:8px}
+.switch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:24px}
 #texsw{grid-template-columns:repeat(5,1fr)}
+#smsw{grid-template-columns:repeat(4,1fr)}
+.switch button small{font-size:13px;line-height:1.3;color:var(--grey)}
+.switch button[aria-pressed=true] small{color:#C9C6C0}
 .switch button i{display:block;height:28px;border-radius:6px;margin-bottom:4px;background-color:var(--green);background-size:256px;background-blend-mode:soft-light}
 .switch button{font:inherit;text-align:left;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:grid;gap:4px;transition:border-color .15s ease,background-color .15s ease}
 .switch button b{font:500 12px/1 "Geist Mono",monospace;letter-spacing:.1em;color:var(--grey)}
@@ -34,11 +37,14 @@ button:focus-visible{outline:2px solid var(--verm);outline-offset:2px}
 .fit{position:relative;overflow:hidden}
 .about{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
 .about h2{margin:0;font-weight:600;font-size:24px;letter-spacing:-.03em;line-height:1.15;margin-bottom:8px}
-.about .k{font:500 12px/1 "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin-bottom:8px}
+.about .k{font:500 12px/1.5 "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin-bottom:8px}
 .about p{color:#2E3331}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:16px}
+#gridS{grid-template-columns:repeat(2,1fr)}
 .thumb{font:inherit;text-align:left;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:12px;transition:border-color .15s ease}
 .thumb:hover{border-color:#B9B6AF}
+.thumb[aria-current=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.sub{color:var(--grey);margin:-8px 0 16px;max-width:720px}
 .thumb .cap{display:flex;gap:12px;align-items:baseline;padding:0 4px 4px}
 .thumb .cap b{font:500 12px/1 "Geist Mono",monospace;letter-spacing:.1em;color:var(--grey)}
 .thumb .cap span{font-weight:600}
@@ -49,6 +55,7 @@ button:focus-visible{outline:2px solid var(--verm);outline-offset:2px}
 .note ul{padding-left:20px;display:grid;gap:8px}
 .note b{font-weight:600}
 .note a{color:var(--ink)}
+.note.wide{grid-column:1/-1}
 
 /* ---------- the mock scene: 1400 x 1100, scaled to fit ---------- */
 .scene{position:absolute;left:0;top:0;width:1400px;height:1100px;transform-origin:0 0;display:grid;grid-template-columns:920px 448px;gap:32px;font-family:Geist,sans-serif}
@@ -120,30 +127,29 @@ button:focus-visible{outline:2px solid var(--verm);outline-offset:2px}
 .t-stone{--tex:url(assets/tex-stone.jpg)}
 .t-metal{--tex:url(assets/tex-brushed.jpg)}
 .t-grain{--tex:url(assets/tex-grain.jpg)}
-.pA .pat::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='168' viewBox='0 0 168 168'%3E%3Cpath d='M-168 0L0 168' stroke='%23E34234' stroke-opacity='0.8' stroke-width='2.24' fill='none'/%3E%3Cpath d='M-168 168L0 0' stroke='%23E34234' stroke-opacity='0.8' stroke-width='2.24' fill='none'/%3E%3Cpath d='M-140 0L28 168' stroke='%23F5E8D5' stroke-opacity='0.24' stroke-width='2.24' fill='none'/%3E%3Cpath d='M-140 168L28 0' stroke='%23F5E8D5' stroke-opacity='0.24' stroke-width='2.24' fill='none'/%3E%3Cpath d='M-112 0L56 168' stroke='%23F5E8D5' stroke-opacity='0.24' stroke-width='2.24' fill='none'/%3E%3Cpath d='M-112 168L56 0' stroke='%23F5E8D5' stroke-opacity='0.24' stroke-width='2.24' fill='none'/%3E%3Cpath d='M-84 0L84 168' stroke='%23F5E8D5' stroke-opacity='0.24' stroke-width='2.24' fill='none'/%3E%3Cpath d='M-84 168L84 0' stroke='%23F5E8D5' stroke-opacity='0.24' stroke-width='2.24' fill='none'/%3E%3Cpath d='M-56 0L112 168' stroke='%23F5E8D5' stroke-opacity='0.24' stroke-width='2.24' fill='none'/%3E%3Cpath d='M-56 168L112 0' stroke='%23F5E8D5' stroke-opacity='0.24' stroke-width='2.24' fill='none'/%3E%3Cpath d='M-28 0L140 168' stroke='%23F5E8D5' stroke-opacity='0.24' stroke-width='2.24' fill='none'/%3E%3Cpath d='M-28 168L140 0' stroke='%23F5E8D5' stroke-opacity='0.24' stroke-width='2.24' fill='none'/%3E%3Cpath d='M0 0L168 168' stroke='%23E34234' stroke-opacity='0.8' stroke-width='2.24' fill='none'/%3E%3Cpath d='M0 168L168 0' stroke='%23E34234' stroke-opacity='0.8' stroke-width='2.24' fill='none'/%3E%3Cpath d='M28 0L196 168' stroke='%23F5E8D5' stroke-opacity='0.24' stroke-width='2.24' fill='none'/%3E%3Cpath d='M28 168L196 0' stroke='%23F5E8D5' stroke-opacity='0.24' stroke-width='2.24' fill='none'/%3E%3Cpath d='M56 0L224 168' stroke='%23F5E8D5' stroke-opacity='0.24' stroke-width='2.24' fill='none'/%3E%3Cpath d='M56 168L224 0' stroke='%23F5E8D5' stroke-opacity='0.24' stroke-width='2.24' fill='none'/%3E%3Cpath d='M84 0L252 168' stroke='%23F5E8D5' stroke-opacity='0.24' stroke-width='2.24' fill='none'/%3E%3Cpath d='M84 168L252 0' stroke='%23F5E8D5' stroke-opacity='0.24' stroke-width='2.24' fill='none'/%3E%3Cpath d='M112 0L280 168' stroke='%23F5E8D5' stroke-opacity='0.24' stroke-width='2.24' fill='none'/%3E%3Cpath d='M112 168L280 0' stroke='%23F5E8D5' stroke-opacity='0.24' stroke-width='2.24' fill='none'/%3E%3Cpath d='M140 0L308 168' stroke='%23F5E8D5' stroke-opacity='0.24' stroke-width='2.24' fill='none'/%3E%3Cpath d='M140 168L308 0' stroke='%23F5E8D5' stroke-opacity='0.24' stroke-width='2.24' fill='none'/%3E%3Cpath d='M168 0L336 168' stroke='%23E34234' stroke-opacity='0.8' stroke-width='2.24' fill='none'/%3E%3Cpath d='M168 168L336 0' stroke='%23E34234' stroke-opacity='0.8' stroke-width='2.24' fill='none'/%3E%3C/svg%3E");background-size:84px 84px}
-.pB .pat::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M0 0L28 28' stroke='%23F5E8D5' stroke-opacity='0.26' stroke-width='2.24' fill='none'/%3E%3Cpath d='M28 0L0 28' stroke='%23E34234' stroke-opacity='0.6' stroke-width='2.24' fill='none'/%3E%3C/svg%3E");background-size:14px 14px}
+.pat::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M0 0L28 28M28 0L0 28' stroke='%23F5E8D5' stroke-opacity='1' stroke-width='2.24' fill='none'/%3E%3C/svg%3E");background-size:14px 14px;opacity:var(--kn)}
+.pat::before{opacity:var(--red)}
 .pC .pat::before{background:radial-gradient(circle at 15% 110%,rgba(227,66,52,.95),rgba(227,66,52,.5) 18%,rgba(227,66,52,.12) 36%,transparent 52%)}
-.pC .pat::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M0 0L28 28M28 0L0 28' stroke='%23F5E8D5' stroke-opacity='0.24' stroke-width='2.24' fill='none'/%3E%3C/svg%3E");background-size:14px 14px}
-.pD .pat::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M0 0L28 28M28 0L0 28' stroke='%23E34234' stroke-opacity='1' stroke-width='2.24' fill='none'/%3E%3C/svg%3E");background-size:14px 14px;-webkit-mask-image:linear-gradient(to top right,#000 40%,transparent 88%);mask-image:linear-gradient(to top right,#000 40%,transparent 88%)}
-.pD .pat::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M0 0L28 28M28 0L0 28' stroke='%23F5E8D5' stroke-opacity='0.24' stroke-width='2.24' fill='none'/%3E%3C/svg%3E");background-size:14px 14px;-webkit-mask-image:linear-gradient(to top right,transparent 20%,#000 80%);mask-image:linear-gradient(to top right,transparent 20%,#000 80%)}
 .pE .pat{background-color:var(--obs)}
 .pE .pat::before{background:url(assets/smoke-left.webp) left bottom/cover no-repeat}
 .pF .pat::before{background:url(assets/smoke-right.webp) right bottom/cover no-repeat}
-.pE .banner::before,.pF .banner::before{background:url(assets/smoke-right.webp) right bottom/auto 135% no-repeat}
-.pE .cardb::before,.pF .cardb::before{background:url(assets/smoke-right.webp) right bottom/72% auto no-repeat}
+.pE .banner::before,.pF .banner::before{background:url(assets/smoke-right.webp) right bottom/auto 135% no-repeat;-webkit-mask-image:linear-gradient(to right,transparent 400px,#000 560px);mask-image:linear-gradient(to right,transparent 400px,#000 560px)}
+.pE .cardb::before,.pF .cardb::before{background:url(assets/smoke-right.webp) right bottom/72% auto no-repeat;transform:scaleY(-1)}
 .pE .band::before,.pF .band::before{background:none}
 .pE .quote::before,.pF .quote::before{background:url(assets/smoke-right.webp) right bottom/115% auto no-repeat;transform:scaleY(-1)}
 .pE .ig .t::before,.pF .ig .t::before{background:url(assets/smoke-right.webp) right bottom/190% auto no-repeat;transform:scaleY(-1)}
 .pC .quote::before{transform:scale(-1,-1)}
-.pE .pat::after,.pF .pat::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M0 0L28 28M28 0L0 28' stroke='%23F5E8D5' stroke-opacity='0.24' stroke-width='2.24' fill='none'/%3E%3C/svg%3E");background-size:14px 14px;opacity:.75}
+.pC .banner::before{transform:scaleX(-1)}
+.pC .cardb::before{transform:scale(-1,-1)}
 
 @media (max-width:820px){
   .wrap{padding:32px 16px 64px}
   .switch{grid-template-columns:repeat(3,1fr)}
   #texsw{grid-template-columns:repeat(3,1fr)}
+  #smsw{grid-template-columns:repeat(2,1fr)}
   .stage{padding:12px;border-radius:16px}
   .about,.notes{grid-template-columns:1fr;gap:20px}
-  .grid{grid-template-columns:1fr}
+  .grid,#gridS{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -153,12 +159,16 @@ button:focus-visible{outline:2px solid var(--verm);outline-offset:2px}
   <header class="top">
     <div class="kicker">DC Motoring · pattern and social options · 14.12.2026</div>
     <h1>More vermillion in the pattern, and a texture behind it</h1>
-    <p>Each pattern keeps the knurl from the brand book and adds red in its own way. The texture sits behind it so the flat colour has some depth. Pick one of each to see them on the cover, the back of the card, two posts and the Instagram profile.</p>
+    <p>The cross stitch is now cream only, and both it and the smoke can be turned down to find the right strength. The smoke and glow are kept clear of the two vermillion lines either side of the logo's tagline. Pick a pattern, a texture and the two strengths to see them on the cover, the back of the card, two posts and the Instagram profile.</p>
   </header>
 
   <div class="lbl">1 · Pattern</div>
   <div class="switch" role="group" aria-label="Pattern" id="switch"></div>
-  <div class="lbl">2 · Texture behind it</div>
+  <div class="lbl">2 · Cross stitch strength</div>
+  <div class="switch" role="group" aria-label="Cross stitch strength" id="knsw"></div>
+  <div class="lbl">3 · Smoke or glow strength</div>
+  <div class="switch" role="group" aria-label="Smoke or glow strength" id="smsw"></div>
+  <div class="lbl">4 · Texture behind it</div>
   <div class="switch" role="group" aria-label="Texture" id="texsw"></div>
 
   <section class="stage">
@@ -166,24 +176,41 @@ button:focus-visible{outline:2px solid var(--verm);outline-offset:2px}
     <div class="about" id="about"></div>
   </section>
 
-  <h2>All six patterns side by side, with the texture you picked</h2>
-  <div class="grid" id="grid"></div>
+  <h2>Smoke strength side by side</h2>
+  <p class="sub">The pattern you picked, with the smoke or glow at each strength. Click one to choose it.</p>
+  <div class="grid" id="gridS"></div>
+  <h2>Cross stitch strength side by side</h2>
+  <p class="sub">The same again, this time changing only the cream cross stitch.</p>
+  <div class="grid" id="gridN"></div>
+  <h2>The three patterns side by side, with your settings</h2>
+  <div class="grid" id="gridP"></div>
 
   <h2>Notes</h2>
   <div class="notes">
     <div class="note">
       <h3>My suggestion</h3>
-      <p><b>B (two-tone knurl)</b> for the small things: the profile picture, the highlight circles and the back of the card. It puts a lot of red into a small space and still reads as the brand pattern.</p>
-      <p><b>E or F (smoke)</b> for the big things: the cover photo, story backgrounds and quote posts. The knurl sits over the smoke in both, so they look like one family.</p>
-      <p><b>Leather</b> behind both. It's the material of the cars Dan sells, it reads as quality without shouting, and it's far less used in car marketing than carbon fibre, which also clashes with the knurl's crosshatch (I tried it).</p>
+      <p><b>E (smoke on obsidian)</b> for the cover photo, story backgrounds and quote posts, or <b>F</b> if Dan would rather the green led.</p>
+      <p><b>Cross stitch at 16%.</b> It's still there when you look for it, and it no longer fights the smoke. 24% is the brand book now, and 10% all but disappears on a phone.</p>
+      <p><b>Smoke at 65%.</b> Enough red to own the colour without taking over the post. 80% works for a one-off launch post that needs more punch.</p>
+      <p><b>Leather</b> behind both. It's the material of the cars Dan sells, it reads as quality without shouting, and it's far less used in car marketing than carbon fibre, which also clashes with the cross stitch (I tried it).</p>
       <p>The smoke is real artwork from Vecteezy, recoloured to the brand vermillion. The textures are still drawn by code to show the idea, and real photos of them will look better.</p>
+    </div>
+    <div class="note">
+      <h3>Keeping the logo clean</h3>
+      <p>The only vermillion in the logo is the two short lines either side of the tagline, at its bottom corners. The smoke and glow never sit behind them:</p>
+      <ul>
+        <li><b>Cover photo.</b> The smoke rises on the right and fades to nothing well before the logo ends.</li>
+        <li><b>Back of the card.</b> The smoke drifts in from the top corner, away from the tagline.</li>
+        <li><b>Glow (C).</b> On the cover it comes from the right, and on the card from the top corner.</li>
+      </ul>
+      <p>The monogram has no vermillion, so the smoke can sit behind it on the profile picture and the highlight circles. The same rule goes in the brand book: keep the bottom corners of the full logo on plain pattern.</p>
     </div>
     <div class="note">
       <h3>Getting the texture</h3>
       <ul>
         <li><b>Leather.</b> The best version is Dan's own: a close, flat-lit photo of the seat or dash of a car he's sourced, taken on a phone in daylight. That gives the brand a texture nobody else has.</li>
         <li><b>Stone or metal.</b> Search Pexels or Unsplash for "dark slate texture" or "brushed aluminium texture". Free for commercial use.</li>
-        <li><b>Use it quietly.</b> Turn the photo black and white, then lay it over the green or black at low strength ("soft light" in Canva or Photoshop) so the colour stays exact and the knurl still reads.</li>
+        <li><b>Use it quietly.</b> Turn the photo black and white, then lay it over the green or black at low strength ("soft light" in Canva or Photoshop) so the colour stays exact and the cross stitch still reads.</li>
       </ul>
     </div>
     <div class="note">
@@ -191,7 +218,7 @@ button:focus-visible{outline:2px solid var(--verm);outline-offset:2px}
       <p>For print, real textured card beats a printed texture. Vistaprint's linen or soft-touch finish, or Moo's cotton card, gives the back of the card a feel that matches the texture on screen, at a small extra cost.</p>
       <p>A printed texture on a small card mostly looks like dirt from arm's length, so keep the card back flat colour with the pattern, and let the stock do the texture.</p>
     </div>
-    <div class="note">
+    <div class="note wide">
       <h3>The smoke</h3>
       <p>The smoke is a free vector from Vecteezy. The free licence is fine for commercial use, but every design that uses it has to carry the credit "Vecteezy.com" somewhere (a small line in a post caption is enough). A Vecteezy Pro licence drops the credit. If Dan wants something nobody else can download, these are the other routes:</p>
       <ul>
@@ -249,49 +276,57 @@ button:focus-visible{outline:2px solid var(--verm);outline-offset:2px}
 
 <script>
 const P={
- A:{name:"Red thread",what:"The same knurl, with every sixth line in vermillion. From a distance it reads as the pattern in the brand book. Up close, a red grid shows through.",best:"Anywhere the current pattern is used, including print. The smallest change of the six, so it's the safe choice if Dan wants only a little more red.",make:"A repeat tile six knurl squares wide. It's a flat vector, so it prints cleanly at any size."},
- B:{name:"Two-tone knurl",what:"One direction of the knurl stays cream and the other turns vermillion, making a warm crosshatch with far more red in it.",best:"Small areas that need a lot of colour: the profile picture, highlight circles and the back of the card.",make:"A one-square repeat tile, the same size as the current one, with one line recoloured. Flat vector, prints cleanly."},
- C:{name:"Glow",what:"A soft vermillion glow rises from one corner under the cream knurl, a bit like brake lights in the dark.",best:"Cover photos, story backgrounds and quote posts. On screen it looks rich; in print, keep the glow large so it stays smooth.",make:"The current pattern over a radial gradient. Any design app can make it, Canva included."},
- D:{name:"Heat fade",what:"The knurl lines change from vermillion to cream across the panel, as if the metal were cooling. The pattern stays flat and clean.",best:"Wide pieces like the cover photo and website banners, where the fade has room to show.",make:"Two copies of the pattern, one cream and one vermillion, each faded out with a gradient mask."},
- E:{name:"Smoke on obsidian",what:"Vermillion smoke drifting up from one corner on near-black, with the knurl over it. The most dramatic of the six and the closest to motorsport.",best:"Cover photo, story backgrounds and launch posts. Too busy for the business card.",make:"Uses the Vecteezy smoke shown here, recoloured to #E34234. The free licence needs a 'Vecteezy.com' credit on each design (see 'The smoke' below)."},
- F:{name:"Smoke on green",what:"The same smoke over racing green, so the brand green stays the main colour. Darker and richer than E.",best:"The same places as E, if Dan would rather keep green as the lead colour.",make:"The same Vecteezy smoke as E, with the same credit rule."}
+ E:{name:"Smoke on obsidian",what:"Vermillion smoke drifting up from one corner on near-black, with the cream cross stitch over it. The most dramatic of the three and the closest to motorsport.",best:"Cover photo, story backgrounds, launch posts and the profile picture. On the back of the card the smoke stays in the top corner, away from the logo.",make:"Uses the Vecteezy smoke shown here, recoloured to #E34234. The free licence needs a 'Vecteezy.com' credit on each design (see 'The smoke' below)."},
+ F:{name:"Smoke on green",what:"The same smoke over racing green, so the brand green stays the main colour. Darker and richer than E.",best:"The same places as E, if Dan would rather keep green as the lead colour.",make:"The same Vecteezy smoke as E, with the same credit rule."},
+ C:{name:"Glow",what:"A soft vermillion glow rises from one corner under the cream cross stitch, a bit like brake lights in the dark. Calmer than the smoke.",best:"Quote posts, highlight circles and anywhere the smoke feels like too much. In print, keep the glow large so it stays smooth.",make:"The cream cross stitch over a radial gradient. Any design app can make it, Canva included, and no credit is needed."}
 };
+const KN={"24":"Brand book now","16":"Softer","10":"Faint"};
+const SM={"100":"As before","80":"A little softer","65":"Softer","50":"Half strength"};
 const T={
  none:{name:"None",img:"",what:"Flat colour, as in the brand book now. Clean, but it can look like an empty box on a big screen."},
- leather:{name:"Leather",img:"tex-leather.jpg",what:"A fine pebble grain, like the seats of the cars Dan sells. Warm and quiet, and the knurl still reads clearly over it."},
+ leather:{name:"Leather",img:"tex-leather.jpg",what:"A fine pebble grain, like the seats of the cars Dan sells. Warm and quiet, and the cross stitch still reads clearly over it."},
  stone:{name:"Stone",img:"tex-stone.jpg",what:"Dark slate with soft relief and a few specks. Solid and calm, a bit like a showroom floor."},
  metal:{name:"Brushed metal",img:"tex-brushed.jpg",what:"Long fine streaks, like a brushed aluminium dash trim. It adds movement across wide pieces such as the cover photo."},
  grain:{name:"Fine grain",img:"tex-grain.jpg",what:"A very fine, even grain, like matt paint or film. The lightest touch: it just stops the colour looking flat."}
 };
 const tpl=document.getElementById("mock");
-const st={k:"B",t:"leather"};
-function mock(k){const s=tpl.content.firstElementChild.cloneNode(true);s.classList.add("p"+k,"t-"+st.t);return s}
+const st={k:"E",t:"leather",n:"16",s:"65"};
+function apply(sc,c){sc.className=`scene p${c.k} t-${c.t}`;sc.style.setProperty("--kn",c.n/100);sc.style.setProperty("--red",c.s/100)}
+function mock(c){const s=tpl.content.firstElementChild.cloneNode(true);apply(s,c);return s}
 function fit(box){const s=box.querySelector(".scene");if(!s)return;const r=box.clientWidth/1400;s.style.transform=`scale(${r})`;box.style.height=(1100*r)+"px"}
 const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
-const big=document.getElementById("big"),about=document.getElementById("about"),sw=document.getElementById("switch"),tsw=document.getElementById("texsw"),grid=document.getElementById("grid");
+const $=id=>document.getElementById(id);
+const big=$("big"),about=$("about");
+const SW=[{el:$("switch"),key:"k",vals:P,lab:v=>[v,P[v].name]},{el:$("knsw"),key:"n",vals:KN,lab:v=>[v+"%",KN[v]]},{el:$("smsw"),key:"s",vals:SM,lab:v=>[v+"%",SM[v]]}];
+const GR=[{el:$("gridS"),key:"s",vals:SM,cap:v=>[v+"%",`${st.k==="C"?"Glow":"Smoke"} ${SM[v].toLowerCase()}`]},{el:$("gridN"),key:"n",vals:KN,cap:v=>[v+"%",`Cross stitch, ${KN[v].toLowerCase()}`]},{el:$("gridP"),key:"k",vals:P,cap:v=>[v,P[v].name]}];
 function render(scroll){
-  const {k,t}=st;
-  big.replaceChildren(mock(k));fit(big);
-  grid.querySelectorAll(".scene").forEach(s=>{s.className=s.className.replace(/\bt-\w+/,"t-"+t)});
-  const p=P[k];
-  about.innerHTML=`<div><div class="k">Pattern ${k}</div><h2>${p.name}</h2><p>${p.what}</p></div><div><div class="k">Best for</div><p>${p.best}</p></div><div><div class="k">How it's made</div><p>${p.make}</p></div><div><div class="k">Texture</div><h2>${T[t].name}</h2><p>${T[t].what}</p></div>`;
-  sw.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));
-  tsw.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));
-  history.replaceState(null,"",`#${k}-${t}`);
-  if(scroll)sw.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+  big.replaceChildren(mock(st));fit(big);
+  for(const g of GR)g.el.querySelectorAll(".thumb").forEach(t=>{const v=t.dataset.v;apply(t.querySelector(".scene"),{...st,[g.key]:v});const [b,sp]=g.cap(v);t.querySelector(".cap b").textContent=b;t.querySelector(".cap span").textContent=sp;t.setAttribute("aria-current",st[g.key]===v)});
+  for(const w of SW)w.el.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===st[w.key]));
+  $("texsw").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===st.t));
+  const p=P[st.k],red=st.k==="C"?"glow":"smoke";
+  about.innerHTML=`<div><div class="k">Pattern ${st.k} · cross stitch ${st.n}% · ${red} ${st.s}%</div><h2>${p.name}</h2><p>${p.what}</p></div><div><div class="k">Best for</div><p>${p.best}</p></div><div><div class="k">How it's made</div><p>${p.make}</p></div><div><div class="k">Texture</div><h2>${T[st.t].name}</h2><p>${T[st.t].what}</p></div>`;
+  history.replaceState(null,"",`#${st.k}-${st.t}-${st.n}-${st.s}`);
+  if(scroll)$("switch").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
 }
 for(const t in T){
   const b=document.createElement("button");b.dataset.t=t;
   b.innerHTML=`<i style="${T[t].img?`background-image:url(assets/${T[t].img})`:""}"></i><span>${T[t].name}</span>`;
-  b.onclick=()=>{st.t=t;render(false)};tsw.append(b);
+  b.onclick=()=>{st.t=t;render(false)};$("texsw").append(b);
 }
-const [hk,ht]=location.hash.slice(1).split("-");
+const [hk,ht,hn,hs]=location.hash.slice(1).split("-");
 if(hk&&hk.toUpperCase() in P)st.k=hk.toUpperCase();
 if(ht in T)st.t=ht;
-for(const k in P){
-  const b=document.createElement("button");b.dataset.k=k;b.innerHTML=`<b>${k}</b><span>${P[k].name}</span>`;b.onclick=()=>{st.k=k;render(false)};sw.append(b);
-  const t=document.createElement("button");t.className="thumb";t.innerHTML=`<div class="fit"></div><div class="cap"><b>${k}</b><span>${P[k].name}</span></div>`;
-  t.onclick=()=>{st.k=k;render(true)};t.querySelector(".fit").append(mock(k));grid.append(t);ro.observe(t.querySelector(".fit"));
+if(hn in KN)st.n=hn;
+if(hs in SM)st.s=hs;
+for(const w of SW)for(const v in w.vals){
+  const [b,sp]=w.lab(v),el=document.createElement("button");el.dataset.v=v;
+  el.innerHTML=w.key==="k"?`<b>${b}</b><span>${sp}</span>`:`<span>${b}</span><small>${sp}</small>`;
+  el.onclick=()=>{st[w.key]=v;render(false)};w.el.append(el);
+}
+for(const g of GR)for(const v of Object.keys(g.vals)){
+  const t=document.createElement("button");t.className="thumb";t.dataset.v=v;t.innerHTML=`<div class="fit"></div><div class="cap"><b></b><span></span></div>`;
+  t.onclick=()=>{st[g.key]=v;render(true)};t.querySelector(".fit").append(mock({...st,[g.key]:v}));g.el.append(t);ro.observe(t.querySelector(".fit"));
 }
 ro.observe(big);
 render(false);
