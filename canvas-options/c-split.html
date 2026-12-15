@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>DC Motoring · Version C, Split canvas</title>
+<script>document.documentElement.classList.replace('no-js','js')</script>
+<link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" imagesrcset="img/hero-960.webp 960w, img/hero-1600.webp 1600w, img/hero-2400.webp 2400w" imagesizes="(max-width: 899px) 170vw, 100vw" fetchpriority="high">
+<link rel="icon" href="img/icon-32.png" type="image/png">
+<link rel="stylesheet" href="shared/canvas.css">
+</head>
+<body data-v="c" data-ground="dark" data-shift>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr">
+  <a class="logo" href="#top" aria-label="DC Motoring, back to the top"><img src="img/logo-light-480.webp" width="480" height="310" alt="DC Motoring"></a>
+  <nav aria-label="Main"><ul><li><a href="#cars">What I source</a></li><li><a href="#how">How it works</a></li><li><a href="#about">About Dan</a></li><li><a href="#questions">Questions</a></li></ul></nav>
+  <a class="btn" href="#call">Request a call<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><span></span></button>
+</header>
+<div class="sheet" id="sheet" hidden>
+  <ul><li><a href="#cars">What I source</a></li><li><a href="#how">How it works</a></li><li><a href="#about">About Dan</a></li><li><a href="#questions">Questions</a></li></ul>
+  <a class="btn" href="#call">Request a call<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+</div>
+<main id="main">
+<section class="hero hero-c" id="top" data-ground="dark" aria-labelledby="hero-h">
+  <div class="hero-media"><img src="img/hero-2400.webp" srcset="img/hero-960.webp 960w, img/hero-1600.webp 1600w, img/hero-2400.webp 2400w" sizes="(max-width: 899px) 170vw, 100vw" width="2400" height="1601" alt="Dark green Porsche 911 GT3 on a mountain road" fetchpriority="high"></div>
+  <div class="hero-fade"></div><div class="hero-scrim"></div>
+  <div class="hero-in">
+    <div>
+      <span class="chip">UK-wide car search</span>
+      <h1 id="hero-h"><span class="ln"><span>The car you want.</span></span><span class="ln mute"><span>The service you deserve.</span></span></h1>
+    </div>
+    <div class="hero-foot">
+      <p class="lede">Found, checked and driven before you commit, anywhere in the UK.</p>
+      <div class="btns">
+        <a class="btn" href="#call">Request a call<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="btn btn-alt" href="#how">How it works<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="facts" data-ground="dark">
+  <div class="fact rv"><b>Ex-Porsche</b><span>specialist, where my love for cars started</span></div>
+  <div class="fact rv" style="--d:.06s"><b>Nearly <span class="big-n" data-count="10">10</span> years</b><span>of relationship management experience</span></div>
+  <div class="fact rv" style="--d:.12s"><b>UK-wide</b><span>car search</span></div>
+</div>
+<section class="t-ground sec cars" id="cars" data-ground="paper" aria-labelledby="cars-h">
+  <div class="in">
+    <div class="sec-head">
+      <div>
+        <h2 id="cars-h" class="mr"><span class="ln"><span>Supercars, sports cars, high-end SUVs and saloons</span></span></h2>
+        <p class="lede rv">Porsche, Ferrari, Lamborghini, Aston Martin, Range Rover, BMW&nbsp;M and top-end Audi and Mercedes.</p>
+      </div>
+      <div class="rail-ctl">
+        <button class="rnd" type="button" data-dir="-1" aria-controls="rail" aria-label="Previous cars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="rnd" type="button" data-dir="1" aria-controls="rail" aria-label="Next cars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="rail" id="rail" role="region" tabindex="0" aria-label="Examples of cars I source">
+    <div class="track"><figure class="card"><div class="ph" style="--ar:4/5"><img src="img/porsche-1000.webp" srcset="img/porsche-600.webp 600w, img/porsche-1000.webp 1000w" sizes="(max-width: 899px) 80vw, 960px" width="1000" height="1250" alt="Grey Porsche 911 Turbo S parked on a cobbled street" loading="lazy" decoding="async"></div><figcaption><span class="lbl">Sports car</span><b>Porsche 911 Turbo S</b></figcaption></figure><figure class="card"><div class="ph" style="--ar:2.2/1"><img src="img/bentley-1400.webp" srcset="img/bentley-800.webp 800w, img/bentley-1400.webp 1400w" sizes="(max-width: 899px) 80vw, 960px" width="1400" height="637" alt="Dark blue Bentley Continental GT seen from the side" loading="lazy" decoding="async"></div><figcaption><span class="lbl">Grand tourer</span><b>Bentley Continental GT</b></figcaption></figure><figure class="card"><div class="ph" style="--ar:2.2/1"><img src="img/audi-1400.webp" srcset="img/audi-800.webp 800w, img/audi-1400.webp 1400w" sizes="(max-width: 899px) 80vw, 960px" width="1400" height="636" alt="Two grey Audi RS cars parked side by side" loading="lazy" decoding="async"></div><figcaption><span class="lbl">Performance estate</span><b>Audi RS6 Avant</b></figcaption></figure><figure class="card"><div class="ph" style="--ar:4/5"><img src="img/aston-1200.webp" srcset="img/aston-720.webp 720w, img/aston-1200.webp 1200w" sizes="(max-width: 899px) 80vw, 960px" width="1200" height="1500" alt="Aston Martin Vantage seen from the front" loading="lazy" decoding="async"></div><figcaption><span class="lbl">Sports car</span><b>Aston Martin Vantage</b></figcaption></figure><figure class="card card-ask"><div class="ph" style="--ar:4/5"><h3>After something else?</h3><a class="btn btn-line" href="#call">Tell me what you’re after<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div></figure></div>
+  </div>
+  <div class="in rail-foot">
+    <div class="rail-bar"><span></span></div>
+    <p class="note">Photos show the kind of car I source.</p>
+  </div>
+</section>
+<section class="t-ground sec statement" data-ground="paper" aria-label="What I do">
+  <div class="in"><p><span class="w">You</span> <span class="w">tell</span> <span class="w">me</span> <span class="w">the</span> <span class="w">car</span> <span class="w">you</span> <span class="w">want.</span> <span class="w">I</span> <span class="w">find</span> <span class="w">it</span> <span class="w">and</span> <span class="w">look</span> <span class="w">after</span> <span class="w">you</span> <span class="w">until</span> <span class="w">it’s</span> <span class="w">yours.</span></p></div>
+</section>
+<section class="pnl t-green how" id="how" data-ground="paper" aria-labelledby="how-h">
+  <div class="in">
+    <div>
+      <h2 id="how-h" class="mr"><span class="ln"><span>How it works</span></span></h2>
+      <p class="lede rv">Six steps from the first call to handing you the keys. You know where things stand at every one.</p>
+      <div class="how-list" role="tablist" aria-label="Steps"><button role="tab" id="how-t1" aria-controls="how-p1" aria-selected="true" tabindex="0"><span class="no">01</span><span class="t">Tell me the car</span></button><button role="tab" id="how-t2" aria-controls="how-p2" aria-selected="false" tabindex="-1"><span class="no">02</span><span class="t">I search the UK</span></button><button role="tab" id="how-t3" aria-controls="how-p3" aria-selected="false" tabindex="-1"><span class="no">03</span><span class="t">I shortlist the best few</span></button><button role="tab" id="how-t4" aria-controls="how-p4" aria-selected="false" tabindex="-1"><span class="no">04</span><span class="t">I see it, check it and drive it</span></button><button role="tab" id="how-t5" aria-controls="how-p5" aria-selected="false" tabindex="-1"><span class="no">05</span><span class="t">I negotiate</span></button><button role="tab" id="how-t6" aria-controls="how-p6" aria-selected="false" tabindex="-1"><span class="no">06</span><span class="t">You get the keys</span></button></div>
+    </div>
+    <div class="tps">
+      <div class="tp how-p on" role="tabpanel" id="how-p1" aria-labelledby="how-t1">
+        <div class="ph"><img src="img/gt3-14-1280.webp" srcset="img/gt3-14-720.webp 720w, img/gt3-14-1280.webp 1280w" sizes="(max-width: 899px) 100vw, 55vw" width="1280" height="853" alt="Dark green Porsche 911 GT3 parked beside a mountain road with shrubs behind" loading="lazy" decoding="async"></div>
+        <div class="txt">
+          <h3><span class="no">01</span>Tell me the car</h3>
+          <p>One call. Make, model, spec, colour, mileage, budget and when you need it by.</p>
+          <div class="get"><span class="lbl">You get</span><b>a written brief we both agree on</b></div>
+        </div>
+      </div><div class="tp how-p" role="tabpanel" id="how-p2" aria-labelledby="how-t2">
+        <div class="ph"><img src="img/gt3-13-1280.webp" srcset="img/gt3-13-720.webp 720w, img/gt3-13-1280.webp 1280w" sizes="(max-width: 899px) 100vw, 55vw" width="1280" height="853" alt="Dark green Porsche 911 GT3 driving round a hairpin bend on a mountain road" loading="lazy" decoding="async"></div>
+        <div class="txt">
+          <h3><span class="no">02</span>I search the UK</h3>
+          <p>Dealers, specialists, auctions and private sellers, including cars that never reach the big websites.</p>
+          <div class="get"><span class="lbl">You get</span><b>updates from me as I go</b></div>
+        </div>
+      </div><div class="tp how-p" role="tabpanel" id="how-p3" aria-labelledby="how-t3">
+        <div class="ph"><img src="img/gt3-17-1280.webp" srcset="img/gt3-17-720.webp 720w, img/gt3-17-1280.webp 1280w" sizes="(max-width: 899px) 100vw, 55vw" width="1280" height="853" alt="Dark green Porsche 911 GT3 parked on a road beneath low cloud and misty hills" loading="lazy" decoding="async"></div>
+        <div class="txt">
+          <h3><span class="no">03</span>I shortlist the best few</h3>
+          <p>Not a hundred adverts. The few cars worth your time, and what I honestly think of each one.</p>
+          <div class="get"><span class="lbl">You get</span><b>a short report on each car and what I’d do next</b></div>
+        </div>
+      </div><div class="tp how-p" role="tabpanel" id="how-p4" aria-labelledby="how-t4">
+        <div class="ph"><img src="img/gt3-23-1280.webp" srcset="img/gt3-23-720.webp 720w, img/gt3-23-1280.webp 1280w" sizes="(max-width: 899px) 100vw, 55vw" width="1280" height="1919" alt="Close-up of a Porsche 911 GT3 automatic gear selector with stitched black leather" loading="lazy" decoding="async"></div>
+        <div class="txt">
+          <h3><span class="no">04</span>I see it, check it and drive it</h3>
+          <p>Before you commit, I go and see the car in person, go through my checks and take it for a proper test drive. <a href="#checks">See what I check</a></p>
+          <div class="get"><span class="lbl">You get</span><b>a PDF report on the car, with photos and the result of every check</b></div>
+        </div>
+      </div><div class="tp how-p" role="tabpanel" id="how-p5" aria-labelledby="how-t5">
+        <div class="ph"><img src="img/gt3-26-1280.webp" srcset="img/gt3-26-720.webp 720w, img/gt3-26-1280.webp 1280w" sizes="(max-width: 899px) 100vw, 55vw" width="1280" height="853" alt="Black leather rear seats and stitched bucket seat inside a Porsche 911 GT3" loading="lazy" decoding="async"></div>
+        <div class="txt">
+          <h3><span class="no">05</span>I negotiate</h3>
+          <p>I agree the price and the terms with the seller, so you don’t have to haggle.</p>
+          <div class="get"><span class="lbl">You get</span><b>a final price to say yes or no to</b></div>
+        </div>
+      </div><div class="tp how-p" role="tabpanel" id="how-p6" aria-labelledby="how-t6">
+        <div class="ph"><img src="img/gt3-10-1280.webp" srcset="img/gt3-10-720.webp 720w, img/gt3-10-1280.webp 1280w" sizes="(max-width: 899px) 100vw, 55vw" width="1280" height="853" alt="Dark green Porsche 911 GT3 in side profile on a misty mountain road" loading="lazy" decoding="async"></div>
+        <div class="txt">
+          <h3><span class="no">06</span>You get the keys</h3>
+          <p>Collected or delivered to your door, with the paperwork done.</p>
+          <div class="get"><span class="lbl">You get</span><b>your car</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="pnl t-white checks" id="checks" data-ground="paper" aria-labelledby="checks-h">
+  <div class="in">
+    <div class="checks-head">
+      <div>
+        <h2 id="checks-h" class="mr"><span class="ln"><span>What I check before you buy</span></span></h2>
+        <p class="lede rv">Before you commit to a car, I see it in person, go through these checks and take it for a drive.</p>
+      </div>
+      <p class="count rv"><b class="big-n" data-count="24">24</b><span>checks on every car, written up for you</span></p>
+    </div>
+    <div class="pills" role="tablist" aria-label="Groups of checks"><button role="tab" id="chk-t1" aria-controls="chk-p1" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h8l4 4v14h-12z"/><path d="M14.5 3v4h4"/><path d="M9.5 12h6M9.5 15.5h6M9.5 8.5h2.5"/></svg>The paperwork</button><button role="tab" id="chk-t2" aria-controls="chk-p2" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 15.5v-2.2l3-1.3 3.2-3.4h5.6l3.9 3.4 3.3.9v2.6"/><path d="M8.7 8.6l-.9 3.4h9.7"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/><path d="M9 16h6M2.5 16H5M19 16h2.5"/></svg>On the car</button><button role="tab" id="chk-t3" aria-controls="chk-p3" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M3.3 10.3c3.2-.9 5.7-.6 6.4 1M20.7 10.3c-3.2-.9-5.7-.6-6.4 1M12 14.5V21"/></svg>On the road</button></div>
+    <div class="tps"><div class="tp chk-p on" role="tabpanel" id="chk-p1" aria-labelledby="chk-t1"><h3>The paperwork</h3><ul class="chk"><li>MOT history and advisories on the DVSA record</li><li>Mileage matches the MOT and service records</li><li>Finance, stolen and write-off check</li><li>V5C logbook matches the seller and the car</li><li>Service history and invoices</li><li>Recalls and software updates done</li><li>Number of previous owners</li><li>Both keys and the handbook</li></ul></div><div class="tp chk-p" role="tabpanel" id="chk-p2" aria-labelledby="chk-t2"><h3>On the car</h3><ul class="chk"><li>Paint depth on every panel</li><li>Panel gaps and signs of accident repair</li><li>Tyres: matching brand, tread and age</li><li>Brake discs and pads</li><li>Wheels for kerb damage and cracks</li><li>Underneath for leaks and rust</li><li>Engine bay, oil and coolant</li><li>Interior wear matches the mileage</li></ul></div><div class="tp chk-p" role="tabpanel" id="chk-p3" aria-labelledby="chk-t3"><h3>On the road</h3><ul class="chk"><li>Starts cleanly from cold</li><li>No warning lights once it’s running</li><li>Gearbox and clutch through every gear</li><li>Brakes pull up straight with no judder</li><li>Steering runs true with no pull</li><li>No knocks or clunks from the suspension</li><li>Every electric works</li><li>Air conditioning blows cold</li></ul></div></div>
+  </div>
+</section>
+<section class="pnl t-cream compare" data-ground="paper" aria-labelledby="cmp-h">
+  <div class="in">
+    <h2 id="cmp-h" class="mr"><span class="ln"><span>On your own, or with me</span></span></h2>
+    <p class="lede rv">What changes when I find the car for you.</p>
+    <table class="cmp rv">
+      <caption class="vh">Buying a car on your own compared with buying through DC Motoring</caption>
+      <thead><tr><td></td><th scope="col">On your own</th><th scope="col" class="me">With me</th></tr></thead>
+      <tbody><tr><th scope="row">Finding it</th><td data-label="On your own">Evenings on the big websites, chasing adverts that have already sold</td><td class="me" data-label="With me">I search dealers, specialists, auctions and private sellers across the UK</td></tr><tr><th scope="row">Checking it</th><td data-label="On your own">A quick look round and the seller’s word</td><td class="me" data-label="With me">I see it in person and go through 24 checks, then send you a PDF report</td></tr><tr><th scope="row">Driving it</th><td data-label="On your own">A short drive with the seller in the passenger seat</td><td class="me" data-label="With me">A proper test drive on different roads</td></tr><tr><th scope="row">The price</th><td data-label="On your own">You haggle on your own</td><td class="me" data-label="With me">I negotiate the price and terms for you</td></tr><tr><th scope="row">Your time</th><td data-label="On your own">Days off and long drives to see cars that aren’t right</td><td class="me" data-label="With me">One call to start, then updates from me until it’s yours</td></tr><tr><th scope="row">Paperwork</th><td data-label="On your own">Yours to sort</td><td class="me" data-label="With me">Done before you get the keys</td></tr></tbody>
+    </table>
+  </div>
+</section>
+<section class="pnl t-tint report" data-ground="paper" aria-labelledby="rep-h">
+  <div class="in two">
+    <div class="ph-r wipe"><img src="img/gt3-25c-1280.webp" srcset="img/gt3-25c-720.webp 720w, img/gt3-25c-1280.webp 1280w" sizes="(max-width: 899px) 100vw, 50vw" width="1280" height="853" alt="Close-up of dark Porsche 911 GT3 dashboard trim, perforated leather and air vent" loading="lazy" decoding="async"></div>
+    <div>
+      <h2 id="rep-h" class="mr"><span class="ln"><span>See what you get</span></span></h2>
+      <p class="lede rv">Every car I find comes with a report like this, before you decide anything.</p>
+      <ol class="olist rv"><li>Photos of the car, inside and out</li><li>A score out of 100, so you know where it stands</li><li>The official DVLA and DVSA records</li><li>MOT history, with the miles at every test</li><li>The result of every check I’ve done</li><li>My honest view, and what I’d do next</li></ol>
+    </div>
+  </div>
+</section>
+<section class="t-ground sec about" id="about" data-ground="paper" aria-labelledby="about-h">
+  <div class="in two">
+    <div class="ph-r wipe"><img src="img/dan-720.webp" srcset="img/dan-480.webp 480w, img/dan-720.webp 720w" sizes="(max-width: 899px) 100vw, 45vw" width="720" height="900" alt="Dan Carroll, who runs DC Motoring" loading="lazy" decoding="async"></div>
+    <div>
+      <h2 id="about-h" class="mr"><span class="ln"><span>I’m Dan Carroll</span></span></h2>
+      <p class="lede rv">I started out running online sales for a Porsche parts specialist, and I’ve been around specialist cars ever since.</p>
+      <div class="body rv">
+        <p>For nearly ten years since, I’ve worked in financial services, looking after clients. It taught me to listen and to keep people informed at every step.</p>
+        <p>DC Motoring brings the two together. You tell me the car you want. I find it and look after you until it’s yours.</p>
+      </div>
+      <dl class="dl rv"><div><dt>Based in</dt><dd>Chorley, Lancashire</dd></div><div><dt>Favourite car</dt><dd>Lamborghini Aventador</dd></div></dl>
+      <a class="btn btn-line" href="../about/">Read my story<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+  </div>
+</section>
+<section class="t-ground sec faq" id="questions" data-ground="paper" aria-labelledby="faq-h">
+  <div class="in">
+    <div class="faq-h"><h2 id="faq-h" class="mr"><span class="ln"><span>Questions people ask</span></span></h2></div>
+    <div>
+      <div class="pills" data-filter="#qs" role="group" aria-label="Filter questions">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="cars" aria-pressed="false">Cars</button>
+        <button type="button" data-f="service" aria-pressed="false">Service</button>
+        <button type="button" data-f="cost" aria-pressed="false">Cost and process</button>
+      </div>
+      <div class="qs" id="qs"><details data-cat="cars" open><summary>What cars do you source?<span class="pm" aria-hidden="true"></span></summary><p>Supercars, sports cars and high-end SUVs and saloons. If you’re after something else, just ask.</p></details><details data-cat="service"><summary>Do you cover my area?<span class="pm" aria-hidden="true"></span></summary><p>Yes. I’m based in Chorley and search the whole UK.</p></details><details data-cat="cost"><summary>Can you arrange finance?<span class="pm" aria-hidden="true"></span></summary><p>No, I don’t arrange finance.</p></details><details data-cat="cost"><summary>How does your fee work?<span class="pm" aria-hidden="true"></span></summary><p>I’ll explain it on our first call, before you commit to anything.</p></details></div>
+    </div>
+  </div>
+</section>
+<section class="pnl t-dark2 call" id="call" data-ground="dark" aria-labelledby="call-h">
+  <div class="in">
+    <div>
+      <h2 id="call-h" class="mr"><span class="ln"><span>Tell me the car you’re after</span></span></h2>
+      <p class="lede rv">Leave your details and the best time to ring. I’ll call you back.</p>
+      <ul class="reach rv"><li><a class="ul" href="tel:+447791513695">07791&nbsp;513695</a></li></ul>
+      <div class="ph-r wipe"><img src="img/dbs-1600.webp" srcset="img/dbs-960.webp 960w, img/dbs-1600.webp 1600w" sizes="(max-width: 899px) 100vw, 45vw" width="1600" height="917" alt="Dark Aston Martin DBS in a garage, doors raised, headlights on" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="form-card">
+      <form id="call-form" method="post" action="#call" data-webhook="">
+        <div class="f">
+          <label for="cf-name">Your name</label>
+          <input id="cf-name" type="text" name="name" maxlength="80" autocomplete="name" required aria-invalid="false" aria-describedby="cf-name-err" data-error="cf-name-err" data-missing="Enter your name.">
+          <p class="error-msg" id="cf-name-err"><svg viewBox="0 0 20 20" role="img" aria-label="Error"><circle cx="10" cy="10" r="9" fill="currentColor"/><path class="k" d="M10 5.5v5.5" stroke-width="2" stroke-linecap="round"/><circle class="k" cx="10" cy="14.25" r="1.25"/></svg><span>Enter your name.</span></p>
+        </div>
+        <div class="f">
+          <label for="cf-tel">Phone number</label>
+          <input id="cf-tel" type="tel" name="tel" autocomplete="tel" required pattern="[0-9+ \(\)\-]{9,20}" aria-invalid="false" aria-describedby="cf-tel-err" data-error="cf-tel-err" data-missing="Enter your phone number." data-mismatch="That doesn’t look like a phone number. Use digits only, for example 07700 900123.">
+          <p class="error-msg" id="cf-tel-err"><svg viewBox="0 0 20 20" role="img" aria-label="Error"><circle cx="10" cy="10" r="9" fill="currentColor"/><path class="k" d="M10 5.5v5.5" stroke-width="2" stroke-linecap="round"/><circle class="k" cx="10" cy="14.25" r="1.25"/></svg><span>Enter your phone number.</span></p>
+        </div>
+        <fieldset class="f"><legend>Best time to ring</legend><div class="opts"><label class="opt"><input type="radio" name="best_time" value="anytime" checked>Anytime</label><label class="opt"><input type="radio" name="best_time" value="morning">Morning</label><label class="opt"><input type="radio" name="best_time" value="afternoon">Afternoon</label><label class="opt"><input type="radio" name="best_time" value="evening">Evening</label></div></fieldset>
+        <div class="f">
+          <label for="cf-car">What car are you after? <span class="opt-word">(optional)</span></label>
+          <textarea id="cf-car" name="car" rows="3" maxlength="600"></textarea>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="cf-website">Website</label><input id="cf-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="form-foot">
+          <button class="btn btn-plain" type="submit">Request a call</button>
+          <p>I’ll only use your details to call you back and help with your car. <a href="../privacy/">Privacy</a></p>
+          <p class="form-status" role="status"></p>
+        </div>
+        <p class="vh" id="cf-live" aria-live="polite"></p>
+      </form>
+      <div class="done" id="call-done" tabindex="-1" hidden>
+        <h3>Thanks.</h3>
+        <p class="lede">I’ve got your details and I’ll ring you back.</p>
+        <p class="grey" id="call-example" hidden>This is the example website, so nothing was sent.</p>
+      </div>
+      <p class="nojs-note">This form needs JavaScript. Ring me on <a href="tel:+447791513695">07791&nbsp;513695</a> instead.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ftr" data-ground="dark">
+  <div class="in">
+    <div class="ftr-top">
+      <div>
+        <img src="img/logo-cream-full-440.webp" width="651" height="440" alt="DC Motoring" loading="lazy">
+        <p>Chorley, Lancashire. Sourcing across the UK.</p>
+      </div>
+      <div>
+        <p class="lbl">Contact</p>
+        <ul>
+          <li><a class="ul" href="tel:+447791513695">07791&nbsp;513695</a></li>
+          <li><a class="ul" href="mailto:dan@dcmotoring.co.uk">dan@dcmotoring.co.uk</a></li>
+          <li><a class="ul" href="https://www.instagram.com/dcmotoringltd/" rel="noopener">Instagram: @dcmotoringltd</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="lbl">Pages</p>
+        <ul><li><a class="ul" href="#cars">What I source</a></li><li><a class="ul" href="#how">How it works</a></li><li><a class="ul" href="#questions">Questions</a></li><li><a class="ul" href="../about/">About Dan</a></li></ul>
+      </div>
+    </div>
+    <div class="legal">
+      <p>DC Motoring Ltd. Registered in England and Wales, company number 17519090. Registered office: 1&nbsp;Suffolk Court, Buckshaw Village, Chorley PR7&nbsp;7HN.</p>
+      <p><a class="ul" href="../privacy/">Privacy policy</a></p>
+      <a class="tmn" href="https://withtomoni.com/" aria-label="Website by Tomoni AI"><span class="tmn-m" aria-hidden="true"><svg viewBox="-4.434 -4.434 725.868 747.868"><g transform="translate(-158.0000 733.0000) scale(1 -1)" fill="currentColor"><path d="M158.0 256.0Q158.0 328.0 171.5 410.5Q185.0 493.0 211.0 605.0Q215.0 627.0 215.0 635.0Q215.0 677.0 185.0 713.0Q180.0 720.0 180.0 724.0Q180.0 733.0 192.0 733.0Q198.0 733.0 201.0 731.0Q227.0 717.0 253.5 679.5Q280.0 642.0 280.0 605.0Q280.0 586.0 273.0 571.0Q211.0 435.0 211.0 299.0Q211.0 257.0 217.0 224.0Q223.0 191.0 231.0 172.0Q239.0 153.0 246.0 153.0Q251.0 153.0 254.0 168.0Q263.0 222.0 277.5 264.5Q292.0 307.0 313.0 353.0Q323.0 374.0 331.0 374.0Q339.0 374.0 339.0 359.0Q339.0 349.0 335.0 338.0Q316.0 281.0 300.5 220.5Q285.0 160.0 285.0 98.0Q285.0 69.0 289.0 48.0Q291.0 34.0 291.0 30.0Q291.0 12.0 282.5 3.0Q274.0 -6.0 261.0 -6.0Q249.0 -6.0 237.0 0.5Q225.0 7.0 219.0 16.0Q158.0 114.0 158.0 256.0ZM589.0 441.0Q582.0 441.0 582.0 449.0Q582.0 457.0 592.0 470.0Q605.0 485.0 632.5 507.0Q660.0 529.0 677.0 541.0Q682.0 544.0 682.0 547.0Q682.0 553.0 664.5 556.5Q647.0 560.0 611.0 564.0L568.0 570.0Q538.0 576.0 511.5 591.5Q485.0 607.0 474.0 621.0Q470.0 626.0 470.0 630.0Q470.0 635.0 474.5 637.5Q479.0 640.0 484.0 640.0Q492.0 640.0 505.0 632.0Q508.0 631.0 521.0 625.5Q534.0 620.0 551.0 617.0Q582.0 612.0 620.0 612.0Q666.0 612.0 763.0 622.0Q791.0 625.0 808.5 613.0Q826.0 601.0 826.0 590.0Q826.0 574.0 808.5 563.0Q791.0 552.0 748.0 535.0Q699.0 516.0 666.5 498.5Q634.0 481.0 608.0 453.0Q598.0 441.0 589.0 441.0ZM457.0 213.0Q457.0 240.0 464.0 271.0Q467.0 284.0 479.5 306.5Q492.0 329.0 500.0 328.0Q510.0 328.0 510.0 320.0Q510.0 315.0 504.0 301.0Q498.0 287.0 495.0 279.0Q487.0 258.0 487.0 237.0Q487.0 204.0 507.0 174.5Q527.0 145.0 569.5 127.0Q612.0 109.0 676.0 109.0Q737.0 109.0 801.0 124.0Q811.0 126.0 815.0 126.0Q839.0 126.0 857.0 112.0Q875.0 98.0 875.0 82.0Q875.0 66.0 854.0 59.0Q811.0 45.0 726.0 42.0Q577.0 37.0 517.0 86.5Q457.0 136.0 457.0 213.0Z"/></g></svg></span><span class="tmn-t" aria-hidden="true"><small>Website by</small><svg class="tmn-w" viewBox="0 958 1600 120"><g transform="translate(0.0000 1072.8978) scale(0.156482 -0.156482)" fill="currentColor"><path d="M220 0V614H0V700H531V614H312V0Z"/><path d="M1643.1 -15.0Q1548.1 -15.0 1475.1 30.0Q1402.1 75.0 1360.6 157.0Q1319.1 239.0 1319.1 350.0Q1319.1 461.0 1360.6 543.5Q1402.1 626.0 1475.1 671.5Q1548.1 717.0 1643.1 717.0Q1738.1 717.0 1810.6 671.5Q1883.1 626.0 1924.6 543.5Q1966.1 461.0 1966.1 350.0Q1966.1 239.0 1924.6 157.0Q1883.1 75.0 1810.6 30.0Q1738.1 -15.0 1643.1 -15.0ZM1643.1 75.0Q1711.1 75.0 1762.6 109.0Q1814.1 143.0 1842.6 204.5Q1871.1 266.0 1871.1 350.0Q1871.1 435.0 1842.6 496.5Q1814.1 558.0 1762.6 592.0Q1711.1 626.0 1643.1 626.0Q1575.1 626.0 1523.6 592.0Q1472.1 558.0 1443.1 496.5Q1414.1 435.0 1414.1 350.0Q1414.1 266.0 1443.1 204.5Q1472.1 143.0 1523.6 109.0Q1575.1 75.0 1643.1 75.0Z"/><path d="M2754.2 0.0V700.0H2845.2L3063.2 353.0L3280.2 700.0H3373.2V0.0H3279.2V541.0L3089.2 233.0H3037.2L2846.2 541.0V0.0Z"/><path d="M4485.3 -15.0Q4390.3 -15.0 4317.3 30.0Q4244.3 75.0 4202.8 157.0Q4161.3 239.0 4161.3 350.0Q4161.3 461.0 4202.8 543.5Q4244.3 626.0 4317.3 671.5Q4390.3 717.0 4485.3 717.0Q4580.3 717.0 4652.8 671.5Q4725.3 626.0 4766.8 543.5Q4808.3 461.0 4808.3 350.0Q4808.3 239.0 4766.8 157.0Q4725.3 75.0 4652.8 30.0Q4580.3 -15.0 4485.3 -15.0ZM4485.3 75.0Q4553.3 75.0 4604.8 109.0Q4656.3 143.0 4684.8 204.5Q4713.3 266.0 4713.3 350.0Q4713.3 435.0 4684.8 496.5Q4656.3 558.0 4604.8 592.0Q4553.3 626.0 4485.3 626.0Q4417.3 626.0 4365.8 592.0Q4314.3 558.0 4285.3 496.5Q4256.3 435.0 4256.3 350.0Q4256.3 266.0 4285.3 204.5Q4314.3 143.0 4365.8 109.0Q4417.3 75.0 4485.3 75.0Z"/><path d="M5596.400000000001 0.0V700.0H5687.400000000001L6046.400000000001 161.0V700.0H6138.400000000001V0.0H6050.400000000001L5687.400000000001 549.0V0.0Z"/><path d="M6926.500000000001 0.0V700.0H7017.500000000001V0.0Z"/><path d="M7805.60 366.00a54.90 54.90 0 1 0 109.80 0a54.90 54.90 0 1 0 -109.80 0Z"/><path d="M8703.500000000002 0.0 8976.500000000002 700.0H9057.500000000002L9330.500000000002 0.0H9227.500000000002L9160.500000000002 179.0H8871.500000000002L8804.500000000002 0.0ZM8902.500000000002 265.0H9129.500000000002L9017.500000000002 569.0Z"/><path d="M10118.600000000002 0.0V700.0H10209.600000000002V0.0Z"/></g></svg></span></a>
+    </div>
+  </div>
+  <span class="wordmark" aria-hidden="true">DC Motoring</span>
+</footer>
+<nav class="sw" aria-label="Design options">
+  <span class="nm">3 of 3<span class="long"> · Split</span></span>
+  <a href="b-obsidian.html" aria-label="Previous option: Obsidian">←</a>
+  <a href="index.html">All three</a>
+  <a href="a-paper.html" aria-label="Next option: Paper">→</a>
+  <button class="pick" type="button" data-v="c" aria-pressed="false">Choose this one</button>
+</nav>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="shared/canvas-main.js" defer></script>
+</body>
+</html>
