@@ -42,10 +42,10 @@
   var revs = document.querySelectorAll('.rv, .mr, .wipe');
   if ('IntersectionObserver' in window) {
     var rio = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } });
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); rio.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -10% 0px' });
     revs.forEach(function (el) { rio.observe(el); });
-  } else revs.forEach(function (el) { el.classList.add('in'); });
+  } else revs.forEach(function (el) { el.classList.add('seen'); });
 
   /* Tabs (How it works, the checks): roving tabindex, arrows, Home, End */
   function tabs(list) {
@@ -203,7 +203,7 @@
     });
     function finish(data, example) {
       var first = String(data.get('name') || '').trim().split(/\s+/)[0];
-      done.querySelector('h3').textContent = first ? 'Thanks, ' + first + '.' : 'Thanks.';
+      done.querySelector('h3').textContent = first ? 'Thanks, ' + first : 'Thanks';
       document.getElementById('call-example').hidden = !example;
       form.hidden = true;
       done.hidden = false;
@@ -308,6 +308,55 @@
     });
   }
 
+  /* ---------- A: Tomoni-style intro, then the hero words ease in (WAAPI, no GSAP needed) ---------- */
+  (function intro() {
+    if (V !== 'a' || !doc.classList.contains('mo')) return;
+    clearTimeout(window.dcT);
+    var OUT = 'cubic-bezier(.16,1,.3,1)', INOUT = 'cubic-bezier(.77,0,.18,1)', TEXT = 'cubic-bezier(.1,0,0,1)', IMG = 'cubic-bezier(.17,.84,.44,1)';
+    var REV = 1500, first = doc.classList.contains('intro');
+    var img = document.querySelector('.hero-a .hero-media img');
+    function an(el, kf, o) {
+      if (!el || !el.animate) return;
+      o.fill = o.fill || 'backwards';
+      el.animate(kf, o);
+    }
+    var UP = [{ opacity: 0, transform: 'translate3d(0,18px,0)' }, { opacity: 1, transform: 'none' }];
+    function heroIn(d) {
+      doc.classList.add('mo-go');
+      document.querySelectorAll('.hero-a h1 .ln > span').forEach(function (s, i) {
+        an(s, [{ transform: 'translate3d(0,110%,0)' }, { transform: 'none' }], { duration: 850, delay: d + i * 90, easing: TEXT });
+      });
+      an(document.querySelector('.hero-a .hero-sub'), UP, { duration: 900, delay: d + 400, easing: OUT });
+      an(document.querySelector('.hero-a .lede'), UP, { duration: 900, delay: d + 480, easing: OUT });
+      an(document.querySelector('.hero-a .btns'), UP, { duration: 900, delay: d + 600, easing: OUT });
+      document.querySelectorAll('.hdr .logo, .hdr nav li, .hdr .menu-btn').forEach(function (el, i) {
+        an(el, [{ opacity: 0, transform: 'translateY(-140%)' }, { opacity: 1, transform: 'none' }], { duration: 800, delay: d + 300 + i * 60, easing: OUT });
+      });
+    }
+    function done() {
+      doc.classList.remove('intro');
+      try { sessionStorage.setItem('dcIntro', '1'); } catch (e) {}
+      if (lenis) lenis.start();
+    }
+    if (!first) { an(img, [{ transform: 'scale(1.08)' }, { transform: 'none' }], { duration: 1600, easing: IMG }); heroIn(80); done(); return; }
+    var loader = document.getElementById('loader');
+    var count = loader.querySelector('.loader__count'), line = loader.querySelector('.loader__line'), panels = loader.querySelectorAll('.loader__panel');
+    var t0 = performance.now();
+    (function tick(now) {
+      var p = Math.min(1, (now - t0) / REV);
+      count.textContent = Math.round((1 - Math.pow(2, -10 * p)) * 100) + '%';
+      if (p < 1) requestAnimationFrame(tick);
+    })(t0);
+    an(line, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: REV, easing: OUT, fill: 'forwards' });
+    an(count, [{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: REV, fill: 'forwards' });
+    an(line, [{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: REV + 300, fill: 'forwards' });
+    an(panels[0], [{ transform: 'none' }, { transform: 'translateY(-100%)' }], { duration: 1500, delay: REV, easing: INOUT, fill: 'forwards' });
+    an(panels[1], [{ transform: 'none' }, { transform: 'translateY(100%)' }], { duration: 1500, delay: REV, easing: INOUT, fill: 'forwards' });
+    an(img, [{ transform: 'scale(1.18)' }, { transform: 'none' }], { duration: 2000, delay: REV + 400, easing: IMG });
+    heroIn(REV + 550);
+    setTimeout(done, REV + 1500);
+  })();
+
   /* ---------- GSAP moments ---------- */
   if (!window.gsap || !window.ScrollTrigger) { doc.classList.add('no-gs'); return; }
   gsap.registerPlugin(ScrollTrigger);
@@ -318,6 +367,7 @@
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
     gsap.ticker.lagSmoothing(0);
+    if (doc.classList.contains('intro')) lenis.stop();
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="#"]');
@@ -325,7 +375,7 @@
     var el = document.querySelector(a.getAttribute('href'));
     if (!el) return;
     e.preventDefault();
-    lenis.scrollTo(el, { offset: -88 });
+    lenis.scrollTo(el, { offset: V === 'a' ? -64 : -88 });
     history.replaceState(null, '', a.getAttribute('href'));
   });
 
@@ -337,12 +387,6 @@
     var rounded = 'inset(12px ' + M() + ' 0px ' + M() + ' round 28px)';
     var full = 'inset(0px 0px 0px 0px round 0px)';
 
-    if (V === 'a' && hero) {
-      /* Moment 1: the canvas opens. The inset hero grows to full bleed. */
-      gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: '+=60%', pin: true, scrub: 0.6 } })
-        .fromTo(hero, { clipPath: rounded }, { clipPath: full, ease: 'none' }, 0)
-        .fromTo(heroImg, { scale: 1.08 }, { scale: 1, ease: 'none' }, 0);
-    }
     if (V === 'b' && hero) {
       /* Moment 1: pull back. Full screen close-up shrinks into the canvas. */
       gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: '+=100%', pin: true, scrub: 0.6 } })

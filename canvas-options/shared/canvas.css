@@ -398,13 +398,13 @@ html.no-js #call-form{display:none}
 /* ---------- motion layer 1 (JS + no reduced motion only) ---------- */
 @media (prefers-reduced-motion:no-preference){
   html.js .rv{opacity:0;transform:translateY(24px);transition:opacity .95s var(--ease),transform .95s var(--ease);transition-delay:var(--d,0ms)}
-  html.js .rv.in{opacity:1;transform:none}
+  html.js .rv.seen{opacity:1;transform:none}
   html.js .mr .ln{overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
   html.js .mr .ln > span{display:block;transform:translateY(105%);transition:transform .9s var(--ease)}
   html.js .mr .ln + .ln > span{transition-delay:.1s}
-  html.js .mr.in .ln > span{transform:none}
+  html.js .mr.seen .ln > span{transform:none}
   html.js .wipe img{clip-path:inset(100% 0 0 0);transform:scale(1.08);transition:clip-path .9s var(--ease-move),transform 1.4s var(--ease)}
-  html.js .wipe.in img{clip-path:inset(0);transform:none}
+  html.js .wipe.seen img{clip-path:inset(0);transform:none}
   html.js .hero h1 .ln{overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
   html.js .hero h1 .ln > span{display:block;animation:rise .9s var(--ease) both}
   html.js .hero h1 .ln + .ln > span{animation-delay:.1s}
@@ -493,3 +493,152 @@ html.no-js .faq .pills{display:none}
   .hero-a .lede{display:none}
   .hero-a h1{font-size:40px}
 }
+
+/* =====================================================================
+   A, unslop pass (15.12): flat header, full-screen hero, 4 type sizes,
+   full-width sections, Tomoni-style intro. Everything here is A only.
+   Sizes: display clamp(40,5.6vw,80) · title 24 · body 17 · small 14
+   ===================================================================== */
+body[data-v=a]{padding-bottom:0;font-size:17px;line-height:26px}
+body[data-v=a] :is(h1,h2,h3,b,strong,th,dt,dd,summary,figcaption b){font-weight:500}
+body[data-v=a] :is(h1,h2,.count b){font-size:clamp(40px,5.6vw,80px);line-height:1;letter-spacing:-.035em;font-weight:500}
+body[data-v=a] :is(h3,.fact b,figcaption b,.card-ask h3,.how-p h3,.done h3,.sheet a:not(.btn),.hero-sub){font-size:24px;line-height:30px;letter-spacing:-.02em;font-weight:500}
+body[data-v=a] :is(p,.lede,.chk li,.cmp td,.cmp th,.olist li,.dl dd,.qs summary,.qs p,.reach,.btn,.how-list [role=tab],input,select,textarea,.opt){font-size:17px;line-height:26px;letter-spacing:0}
+body[data-v=a] :is(.lbl,.note,.f label,.form-foot p,.legal p,.ftr p,.ftr li,.pills [role=tab],.no,.dl dt,.cmp td::before,.error-msg,.hdr nav a,.rail-foot,.rail-foot *){font:500 14px/20px var(--sans);letter-spacing:0;text-transform:none}
+body[data-v=a] .lede{max-width:52ch}
+body[data-v=a] .ln.mute{color:var(--fg)}
+body[data-v=a] .olist li::before{content:counter(o);font:500 14px/26px var(--sans)}
+
+/* header: flat, full width, logo + links */
+body[data-v=a] .hdr{top:0;left:0;right:0;transform:none;width:100%;max-width:none;height:64px;border-radius:0;padding:0 var(--m);background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--cream);border:0;transition:background-color .3s var(--ease),color .3s var(--ease),box-shadow .3s var(--ease),transform .4s var(--ease)}
+body[data-v=a] .hdr.solid,body[data-v=a] .hdr:has(~ .sheet:not([hidden])){background:var(--paper);color:var(--ink);box-shadow:0 1px 0 rgba(17,21,19,.08)}
+body[data-v=a] .hdr .logo img{height:28px;width:auto}
+body[data-v=a] .hdr .logo .on-light{display:none}
+body[data-v=a] .hdr .logo .on-dark{display:block}
+body[data-v=a] .hdr.solid .logo .on-light,body[data-v=a] .hdr:has(~ .sheet:not([hidden])) .logo .on-light{display:block}
+body[data-v=a] .hdr.solid .logo .on-dark,body[data-v=a] .hdr:has(~ .sheet:not([hidden])) .logo .on-dark{display:none}
+body[data-v=a] .hdr nav ul{gap:32px}
+body[data-v=a] .hdr nav a,body[data-v=a] .hdr nav a.nav-call{padding:0;min-height:44px;display:inline-flex;align-items:center;background:none!important;color:inherit!important;border-radius:0;opacity:.82;text-decoration:none;transition:opacity .2s var(--ease)}
+body[data-v=a] .hdr nav a:hover,body[data-v=a] .hdr nav a.nav-call{opacity:1}
+body[data-v=a] .hdr nav a.nav-call{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+body[data-v=a] .menu-btn{background:transparent;color:inherit;border-radius:8px;box-shadow:none;border:0}
+body[data-v=a] .sheet{top:64px;left:0;right:0;width:auto;border-radius:0;box-shadow:0 1px 0 rgba(17,21,19,.08);padding:8px var(--m) 24px}
+
+/* hero: full screen photo, words spread top-left and bottom */
+body[data-v=a] .hero-a{clip-path:none!important;position:relative;height:100svh;min-height:600px;margin:0;border-radius:0;background:var(--obs);color:var(--cream);overflow:hidden;padding:0}
+body[data-v=a] .hero-a .hero-media{position:absolute;inset:0;width:auto;margin:0;transform:none;-webkit-mask-image:none;mask-image:none;border-radius:0;order:0}
+body[data-v=a] .hero-a .hero-media img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 60%;border-radius:0}
+body[data-v=a] .hero-a .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(11,13,12,.6),rgba(11,13,12,0) 42%);pointer-events:none}
+body[data-v=a] .hero-a .hero-fade{display:none}
+body[data-v=a] .hero-a .hero-scrim{display:block;position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(to top,rgba(11,13,12,.66),rgba(11,13,12,0))}
+body[data-v=a] .hero-a .hero-in{position:absolute;inset:0;max-width:none;margin:0;padding:112px var(--m) 48px;display:flex;flex-direction:column;justify-content:space-between}
+body[data-v=a] .hero-a h1,body[data-v=a] .hero-a h1 .mute,body[data-v=a] .hero-a .lede,body[data-v=a] .hero-a .hero-sub{color:var(--cream);text-shadow:none}
+body[data-v=a] .hero-a .hero-sub{display:block;margin:16px 0 0;font-weight:400;opacity:.9}
+body[data-v=a] .hero-a .hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:48px}
+body[data-v=a] .hero-a .lede{max-width:32ch;margin:0}
+body[data-v=a] .hero-a .btns{display:flex;flex-direction:row;align-items:center;gap:24px;margin:0;flex:none}
+body[data-v=a] .tl{display:inline-flex;align-items:center;min-height:48px;color:var(--cream);font:500 17px/26px var(--sans);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;text-decoration-color:rgba(245,232,213,.5);transition:text-decoration-color .2s var(--ease)}
+body[data-v=a] .tl:hover{text-decoration-color:var(--cream)}
+body[data-v=a] .hero h1 .ln>span,body[data-v=a] .hero .lede{animation:none}
+@media (max-width:899px){
+  body[data-v=a] .hero-a{height:100svh;margin:0}
+  body[data-v=a] .hero-a .hero-media img{object-position:58% 60%}
+  body[data-v=a] .hero-a .hero-in{padding:88px var(--m) 96px}
+  body[data-v=a] .hero-a .hero-foot{flex-direction:column;align-items:flex-start;gap:24px}
+  body[data-v=a] .hero-a .btns{flex-direction:row;width:auto}
+  body[data-v=a] .hero-a .btn{width:auto}
+  body[data-v=a] .hero-a .hero-sub{font-size:20px;line-height:26px;margin-top:12px}
+}
+@media (min-width:900px) and (max-height:800px){
+  body[data-v=a] .hero-a h1{font-size:clamp(40px,5vw,72px)}
+  body[data-v=a] .hero-a .hero-in{padding-top:96px}
+}
+
+/* hidden until the intro hands over */
+html.mo:not(.mo-go) .hero-a .ln>span{transform:translate3d(0,110%,0)}
+html.mo:not(.mo-go) :is(.hero-a .hero-sub,.hero-a .lede,.hero-a .btns){opacity:0}
+html.mo:not(.mo-go) body[data-v=a] .hdr :is(.logo,nav li,.menu-btn){opacity:0;transform:translateY(-140%)}
+
+/* sections run edge to edge */
+body[data-v=a] .pnl{margin:0;border-radius:0;padding:96px var(--m)}
+body[data-v=a] .t-ground.sec{margin:0;padding:144px var(--m)}
+body[data-v=a] .how-wrap{padding-top:0;margin:0}
+body[data-v=a] .ftr{margin-top:0;border-radius:0}
+body[data-v=a] .ftr .in{padding:96px var(--m) 96px}
+@media (max-width:899px){
+  body[data-v=a] .pnl{padding:64px var(--m)}
+  body[data-v=a] .t-ground.sec{padding:96px var(--m)}
+  body[data-v=a] .ftr .in{padding:64px var(--m) 112px}
+}
+
+/* facts: a hairline row, not three cards */
+body[data-v=a] .facts{margin:0;padding:0 var(--m);gap:0}
+body[data-v=a] .fact{background:none;border-radius:0;min-height:0;padding:32px 24px 32px 0;border-top:1px solid var(--g-line);box-shadow:none}
+body[data-v=a] .fact + .fact{border-left:1px solid var(--g-line);padding-left:24px}
+@media (max-width:899px){
+  body[data-v=a] .fact,body[data-v=a] .fact + .fact{border-left:0;padding:24px 0}
+}
+
+/* radii by size, no hover scale */
+body[data-v=a] .btn{border-radius:10px;padding:0 24px;justify-content:center;font-weight:500}
+body[data-v=a] .btn .arr{display:none}
+body[data-v=a] .rnd{border-radius:10px}
+body[data-v=a] .rnd:hover{transform:none}
+body[data-v=a] :is(.card .ph,.ph-r,.about .ph-r,.how-p .ph){border-radius:14px}
+body[data-v=a] :is(.get,.dl div){border-radius:12px}
+body[data-v=a] .pills{border-radius:12px}
+body[data-v=a] .pills [role=tab]{border-radius:8px}
+body[data-v=a] .cmp .me{border-radius:14px}
+body[data-v=a] .form-card{border-radius:16px}
+body[data-v=a] :is(input,select,textarea,.opt){border-radius:10px}
+body[data-v=a] .card:hover img,body[data-v=a] .card:hover .ph img{transform:none}
+
+/* questions: plain hairline list */
+body[data-v=a] .qs details{background:none;border-radius:0;border-top:1px solid var(--line)}
+body[data-v=a] .qs details[open]{background:none;color:var(--fg)}
+body[data-v=a] .qs details[open] :is(summary,p){color:var(--fg)}
+body[data-v=a] .qs summary{min-height:64px;padding:16px 0;border-radius:0}
+body[data-v=a] .qs .pm{width:24px;height:24px;background:none;color:var(--fg)}
+body[data-v=a] .qs details p{padding:0 0 24px}
+
+/* signature: a plain red tick, no badge */
+body[data-v=a] .chk li::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23C93A2E' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5'/%3E%3C/svg%3E") center/16px 16px no-repeat;border-radius:0;width:16px;height:16px;box-shadow:none}
+body[data-v=a] .chk li::after{display:none}
+
+/* intro: Tomoni-style split loader in Racing Green */
+.loader{display:none}
+html.intro{overflow:hidden}
+html.intro .loader{display:block;position:fixed;inset:0;z-index:200;pointer-events:none}
+.loader__panel{position:absolute;left:0;right:0;height:50.5%;background:var(--green)}
+.loader__panel:first-child{top:0}
+.loader__panel:nth-child(2){bottom:0}
+.loader__progress{position:absolute;left:var(--m);right:var(--m);top:50%}
+.loader__line{display:block;height:1px;background:rgba(245,232,213,.55);transform:scaleX(0);transform-origin:left}
+.loader__count{position:absolute;right:0;top:16px;font:500 14px/20px var(--sans);font-variant-numeric:tabular-nums;color:rgba(245,232,213,.55)}
+@media (prefers-reduced-motion:reduce){html.intro .loader{display:none}html.intro{overflow:auto}}
+/* A, review fixes: readable subline, clean phone headline break */
+body[data-v=a] .hero-a .hero-media::after{background:linear-gradient(to bottom,rgba(11,13,12,.72),rgba(11,13,12,.38) 32%,rgba(11,13,12,0) 55%)}
+body[data-v=a] .hero-a .hero-sub{opacity:1;font-weight:500}
+@media (max-width:899px){
+  body[data-v=a] .hero-a h1{font-size:clamp(32px,10vw,40px)}
+  body[data-v=a] .hero-a .hero-media::after{background:linear-gradient(to bottom,rgba(11,13,12,.78),rgba(11,13,12,.42) 34%,rgba(11,13,12,0) 55%)}
+}
+
+/* A round 3: no mono labels, no floating cream column, no pills */
+body[data-v=a] .cmp td::before{font:500 14px/20px var(--sans);letter-spacing:0;text-transform:none}
+body[data-v=a] .cmp .me{background:none;border-radius:0!important;box-shadow:none!important;border-top-color:var(--line)}
+body[data-v=a] .cmp thead .me{border-top-color:transparent;color:var(--acc-t)}
+body[data-v=a] .cmp tbody th{font-weight:500}
+body[data-v=a] .dl{gap:0 24px}
+body[data-v=a] .dl div{background:none;border-radius:0;padding:16px 0;border-top:1px solid var(--line)}
+body[data-v=a] .ftr-top > div:first-child p{margin-top:24px}
+@media (max-width:899px){
+  body[data-v=a] .cmp td{padding:8px 0;border-radius:0}
+  body[data-v=a] .cmp td.me{margin-top:0;border-radius:0!important}
+  body[data-v=a] .cmp td.me::before{color:var(--acc-t)}
+  body[data-v=a] .how-list [role=tab]{border-radius:8px}
+  body[data-v=a] .checks .pills{flex-wrap:nowrap}
+  body[data-v=a] .checks .pills [role=tab]{flex:1;justify-content:center;padding:0 8px}
+  body[data-v=a] .checks .pills svg{display:none}
+}
+body[data-v=a] .call .ph-r img{display:block;width:100%;height:100%;object-fit:cover}
