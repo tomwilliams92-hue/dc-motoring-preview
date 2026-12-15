@@ -559,25 +559,25 @@ html.mo:not(.mo-go) .hero-a .ln>span{transform:translate3d(0,110%,0)}
 html.mo:not(.mo-go) :is(.hero-a .hero-sub,.hero-a .lede,.hero-a .btns){opacity:0}
 html.mo:not(.mo-go) body[data-v=a] .hdr :is(.logo,nav li,.menu-btn){opacity:0;transform:translateY(-140%)}
 
-/* sections run edge to edge */
-body[data-v=a] .pnl{margin:0;border-radius:0;padding:96px var(--m)}
-body[data-v=a] .t-ground.sec{margin:0;padding:144px var(--m)}
+/* one canvas: a single paper ground all the way down, content in inset rounded panels (Calibre) */
+body[data-v=a]{background:#F2EFE8}
+body[data-v=a] .pnl{margin:64px var(--m) 0;border-radius:var(--r)}
+body[data-v=a] .sec + .pnl{margin-top:0}
+body[data-v=a] .t-ground.sec{margin:0 var(--m);padding:64px 0}
 body[data-v=a] .how-wrap{padding-top:0;margin:0}
-body[data-v=a] .ftr{margin-top:0;border-radius:0}
+body[data-v=a] .ftr{margin:64px 0 0;border-radius:var(--r) var(--r) 0 0}
 body[data-v=a] .ftr .in{padding:96px var(--m) 96px}
 @media (max-width:899px){
-  body[data-v=a] .pnl{padding:64px var(--m)}
-  body[data-v=a] .t-ground.sec{padding:96px var(--m)}
+  body[data-v=a] .pnl{border-radius:20px;margin-top:32px}
+  body[data-v=a] .sec + .pnl{margin-top:0}
+  body[data-v=a] .t-ground.sec{padding:32px 0}
+  body[data-v=a] .ftr{border-radius:20px 20px 0 0;margin-top:32px}
   body[data-v=a] .ftr .in{padding:64px var(--m) 112px}
 }
 
-/* facts: a hairline row, not three cards */
-body[data-v=a] .facts{margin:0;padding:0 var(--m);gap:0}
-body[data-v=a] .fact{background:none;border-radius:0;min-height:0;padding:32px 24px 32px 0;border-top:1px solid var(--g-line);box-shadow:none}
-body[data-v=a] .fact + .fact{border-left:1px solid var(--g-line);padding-left:24px}
-@media (max-width:899px){
-  body[data-v=a] .fact,body[data-v=a] .fact + .fact{border-left:0;padding:24px 0}
-}
+/* facts: three quiet cards on the paper, no hairlines */
+body[data-v=a] .facts{margin:var(--gap) var(--m) 0;gap:var(--gap)}
+body[data-v=a] .fact{background:#fff;border-radius:16px;min-height:0;padding:24px;border:0;box-shadow:none}
 
 /* radii by size, no hover scale */
 body[data-v=a] .btn{border-radius:10px;padding:0 24px;justify-content:center;font-weight:500}
