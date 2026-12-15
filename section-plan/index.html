@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>DC Motoring: the section plan for canvas A</title>
+<style>
+@font-face{font-family:"Geist";src:url(../canvas-options/fonts/Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--stone:#F2EFE8;--white:#fff;--paper:#FBF8F1;--ink:#111513;--grey:#4A504C;--line:rgba(17,21,19,.12);
+ --green:#0D2F1F;--cream:#F5E8D5;--verm:#E34234;--verm-d:#C93A2E;--verm-h:#B3332A;
+ --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--stone);color:var(--ink);font:400 17px/26px "Geist",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1160px;margin:0 auto;padding:var(--s7) var(--s5) var(--s8)}
+h1,h2{font-weight:500;font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h2{margin:var(--s8) 0 var(--s4)}
+h3{font-weight:500;font-size:24px;line-height:30px;letter-spacing:-.02em;margin:0}
+p{margin:0 0 var(--s3);max-width:68ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--verm-h)}
+:focus-visible{outline:2px solid var(--verm-d);outline-offset:3px;border-radius:4px}
+.sm,figcaption,dt,.verdict,legend,.note span,.rec,.sw b,.sw span,th{font-size:14px;line-height:20px}
+.sm{color:var(--grey)}
+.lead{font-size:24px;line-height:30px;letter-spacing:-.02em;font-weight:500;max-width:30ch;margin:var(--s5) 0}
+.top{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:start;padding-bottom:var(--s6)}
+.top p{margin:0 0 var(--s3)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 var(--s5);border-radius:12px;background:var(--verm-d);color:#fff;font-size:17px;line-height:26px;font-weight:500;font-family:inherit;border:0;cursor:pointer;text-decoration:none;transition:background .15s,transform .12s}
+.btn:hover{background:var(--verm-h);color:#fff}.btn:active{transform:scale(.97)}
+.btn.quiet{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.quiet:hover{background:rgba(17,21,19,.05);color:var(--ink)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:var(--s6);margin-bottom:var(--s5)}
+.card>:last-child{margin-bottom:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4)}
+ul.plain{list-style:none;margin:0;padding:0}
+ul.plain li{padding:var(--s3) 0;border-top:1px solid var(--line)}
+ul.plain li:first-child{border-top:0;padding-top:0}
+ul.plain li:last-child{padding-bottom:0}
+figure{margin:0}
+img{display:block;max-width:100%;height:auto}
+.still img,.shot img{width:100%;border-radius:12px;border:1px solid var(--line);background:#e9e6de}
+.shot figcaption,.pk figcaption{padding:var(--s2) 0 0;color:var(--grey)}
+figcaption b{display:block;color:var(--ink);font-weight:500}
+/* type specimen */
+.spec{display:grid;gap:var(--s5)}
+.spec div{display:grid;grid-template-columns:160px 1fr;gap:var(--s4);align-items:baseline;border-top:1px solid var(--line);padding-top:var(--s4)}
+.spec div:first-child{border-top:0;padding-top:0}
+.spec .a{font-weight:500;font-size:clamp(40px,5.6vw,80px);line-height:1;letter-spacing:-.035em}
+.spec .b{font-weight:500;font-size:24px;line-height:30px;letter-spacing:-.02em}
+.spec .d{font-weight:500;font-size:14px;line-height:20px}
+.spec span:first-child{font-size:14px;line-height:20px;color:var(--grey)}
+.sws{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4)}
+.sw{display:grid;grid-template-columns:48px 1fr;gap:var(--s3);align-items:center}
+.sw i{width:48px;height:48px;border-radius:12px;border:1px solid var(--line)}
+.sw b{display:block;font-weight:500}.sw span{color:var(--grey)}
+/* sections */
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);margin-bottom:var(--s5)}
+.verdict{margin:0;font-weight:500}.verdict.chg{color:var(--verm-d)}.verdict.kp{color:var(--green)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6)}
+.cols>div{min-width:0}
+.still{display:block;margin-bottom:var(--s2)}
+dl{margin:var(--s4) 0 0}
+dt{color:var(--grey);margin-top:var(--s4)}
+dd{margin:var(--s1) 0 0;max-width:68ch}
+.picks{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s4);align-content:start}.pk{min-width:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+.pk img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--line);background:#e9e6de}
+.pk.rep img{aspect-ratio:auto}.pk.rep{max-width:440px}
+.pk.wide img{aspect-ratio:16/1;object-position:center}.ph{display:none}
+.cols.one{grid-template-columns:1fr}.shot.hd{margin-bottom:var(--s4)}
+.choice{border:0;border-top:1px solid var(--line);margin:var(--s6) 0 0;padding:var(--s5) 0 0;min-width:0}
+legend{padding:0;float:left;width:100%;font-weight:500;margin-bottom:var(--s3)}
+.opts{clear:both;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--s2)}
+.opt{display:flex;align-items:center;gap:var(--s3);min-height:48px;padding:var(--s2) var(--s4);border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;transition:background .15s,box-shadow .15s}
+.opt:hover{background:rgba(17,21,19,.04)}
+.opt:has(:checked){background:var(--green);color:var(--cream);box-shadow:none}
+.opt input{accent-color:var(--verm);width:18px;height:18px;margin:0;flex:none}
+.rec{display:block;opacity:.72}
+@media (min-width:861px){.opts.n4{grid-template-columns:1fr 1fr}}
+.note{display:block;margin-top:var(--s4)}.note span{display:block;color:var(--grey);margin-bottom:var(--s1)}
+textarea{width:100%;font:inherit;color:inherit;padding:var(--s3) var(--s4);border:1px solid var(--line);border-radius:12px;background:var(--paper);resize:vertical;min-height:56px}
+/* phone stills */
+.phones{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--s4)}
+.phones img{width:100%;aspect-ratio:390/700;object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:var(--s3) var(--s4) var(--s3) 0;border-top:1px solid var(--line)}
+th{font-weight:500;color:var(--grey);border-top:0;padding-top:0}
+td:first-child{width:42%}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:var(--s3);padding:var(--s3) 0;border-top:1px solid var(--line)}
+ol.steps li:first-child{border-top:0;padding-top:0}
+ol.steps li::before{content:counter(s);font-weight:500;color:var(--verm-d)}
+ol.steps li.now{font-weight:500}
+.send{background:var(--green);color:var(--cream);border:0}
+.send h2{margin-top:0}.send p{color:rgba(245,232,213,.8)}
+.send textarea{background:rgba(245,232,213,.07);border-color:rgba(245,232,213,.2);color:var(--cream)}
+.send .opt{box-shadow:inset 0 0 0 1px rgba(245,232,213,.22)}
+.send .opt:hover{background:rgba(245,232,213,.08)}
+.send .opt:has(:checked){background:var(--cream);color:var(--green)}
+.send .note span{color:rgba(245,232,213,.74)}
+.send .row{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin-top:var(--s5)}
+.send .btn.quiet{color:var(--cream);box-shadow:inset 0 0 0 1px rgba(245,232,213,.3)}
+.send .btn.quiet:hover{background:rgba(245,232,213,.08);color:var(--cream)}
+#done{margin:0;color:var(--cream)}
+@media (max-width:860px){
+ .wrap{padding:var(--s6) var(--s4) var(--s7)}
+ .top,.grid2,.cols{grid-template-columns:1fr}
+ .grid3{grid-template-columns:1fr}
+ .card{padding:var(--s5) var(--s4);border-radius:16px}
+ .sws{grid-template-columns:1fr 1fr}
+ .phones{grid-template-columns:repeat(2,1fr)}
+ .spec div{grid-template-columns:1fr;gap:var(--s1)}
+ h2{margin-top:var(--s7)}
+ .opt{width:100%}
+ .pk.wide a{display:block;overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+ .pk.wide img{display:block;width:1040px;max-width:none;aspect-ratio:16/1;border:0;border-radius:0}
+ .ph{display:inline}
+ td:first-child{width:auto}
+ table,tbody,tr,td{display:block}thead{display:none}
+ tr{border-top:1px solid var(--line);padding:var(--s3) 0}tr:first-child{border-top:0;padding-top:0}
+ td{border:0;padding:0}td:first-child{font-weight:500;margin-bottom:var(--s1)}
+}
+@media (max-width:420px){.sws{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<form class="wrap" id="plan" onsubmit="return false">
+
+<header class="top">
+  <h1>DC Motoring: the plan for each section</h1>
+  <div>
+    <p>Tom, this is the sign-off page before I build canvas A into the real site files. It sets out the look, the two big moments, and every section of the homepage beside the 21st pattern it follows.</p>
+    <p>Each section has my recommendation already ticked. Change any you disagree with, add a note if you want, then press Copy my choices at the bottom and paste it to me.</p>
+    <p><a class="btn quiet" href="https://tomwilliams92-hue.github.io/dc-motoring-preview/canvas-options/a-paper.html" target="_blank" rel="noopener">Open canvas A live</a></p>
+  </div>
+</header>
+
+<div class="grid2">
+  <section class="card">
+    <h3>Already agreed, from your notes</h3>
+    <ul class="plain" style="margin-top:16px">
+      <li>The Paper direction, as one canvas like the Calibre coffee site: one stone background all the way down, sections as rounded panels, plain stone between them.</li>
+      <li>The hero: photo edge to edge, headline top left, supporting text bottom left, actions bottom right. Nothing above the headline.</li>
+      <li>A flat header across the full width. No floating pill.</li>
+      <li>An opening like the Tomoni site, with the hero text easing in as it finishes.</li>
+      <li>Four type sizes across the whole site.</li>
+    </ul>
+  </section>
+  <section class="card">
+    <h3>What I'd change, in short</h3>
+    <ul class="plain" style="margin-top:16px">
+      <li><b>Three sections change:</b> the 24 checks, the comparison, and See what you get. They are the plainest parts of the page today.</li>
+      <li><b>Eight stay as built,</b> each with one small fix or none.</li>
+      <li><b>Reviews stay off the page</b> until Dan has two or three real Google reviews.</li>
+      <li><b>Still stand-ins:</b> the car photos (labelled as the kind of car Dan sources) and Dan's portrait.</li>
+    </ul>
+  </section>
+</div>
+
+<h2>The look</h2>
+<section class="card">
+  <h3>One typeface, four sizes</h3>
+  <p class="sm" style="margin:4px 0 24px">Geist, in two weights. Sentence case everywhere, no capital labels.</p>
+  <div class="spec">
+    <div><span>Headings<br>40 to 80px</span><span class="a">The car you want</span></div>
+    <div><span>Sub-headings<br>24px</span><span class="b">Tell me the car. One call.</span></div>
+    <div><span>Reading text and buttons<br>17px</span><span>Found, checked and driven before you commit, anywhere in the UK.</span></div>
+    <div><span>Small print and menu<br>14px</span><span class="d">Photos show the kind of car I source</span></div>
+  </div>
+</section>
+<div class="grid2">
+  <section class="card">
+    <h3>Colour</h3>
+    <p class="sm" style="margin:4px 0 24px">Green and white panels on stone. Vermillion is kept for the things you press.</p>
+    <div class="sws" style="grid-template-columns:1fr 1fr"><div class="sw"><i style="background:#0D2F1F"></i><div><b>Racing green #0D2F1F</b><span>Panels, footer, the opening</span></div></div><div class="sw"><i style="background:#E34234"></i><div><b>Vermillion #E34234</b><span>Buttons and thin lines only</span></div></div><div class="sw"><i style="background:#C93A2E"></i><div><b>Deep vermillion #C93A2E</b><span>Small red text on white</span></div></div><div class="sw"><i style="background:#F5E8D5"></i><div><b>Cream #F5E8D5</b><span>Text on green</span></div></div><div class="sw"><i style="background:#F2EFE8"></i><div><b>Stone #F2EFE8</b><span>The page, all the way down</span></div></div><div class="sw"><i style="background:#FFFFFF"></i><div><b>White #FFFFFF</b><span>The light panels</span></div></div><div class="sw"><i style="background:#FBF8F1"></i><div><b>Paper #FBF8F1</b><span>The header once you scroll</span></div></div><div class="sw"><i style="background:#111513"></i><div><b>Ink #111513</b><span>Text</span></div></div><div class="sw"><i style="background:#4A504C"></i><div><b>Grey #4A504C</b><span>Quieter text</span></div></div></div>
+  </section>
+  <section class="card">
+    <h3>Space and corners</h3>
+    <ul class="plain" style="margin-top:16px">
+      <li><b>Between sections:</b> 64px of plain stone on a computer, 32px on a phone.</li>
+      <li><b>Panels:</b> set in 60px from the screen edge, corners 28px (20px on a phone).</li>
+      <li><b>Photos:</b> corners 14px. Tabs and buttons 12px and 8px.</li>
+      <li><b>Inside a section:</b> gaps come from one set of steps: 4, 8, 12, 16, 24, 32 and 48px.</li>
+      <li><b>Not used:</b> gold, full-width colour bands, shadows, pills, a second typeface.</li>
+    </ul>
+  </section>
+</div>
+
+<h2>The two big moments</h2>
+<section class="card">
+  <h3>1. The opening</h3>
+  <p style="margin-top:8px">A green screen counts to 100 for a second and a half, then splits: one panel slides up, one slides down, and the car is behind it. The photo settles as the headline, the line and the buttons ease in. It plays once per visit. Come back to the page and it is skipped.</p>
+  <div class="grid3" style="margin-top:24px">
+    <figure class="shot"><img src="shots/load-500.jpg" width="1100" height="688" alt="Counting" loading="lazy"><figcaption><b>Counting</b>A thin line and a count on green.</figcaption></figure>
+    <figure class="shot"><img src="shots/load-2100.jpg" width="1100" height="688" alt="Opening" loading="lazy"><figcaption><b>Opening</b>The two panels part and the car shows through.</figcaption></figure>
+    <figure class="shot"><img src="shots/hero.jpg" width="1100" height="688" alt="Settled" loading="lazy"><figcaption><b>Settled</b>Headline, line and buttons have eased in.</figcaption></figure>
+  </div>
+</section>
+<section class="card">
+  <h3>2. The pinned story in How it works</h3>
+  <p style="margin-top:8px">When you reach How it works, the green panel stops and holds the screen. Keep scrolling and it walks through the six steps: the photo changes, the step changes, and the You get card changes with it. After step 6 the page moves on.</p>
+  <div class="grid3" style="margin-top:24px">
+    <figure class="shot"><img src="shots/how-1.jpg" width="1100" height="688" alt="Step 1" loading="lazy"><figcaption><b>Step 1</b>Tell me the car.</figcaption></figure>
+    <figure class="shot"><img src="shots/how-3.jpg" width="1100" height="688" alt="Step 3" loading="lazy"><figcaption><b>Step 3</b>I shortlist the best few.</figcaption></figure>
+    <figure class="shot"><img src="shots/how-6.jpg" width="1100" height="688" alt="Step 6" loading="lazy"><figcaption><b>Step 6</b>You get the keys.</figcaption></figure>
+  </div>
+</section>
+<section class="card">
+  <h3>Small movement everywhere else</h3>
+  <div class="grid2" style="margin-top:16px">
+    <ul class="plain">
+      <li><b>Headings</b> rise out from behind a line as they come into view.</li>
+      <li><b>Photos</b> wipe in from the side, and zoom very slightly when you hover.</li>
+      <li><b>Blocks of text</b> lift and fade in, one just after another.</li>
+      <li><b>Numbers</b> count up: Nearly 10 years, and 24 checks.</li>
+    </ul>
+    <ul class="plain">
+      <li><b>Buttons</b> press in when clicked.</li>
+      <li><b>The car cards</b> slide, with a thin bar showing how far along you are.</li>
+      <li><b>The header</b> drops in after the opening and turns solid once you scroll.</li>
+      <li><b>The whole page</b> scrolls smoothly. With motion turned off on someone's device, everything simply shows.</li>
+    </ul>
+  </div>
+</section>
+
+<h2>Section by section</h2>
+<p>On the left, the section as it is built now. On the right, the 21st pattern it follows and one or two alternatives. Tap a 21st picture to open it on 21st.dev. We take the layout from each pick, not its colours or fonts, so some of them look nothing like the DC site.</p>
+<div style="height:16px"></div>
+
+<article class="card sec" id="s-header" data-key="header" data-title="Header">
+  <div class="sec-h"><h3>1. Header</h3><p class="verdict kp">Keep</p></div>
+  <div class="cols one">
+    <div>
+        <figure class="shot hd"><a href="https://tomwilliams92-hue.github.io/dc-motoring-preview/canvas-options/a-paper.html" target="_blank" rel="noopener"><img src="shots/header-top.jpg" width="1100" height="275" alt="The header at the top of the page, clear over the hero photo" loading="lazy"></a><figcaption>At the top of the page, clear over the hero photo.</figcaption></figure><figure class="shot hd"><a href="https://tomwilliams92-hue.github.io/dc-motoring-preview/canvas-options/a-paper.html" target="_blank" rel="noopener"><img src="shots/header-solid.jpg" width="1100" height="275" alt="The header after scrolling, on solid paper" loading="lazy"></a><figcaption>Once you scroll, on solid paper. Tap either picture to open it live.</figcaption></figure>
+        <p>Logo on the left, five links across the top, with Request a call as the last one. It sits clear over the hero photo, then turns to solid paper once you scroll. On a phone the links move into a slide-out menu.</p>
+        <dl>
+          <dt>How it moves</dt><dd>The logo and links drop in one after another when the opening finishes. The bar turns solid after the hero.</dd>
+          <dt>What we take from the pick</dt><dd>The plain full-width bar and the slide-out phone menu. Not their sign-in button or extra icons.</dd>
+          <dt>What I'd do</dt><dd>Keep it. One fix: the logo is only 28px high, so the word MOTORING under the DC can&#x27;t be read. I&#x27;d take it up to about 40px.</dd>
+        </dl>
+    </div>
+    <div class="picks">
+      <figure class="pk wide"><a href="https://21st.dev/@olewandowski1/components/centered-nav-header" target="_blank" rel="noopener"><img src="t/21220-wide.jpg" width="1600" height="100" alt="21st preview: Centered Nav Header" loading="lazy"></a><figcaption><b>Main pick: Centered Nav Header</b>A plain bar across the full width: logo left, links in the middle, one button right.<span class="ph"> Swipe sideways to see the whole bar.</span></figcaption></figure><figure class="pk wide"><a href="https://21st.dev/@ln-dev7/components/header-17" target="_blank" rel="noopener"><img src="t/26888-wide.jpg" width="1600" height="100" alt="21st preview: Classic Header with Sheet Menu" loading="lazy"></a><figcaption><b>Alternative: Classic Header with Sheet Menu</b>A thin, simple bar: logo, links, sign in and one button. Its slide-out phone menu only shows on a phone.<span class="ph"> Swipe sideways to see the whole bar.</span></figcaption></figure>
+    </div>
+  </div>
+  <fieldset class="choice"><legend>Your call: Header</legend>
+    <div class="opts"><label class="opt"><input type="radio" name="header" value="Keep it, with the logo bigger" checked><span>Keep it, with the logo bigger <span class="rec">my recommendation</span></span></label><label class="opt"><input type="radio" name="header" value="Keep it exactly as it is"><span>Keep it exactly as it is</span></label><label class="opt"><input type="radio" name="header" value="Something else (say what in the note)"><span>Something else (say what in the note)</span></label></div>
+    <label class="note"><span>Note (optional)</span><textarea name="header-note" rows="2"></textarea></label>
+  </fieldset>
+</article>
+<article class="card sec" id="s-hero" data-key="hero" data-title="Hero and the three facts">
+  <div class="sec-h"><h3>2. Hero and the three facts</h3><p class="verdict kp">Keep</p></div>
+  <div class="cols">
+    <div>
+        <a class="still" href="https://tomwilliams92-hue.github.io/dc-motoring-preview/canvas-options/a-paper.html#top" target="_blank" rel="noopener"><img src="shots/hero.jpg" width="1100" height="688" alt="Hero and the three facts as built on canvas A" loading="lazy"></a>
+        <p class="sm">As built now. Tap the picture to open it live.</p>
+        <p>The first screen. The GT3 photo fills it edge to edge. Headline top left, Professional car sourcing and one line bottom left, Request a call and How it works bottom right. Straight after it come three facts about Dan.</p>
+        <dl>
+          <dt>How it moves</dt><dd>The opening (big moment 1, above). The headline rises line by line, the photo settles from slightly zoomed in, and Nearly 10 years counts up.</dd>
+          <dt>What we take from the pick</dt><dd>Hero 12 has the layout you asked for: photo edge to edge, text bottom left, button bottom right. Ours adds the headline top left.</dd>
+          <dt>What I'd do</dt><dd>Keep it. One phone fix: the word deserve sits alone on the last line, so I&#x27;ll break the line as The service / you deserve.</dd>
+        </dl>
+    </div>
+    <div class="picks">
+      <figure class="pk"><a href="https://21st.dev/@felipemenezes098/components/hero-12" target="_blank" rel="noopener"><img src="t/26796.jpg" width="640" height="480" alt="21st preview: Hero 12" loading="lazy"></a><figcaption><b>Main pick: Hero 12</b>Photo edge to edge, text bottom left, one button bottom right.</figcaption></figure><div class="two"><figure class="pk"><a href="https://21st.dev/@shivendra9795kumar/components/halide-topo-hero" target="_blank" rel="noopener"><img src="t/9993.jpg" width="640" height="480" alt="21st preview: Halide Topo Hero" loading="lazy"></a><figcaption><b>Alternative: Halide Topo Hero</b>Big words over a tilted mountain photo, caption bottom left, button bottom right.</figcaption></figure><figure class="pk"><a href="https://21st.dev/@felipemenezes098/components/hero-07" target="_blank" rel="noopener"><img src="t/19077.jpg" width="640" height="480" alt="21st preview: Editorial Image Hero" loading="lazy"></a><figcaption><b>Alternative: Editorial Image Hero</b>Light page, a picture strip across the top, headline underneath on the left.</figcaption></figure></div><p class="sm">For the opening itself I looked at two preloaders on 21st, <a href="https://21st.dev/@dharunkumar290/components/text-reveal-preloader" target="_blank" rel="noopener">Text Reveal Preloader</a> and <a href="https://21st.dev/@info-mdshakeeb/components/preloader" target="_blank" rel="noopener">Preloader</a>. Ours follows the Tomoni one you asked for: two panels that part.</p>
+    </div>
+  </div>
+  <fieldset class="choice"><legend>Your call: Hero and the three facts</legend>
+    <div class="opts"><label class="opt"><input type="radio" name="hero" value="Keep it as built" checked><span>Keep it as built <span class="rec">my recommendation</span></span></label><label class="opt"><input type="radio" name="hero" value="Something else (say what in the note)"><span>Something else (say what in the note)</span></label></div>
+    <label class="note"><span>Note (optional)</span><textarea name="hero-note" rows="2"></textarea></label>
+  </fieldset>
+</article>
+<article class="card sec" id="s-cars" data-key="cars" data-title="What I source">
+  <div class="sec-h"><h3>3. What I source</h3><p class="verdict kp">Keep</p></div>
+  <div class="cols">
+    <div>
+        <a class="still" href="https://tomwilliams92-hue.github.io/dc-motoring-preview/canvas-options/a-paper.html#cars" target="_blank" rel="noopener"><img src="shots/cars.jpg" width="1100" height="688" alt="What I source as built on canvas A" loading="lazy"></a>
+        <p class="sm">As built now. Tap the picture to open it live.</p>
+        <p>Shows the kind of car Dan sources. Four photo cards you move through with arrows, the makes in one line, and a card that says After something else? The note reads Photos show the kind of car I source, because Dan hasn&#x27;t sourced a car through the business yet.</p>
+        <dl>
+          <dt>How it moves</dt><dd>The heading rises. Each photo wipes in from the side. The cards slide with a thin progress bar, and a photo zooms slightly when you hover. On a phone the next card peeks in.</dd>
+          <dt>What we take from the pick</dt><dd>The row of tall photo cards with arrows, with the next one cut off so you can see there are more.</dd>
+          <dt>What I'd do</dt><dd>Keep it. One fix: the heading breaks in the middle of high-end, which I&#x27;ll stop. Dan&#x27;s own cars go in as soon as he has photos.</dd>
+        </dl>
+    </div>
+    <div class="picks">
+      <figure class="pk"><a href="https://21st.dev/@shadcnblockscom/components/gallery4" target="_blank" rel="noopener"><img src="t/692.jpg" width="640" height="480" alt="21st preview: Gallery with image cards" loading="lazy"></a><figcaption><b>Main pick: Gallery with image cards</b>Heading top left, arrows on the right, a row of tall photo cards with the last one cut off.</figcaption></figure><div class="two"><figure class="pk"><a href="https://21st.dev/@ayushmxxn/components/thumbnail-carousel" target="_blank" rel="noopener"><img src="t/26222.jpg" width="640" height="480" alt="21st preview: Thumbnail Carousel" loading="lazy"></a><figcaption><b>Alternative: Thumbnail Carousel</b>One large photo with a row of small ones underneath.</figcaption></figure><figure class="pk"><a href="https://21st.dev/@ibrandify/components/thumbnail-image-viewer" target="_blank" rel="noopener"><img src="t/37501.jpg" width="640" height="480" alt="21st preview: Thumbnail image viewer" loading="lazy"></a><figcaption><b>Alternative: Thumbnail image viewer</b>A card with a counter, one big picture with a caption, small pictures below.</figcaption></figure></div>
+    </div>
+  </div>
+  <fieldset class="choice"><legend>Your call: What I source</legend>
+    <div class="opts"><label class="opt"><input type="radio" name="cars" value="Keep the row of cards" checked><span>Keep the row of cards <span class="rec">my recommendation</span></span></label><label class="opt"><input type="radio" name="cars" value="Try one big photo with small ones underneath"><span>Try one big photo with small ones underneath</span></label><label class="opt"><input type="radio" name="cars" value="Something else (say what in the note)"><span>Something else (say what in the note)</span></label></div>
+    <label class="note"><span>Note (optional)</span><textarea name="cars-note" rows="2"></textarea></label>
+  </fieldset>
+</article>
+<article class="card sec" id="s-how" data-key="how" data-title="How it works">
+  <div class="sec-h"><h3>4. How it works</h3><p class="verdict kp">Keep</p></div>
+  <div class="cols">
+    <div>
+        <a class="still" href="https://tomwilliams92-hue.github.io/dc-motoring-preview/canvas-options/a-paper.html#how" target="_blank" rel="noopener"><img src="shots/how-3.jpg" width="1100" height="688" alt="How it works as built on canvas A" loading="lazy"></a>
+        <p class="sm">As built now. Tap the picture to open it live.</p>
+        <p>Six steps from the first call to the keys. The green panel holds still while you scroll, and the photo, the step and the You get card change one at a time.</p>
+        <dl>
+          <dt>How it moves</dt><dd>The pinned story (big moment 2, above).</dd>
+          <dt>What we take from the pick</dt><dd>Scroll 01: a tall photo on one side, the steps on the other, the current step in full and the rest faded back.</dd>
+          <dt>What I'd do</dt><dd>Keep it. It is the part of the page people will remember. One fix: about a third of the green panel is empty at the bottom, so I&#x27;ll make the photo taller until the panel is full.</dd>
+        </dl>
+    </div>
+    <div class="picks">
+      <figure class="pk"><a href="https://21st.dev/@felipemenezes098/components/scroll-01" target="_blank" rel="noopener"><img src="t/18041.jpg" width="640" height="480" alt="21st preview: Scroll 01" loading="lazy"></a><figcaption><b>Main pick: Scroll 01</b>Tall photo on the left, steps on the right. The current step is dark, the next one faded.</figcaption></figure><div class="two"><figure class="pk"><a href="https://21st.dev/@floodesign/components/process-stepper-line-art" target="_blank" rel="noopener"><img src="t/52628.jpg" width="640" height="480" alt="21st preview: Process Stepper" loading="lazy"></a><figcaption><b>Alternative: Process Stepper</b>Numbered buttons 1 to 5 across the top, one card that changes underneath.</figcaption></figure><figure class="pk"><a href="https://21st.dev/@ln-dev7/components/how-it-works-09" target="_blank" rel="noopener"><img src="t/26891.jpg" width="640" height="480" alt="21st preview: How It Works Steps" loading="lazy"></a><figcaption><b>Alternative: How It Works Steps</b>Three numbered circles on a line, with a title and a sentence under each.</figcaption></figure></div>
+    </div>
+  </div>
+  <fieldset class="choice"><legend>Your call: How it works</legend>
+    <div class="opts"><label class="opt"><input type="radio" name="how" value="Keep the pinned story and fill the empty space" checked><span>Keep the pinned story and fill the empty space <span class="rec">my recommendation</span></span></label><label class="opt"><input type="radio" name="how" value="Try numbered buttons, no pinned scroll"><span>Try numbered buttons, no pinned scroll</span></label><label class="opt"><input type="radio" name="how" value="Something else (say what in the note)"><span>Something else (say what in the note)</span></label></div>
+    <label class="note"><span>Note (optional)</span><textarea name="how-note" rows="2"></textarea></label>
+  </fieldset>
+</article>
+<article class="card sec" id="s-checks" data-key="checks" data-title="The 24 checks">
+  <div class="sec-h"><h3>5. The 24 checks</h3><p class="verdict chg">Change</p></div>
+  <div class="cols">
+    <div>
+        <a class="still" href="https://tomwilliams92-hue.github.io/dc-motoring-preview/canvas-options/a-paper.html#checks" target="_blank" rel="noopener"><img src="shots/checks.jpg" width="1100" height="688" alt="The 24 checks as built on canvas A" loading="lazy"></a>
+        <p class="sm">As built now. Tap the picture to open it live.</p>
+        <p>The 24 checks Dan does before you buy, in three groups of eight: the paperwork, on the car, on the road.</p>
+        <dl>
+          <dt>How it moves</dt><dd>The 24 counts up. The list changes when you pick a group.</dd>
+          <dt>What we take from the pick</dt><dd>Feature Tab Switcher: the three groups stacked down the left, the list for the chosen group in a card on the right.</dd>
+          <dt>What I'd do</dt><dd>Change it. Today it is a heading, a row of three tabs and a plain list, with a blank gap beside the heading. I&#x27;d put the three groups down the left, each with 8 checks under its name, and let the list fill the right. The 24 stays beside the heading.</dd>
+        </dl>
+    </div>
+    <div class="picks">
+      <figure class="pk"><a href="https://21st.dev/@mohammadshehadeh/components/feature-11" target="_blank" rel="noopener"><img src="t/27081.jpg" width="640" height="480" alt="21st preview: Feature Tab Switcher" loading="lazy"></a><figcaption><b>Main pick: Feature Tab Switcher</b>Three choices stacked down the left, the list for the chosen one in a card on the right.</figcaption></figure><div class="two"><figure class="pk"><a href="https://21st.dev/@olewandowski1/components/features-4" target="_blank" rel="noopener"><img src="t/28166.jpg" width="640" height="480" alt="21st preview: Tabbed Feature Categories" loading="lazy"></a><figcaption><b>Alternative: Tabbed Feature Categories</b>Heading in the middle, three tabs, three equal cards below.</figcaption></figure><figure class="pk"><a href="https://21st.dev/@shadcnblockscom/components/shadcnblocks-com-feature108" target="_blank" rel="noopener"><img src="t/607.jpg" width="640" height="480" alt="21st preview: Feature 108" loading="lazy"></a><figcaption><b>Alternative: Feature 108</b>Three tabs in a row, one grey panel with text on the left and a box on the right.</figcaption></figure></div>
+    </div>
+  </div>
+  <fieldset class="choice"><legend>Your call: The 24 checks</legend>
+    <div class="opts n4"><label class="opt"><input type="radio" name="checks" value="Change it: groups down the left, list on the right" checked><span>Change it: groups down the left, list on the right <span class="rec">my recommendation</span></span></label><label class="opt"><input type="radio" name="checks" value="Keep it as built"><span>Keep it as built</span></label><label class="opt"><input type="radio" name="checks" value="Tabs across the top with three cards"><span>Tabs across the top with three cards</span></label><label class="opt"><input type="radio" name="checks" value="Something else (say what in the note)"><span>Something else (say what in the note)</span></label></div>
+    <label class="note"><span>Note (optional)</span><textarea name="checks-note" rows="2"></textarea></label>
+  </fieldset>
+</article>
+<article class="card sec" id="s-compare" data-key="compare" data-title="On your own, or with me">
+  <div class="sec-h"><h3>6. On your own, or with me</h3><p class="verdict chg">Change</p></div>
+  <div class="cols">
+    <div>
+        <a class="still" href="https://tomwilliams92-hue.github.io/dc-motoring-preview/canvas-options/a-paper.html" target="_blank" rel="noopener"><img src="shots/compare.jpg" width="1100" height="688" alt="On your own, or with me as built on canvas A" loading="lazy"></a>
+        <p class="sm">As built now. Tap the picture to open it live.</p>
+        <p>Six rows that compare buying a car yourself with having Dan find it: finding it, checking it, driving it, the price, your time and the paperwork.</p>
+        <dl>
+          <dt>How it moves</dt><dd>The heading rises and the table lifts in.</dd>
+          <dt>What we take from the pick</dt><dd>Us vs Them: two cards side by side, one strong and one quiet. Ours would use green, not black, and no crosses, so it doesn&#x27;t read as a dig at people who buy on their own.</dd>
+          <dt>What I'd do</dt><dd>Change it. Today it is a plain text table, and the first column has no heading. I&#x27;d make it two columns side by side: With me in green with ticks, On your own plain beside it. Same six rows, same words. On a phone each row becomes a small card.</dd>
+        </dl>
+    </div>
+    <div class="picks">
+      <figure class="pk"><a href="https://21st.dev/@olewandowski1/components/comparison-2" target="_blank" rel="noopener"><img src="t/21217.jpg" width="640" height="480" alt="21st preview: Us vs Them Comparison" loading="lazy"></a><figcaption><b>Main pick: Us vs Them Comparison</b>Two cards side by side. One strong with ticks, one greyed out with crosses.</figcaption></figure><div class="two"><figure class="pk"><a href="https://21st.dev/@mohammadshehadeh/components/comparison-02" target="_blank" rel="noopener"><img src="t/26827.jpg" width="640" height="480" alt="21st preview: Comparison Table" loading="lazy"></a><figcaption><b>Alternative: Comparison Table</b>A table with the row names down the left and one column picked out.</figcaption></figure><figure class="pk"><a href="https://21st.dev/@isaiahbjork/components/spec-sheet" target="_blank" rel="noopener"><img src="t/39793.jpg" width="640" height="480" alt="21st preview: Spec Sheet" loading="lazy"></a><figcaption><b>Alternative: Spec Sheet</b>A cream card with columns and grouped rows, like a car brochure spec page.</figcaption></figure></div>
+    </div>
+  </div>
+  <fieldset class="choice"><legend>Your call: On your own, or with me</legend>
+    <div class="opts n4"><label class="opt"><input type="radio" name="compare" value="Change it: two columns, With me in green" checked><span>Change it: two columns, With me in green <span class="rec">my recommendation</span></span></label><label class="opt"><input type="radio" name="compare" value="Keep the plain table"><span>Keep the plain table</span></label><label class="opt"><input type="radio" name="compare" value="Keep a table but pick out the With me column"><span>Keep a table but pick out the With me column</span></label><label class="opt"><input type="radio" name="compare" value="Something else (say what in the note)"><span>Something else (say what in the note)</span></label></div>
+    <label class="note"><span>Note (optional)</span><textarea name="compare-note" rows="2"></textarea></label>
+  </fieldset>
+</article>
+<article class="card sec" id="s-report" data-key="report" data-title="See what you get">
+  <div class="sec-h"><h3>7. See what you get</h3><p class="verdict chg">Change</p></div>
+  <div class="cols">
+    <div>
+        <a class="still" href="https://tomwilliams92-hue.github.io/dc-motoring-preview/canvas-options/a-paper.html" target="_blank" rel="noopener"><img src="shots/report.jpg" width="1100" height="688" alt="See what you get as built on canvas A" loading="lazy"></a>
+        <p class="sm">As built now. Tap the picture to open it live.</p>
+        <p>Tells people they get a written report on every car, with six things it contains. Beside it sits a photo of a dashboard.</p>
+        <dl>
+          <dt>How it moves</dt><dd>The photo wipes in and the list lifts in.</dd>
+          <dt>What we take from the pick</dt><dd>Feature List Showcase: the list on one side, one strong picture on the other. The picture needs to be the report itself.</dd>
+          <dt>What I'd do</dt><dd>Change it, and this one is your call. The photo is a car interior, so nothing on the page looks like a report. Dan&#x27;s new-look example report exists (the made-up Defender one, shown here). Its cover is already green and cream, with a thin gold line and the old Cabin font still to change. I&#x27;d take out the gold, set it in Geist, show that here labelled Example report, and switch on the Download an example report button. Until that is done the photo stays.</dd>
+        </dl>
+    </div>
+    <div class="picks">
+      <div class="two"><figure class="pk"><a href="https://21st.dev/@felipemenezes098/components/feature-01" target="_blank" rel="noopener"><img src="t/27506.jpg" width="640" height="480" alt="21st preview: Feature List Showcase" loading="lazy"></a><figcaption><b>Main pick: Feature List Showcase</b>A list of titles on the left with one open, a rounded picture on the right.</figcaption></figure><figure class="pk"><a href="https://21st.dev/@ruixen.ui/components/feature-showcase" target="_blank" rel="noopener"><img src="t/9309.jpg" width="640" height="480" alt="21st preview: Feature Showcase" loading="lazy"></a><figcaption><b>Alternative: Feature Showcase</b>Heading, a paragraph and three opening rows on the left, a tall photo on the right.</figcaption></figure></div><figure class="pk rep"><img src="shots/report-example.jpg" width="640" height="905" alt="Page 1 of Dan's example report" loading="lazy"><figcaption><b>Dan's example report, page 1</b>As it is today: green and cream already, with a gold line and the old font still to change. The client and car are made up.</figcaption></figure>
+    </div>
+  </div>
+  <fieldset class="choice"><legend>Your call: See what you get</legend>
+    <div class="opts"><label class="opt"><input type="radio" name="report" value="Update the example report and show its cover" checked><span>Update the example report and show its cover <span class="rec">my recommendation</span></span></label><label class="opt"><input type="radio" name="report" value="Keep the dashboard photo for now"><span>Keep the dashboard photo for now</span></label><label class="opt"><input type="radio" name="report" value="Something else (say what in the note)"><span>Something else (say what in the note)</span></label></div>
+    <label class="note"><span>Note (optional)</span><textarea name="report-note" rows="2"></textarea></label>
+  </fieldset>
+</article>
+<article class="card sec" id="s-about" data-key="about" data-title="About Dan">
+  <div class="sec-h"><h3>8. About Dan</h3><p class="verdict kp">Keep</p></div>
+  <div class="cols">
+    <div>
+        <a class="still" href="https://tomwilliams92-hue.github.io/dc-motoring-preview/canvas-options/a-paper.html#about" target="_blank" rel="noopener"><img src="shots/about.jpg" width="1100" height="688" alt="About Dan as built on canvas A" loading="lazy"></a>
+        <p class="sm">As built now. Tap the picture to open it live.</p>
+        <p>Dan&#x27;s photo, a short version of his story, where he is based and his favourite car, with a button to the full About page.</p>
+        <dl>
+          <dt>How it moves</dt><dd>The photo wipes in, the heading rises and the text lifts in.</dd>
+          <dt>What we take from the pick</dt><dd>About Section: a photo, a couple of facts, a short story and one button to read more.</dd>
+          <dt>What I'd do</dt><dd>Keep it. It reads as a real person. It needs Dan&#x27;s proper portrait; the photo there now is a stand-in.</dd>
+        </dl>
+    </div>
+    <div class="picks">
+      <figure class="pk"><a href="https://21st.dev/@uilayout.contact/components/about-section" target="_blank" rel="noopener"><img src="t/6289.jpg" width="640" height="480" alt="21st preview: About Section" loading="lazy"></a><figcaption><b>Main pick: About Section</b>A wide photo, a row of facts, a short heading, two columns of text and a button. Theirs is blue and white. We take the layout only.</figcaption></figure><div class="two"><figure class="pk"><a href="https://21st.dev/@clevision/components/shadcn-studio-about-us-page-30" target="_blank" rel="noopener"><img src="t/46666.jpg" width="640" height="480" alt="21st preview: About Us (grid)" loading="lazy"></a><figcaption><b>Alternative: About Us (grid)</b>A grid with a tall portrait on the left and cards on the right.</figcaption></figure><figure class="pk"><a href="https://21st.dev/@clevision/components/shadcn-studio-about-us-page-29" target="_blank" rel="noopener"><img src="t/46693.jpg" width="640" height="480" alt="21st preview: About Us (profile card)" loading="lazy"></a><figcaption><b>Alternative: About Us (profile card)</b>A profile card with a small round photo and three facts. Less suited to Dan.</figcaption></figure></div>
+    </div>
+  </div>
+  <fieldset class="choice"><legend>Your call: About Dan</legend>
+    <div class="opts"><label class="opt"><input type="radio" name="about" value="Keep it as built" checked><span>Keep it as built <span class="rec">my recommendation</span></span></label><label class="opt"><input type="radio" name="about" value="Try a grid with a tall portrait"><span>Try a grid with a tall portrait</span></label><label class="opt"><input type="radio" name="about" value="Something else (say what in the note)"><span>Something else (say what in the note)</span></label></div>
+    <label class="note"><span>Note (optional)</span><textarea name="about-note" rows="2"></textarea></label>
+  </fieldset>
+</article>
+<article class="card sec" id="s-faq" data-key="faq" data-title="Questions">
+  <div class="sec-h"><h3>9. Questions</h3><p class="verdict kp">Keep</p></div>
+  <div class="cols">
+    <div>
+        <a class="still" href="https://tomwilliams92-hue.github.io/dc-motoring-preview/canvas-options/a-paper.html#questions" target="_blank" rel="noopener"><img src="shots/faq.jpg" width="1100" height="688" alt="Questions as built on canvas A" loading="lazy"></a>
+        <p class="sm">As built now. Tap the picture to open it live.</p>
+        <p>Four questions people ask, each opening when you tap it: which cars, which areas, finance, and how the fee works.</p>
+        <dl>
+          <dt>How it moves</dt><dd>The heading rises. A row opens and closes when you tap it.</dd>
+          <dt>What we take from the pick</dt><dd>The wensity accordion: plain rows divided by thin lines, no boxes.</dd>
+          <dt>What I'd do</dt><dd>Keep it, with one small addition. There is empty space under the heading on the left, so I&#x27;d add a short line there with the phone number and a Request a call link, for anyone whose question isn&#x27;t listed.</dd>
+        </dl>
+    </div>
+    <div class="picks">
+      <figure class="pk"><a href="https://21st.dev/@wensity/components/accordion" target="_blank" rel="noopener"><img src="t/31351.jpg" width="640" height="480" alt="21st preview: Accordion (wensity)" loading="lazy"></a><figcaption><b>Main pick: Accordion (wensity)</b>Rows divided by thin lines, the first one open.</figcaption></figure><div class="two"><figure class="pk"><a href="https://21st.dev/@ddoemonn/components/accordion" target="_blank" rel="noopener"><img src="t/23530.jpg" width="640" height="480" alt="21st preview: Accordion (ddoemonn)" loading="lazy"></a><figcaption><b>Alternative: Accordion (ddoemonn)</b>The questions inside one rounded, bordered card.</figcaption></figure><figure class="pk"><a href="https://21st.dev/@shadcnblockscom/components/faq3" target="_blank" rel="noopener"><img src="t/684.jpg" width="640" height="480" alt="21st preview: FAQ 3" loading="lazy"></a><figcaption><b>Alternative: FAQ 3</b>Heading in the middle, a short line, four closed rows.</figcaption></figure></div>
+    </div>
+  </div>
+  <fieldset class="choice"><legend>Your call: Questions</legend>
+    <div class="opts n4"><label class="opt"><input type="radio" name="faq" value="Keep it and add the line with the phone number" checked><span>Keep it and add the line with the phone number <span class="rec">my recommendation</span></span></label><label class="opt"><input type="radio" name="faq" value="Keep it exactly as it is"><span>Keep it exactly as it is</span></label><label class="opt"><input type="radio" name="faq" value="Put the questions in one bordered card"><span>Put the questions in one bordered card</span></label><label class="opt"><input type="radio" name="faq" value="Something else (say what in the note)"><span>Something else (say what in the note)</span></label></div>
+    <label class="note"><span>Note (optional)</span><textarea name="faq-note" rows="2"></textarea></label>
+  </fieldset>
+</article>
+<article class="card sec" id="s-call" data-key="call" data-title="Request a call">
+  <div class="sec-h"><h3>10. Request a call</h3><p class="verdict kp">Keep</p></div>
+  <div class="cols">
+    <div>
+        <a class="still" href="https://tomwilliams92-hue.github.io/dc-motoring-preview/canvas-options/a-paper.html#call" target="_blank" rel="noopener"><img src="shots/call.jpg" width="1100" height="688" alt="Request a call as built on canvas A" loading="lazy"></a>
+        <p class="sm">As built now. Tap the picture to open it live.</p>
+        <p>The last panel. Heading, the phone number, a photo of the Aston, and a short form: name, phone, the best time to ring, and the car (optional).</p>
+        <dl>
+          <dt>How it moves</dt><dd>The heading rises, the photo wipes in and the form lifts in. The button presses in when you click it.</dd>
+          <dt>What we take from the pick</dt><dd>Contact: a coloured panel edge to edge, a big heading on the left, the form in a card on the right.</dd>
+          <dt>What I'd do</dt><dd>Keep it. One phone fix: the phone number looks like plain text, so I&#x27;ll underline it so people know they can tap to ring.</dd>
+        </dl>
+    </div>
+    <div class="picks">
+      <figure class="pk"><a href="https://21st.dev/@ravikatiyar162/components/contact" target="_blank" rel="noopener"><img src="t/8969.jpg" width="640" height="480" alt="21st preview: Contact" loading="lazy"></a><figcaption><b>Main pick: Contact</b>Big heading bottom left, the form in a white card on the right. Theirs is bright orange edge to edge. Ours stays the green panel, so layout only.</figcaption></figure><div class="two"><figure class="pk"><a href="https://21st.dev/@kevingirelli/components/contact-form" target="_blank" rel="noopener"><img src="t/35258.jpg" width="640" height="480" alt="21st preview: Contact Form" loading="lazy"></a><figcaption><b>Alternative: Contact Form</b>Heading and contact details on the left, the form in a bordered card on the right.</figcaption></figure><figure class="pk"><a href="https://21st.dev/@shadcnspace/components/contact-01" target="_blank" rel="noopener"><img src="t/25224.jpg" width="640" height="480" alt="21st preview: Contact 01" loading="lazy"></a><figcaption><b>Alternative: Contact 01</b>Phone, email and place on the left, the form on the right.</figcaption></figure></div>
+    </div>
+  </div>
+  <fieldset class="choice"><legend>Your call: Request a call</legend>
+    <div class="opts"><label class="opt"><input type="radio" name="call" value="Keep it as built" checked><span>Keep it as built <span class="rec">my recommendation</span></span></label><label class="opt"><input type="radio" name="call" value="Something else (say what in the note)"><span>Something else (say what in the note)</span></label></div>
+    <label class="note"><span>Note (optional)</span><textarea name="call-note" rows="2"></textarea></label>
+  </fieldset>
+</article>
+<article class="card sec" id="s-footer" data-key="footer" data-title="Footer">
+  <div class="sec-h"><h3>11. Footer</h3><p class="verdict kp">Keep</p></div>
+  <div class="cols">
+    <div>
+        <a class="still" href="https://tomwilliams92-hue.github.io/dc-motoring-preview/canvas-options/a-paper.html" target="_blank" rel="noopener"><img src="shots/footer.jpg" width="1100" height="688" alt="Footer as built on canvas A" loading="lazy"></a>
+        <p class="sm">As built now. Tap the picture to open it live.</p>
+        <p>The large cream logo, where Dan is based, phone, email and Instagram, the page links, the company details and the privacy policy.</p>
+        <dl>
+          <dt>How it moves</dt><dd>It stays still. A footer doesn&#x27;t need to move.</dd>
+          <dt>What we take from the pick</dt><dd>Giant Wordmark Footer: a coloured footer with rounded top corners and the name large. Ours uses the logo where theirs has a giant word.</dd>
+          <dt>What I'd do</dt><dd>Keep it.</dd>
+        </dl>
+    </div>
+    <div class="picks">
+      <figure class="pk"><a href="https://21st.dev/@kedhareswer/components/kiln-wordmark-footer" target="_blank" rel="noopener"><img src="t/35508.jpg" width="640" height="480" alt="21st preview: Giant Wordmark Footer" loading="lazy"></a><figcaption><b>Main pick: Giant Wordmark Footer</b>A footer panel with rounded corners, columns of links and the name very large. Theirs is bright blue. We take the layout only.</figcaption></figure><div class="two"><figure class="pk"><a href="https://21st.dev/@vilqor/components/wordmark-footer" target="_blank" rel="noopener"><img src="t/46554.jpg" width="640" height="480" alt="21st preview: Footer with Big Wordmark" loading="lazy"></a><figcaption><b>Alternative: Footer with Big Wordmark</b>Three columns of links with the name huge and faded along the bottom.</figcaption></figure><figure class="pk"><a href="https://21st.dev/@arihantcodes_1f7b8c4d/components/large-name-footer" target="_blank" rel="noopener"><img src="t/872.jpg" width="640" height="480" alt="21st preview: Large Name Footer" loading="lazy"></a><figcaption><b>Alternative: Large Name Footer</b>Logo, columns of links, the name huge and dark underneath.</figcaption></figure></div>
+    </div>
+  </div>
+  <fieldset class="choice"><legend>Your call: Footer</legend>
+    <div class="opts"><label class="opt"><input type="radio" name="footer" value="Keep it as built" checked><span>Keep it as built <span class="rec">my recommendation</span></span></label><label class="opt"><input type="radio" name="footer" value="Add DC Motoring as a giant word along the bottom"><span>Add DC Motoring as a giant word along the bottom</span></label><label class="opt"><input type="radio" name="footer" value="Something else (say what in the note)"><span>Something else (say what in the note)</span></label></div>
+    <label class="note"><span>Note (optional)</span><textarea name="footer-note" rows="2"></textarea></label>
+  </fieldset>
+</article>
+<section class="card">
+  <div class="sec-h"><h3>Reviews</h3><p class="verdict kp">Held</p></div>
+  <p>Not on the page yet. Dan has no reviews so far, and we don't invent them. As soon as he has two or three on Google, a reviews strip goes in between About Dan and Questions.</p>
+</section>
+
+<h2>On a phone</h2>
+<section class="card">
+  <p>I checked canvas A at phone width. Nothing is broken. These are the small things I found, and all of them get fixed in the build whatever you choose above.</p>
+  <div class="phones" style="margin-top:24px"><figure class="shot"><img src="shots/m-hero.jpg" width="520" height="1125" alt="Hero on a phone" loading="lazy"><figcaption><b>Hero</b>The word deserve sits alone on the last line. MOTORING under the logo is too small to read.</figcaption></figure><figure class="shot"><img src="shots/m-cars.jpg" width="520" height="1125" alt="What I source on a phone" loading="lazy"><figcaption><b>What I source</b>Fine. The next card peeks in as it should. The progress bar and the note sit at different heights, which I&#x27;ll line up.</figcaption></figure><figure class="shot"><img src="shots/m-how.jpg" width="520" height="1125" alt="How it works on a phone" loading="lazy"><figcaption><b>How it works</b>Fine. One short word left alone on a line. The step buttons are big enough to tap.</figcaption></figure><figure class="shot"><img src="shots/m-checks.jpg" width="520" height="1125" alt="The 24 checks on a phone" loading="lazy"><figcaption><b>The 24 checks</b>The 24 and its two lines of text don&#x27;t line up, and the third tab sits tight to the edge. Both go away with the new layout.</figcaption></figure><figure class="shot"><img src="shots/m-compare.jpg" width="520" height="1125" alt="Comparison on a phone" loading="lazy"><figcaption><b>Comparison</b>Two short lines left hanging, and the grey On your own text is on the light side. I&#x27;ll check its contrast.</figcaption></figure><figure class="shot"><img src="shots/m-call.jpg" width="520" height="1125" alt="Request a call on a phone" loading="lazy"><figcaption><b>Request a call</b>The phone number doesn&#x27;t look tappable. The gap under it is bigger than the others.</figcaption></figure></div>
+</section>
+
+<h2>Does it look AI-made?</h2>
+<section class="card">
+  <table>
+    <thead><tr><th>The usual giveaway</th><th>On canvas A</th></tr></thead>
+    <tbody><tr><td>Dark hero, headline in the middle, two buttons, a glow behind</td><td>No. A real photo edge to edge, headline top left, one button and one text link.</td></tr><tr><td>Gradients, gradient text, glassy blobs</td><td>None.</td></tr><tr><td>Green, gold and a serif for a heritage look</td><td>Gone. Green with vermillion, one clean typeface, no gold.</td></tr><tr><td>Small capital labels above every heading</td><td>None. Nothing sits above a heading anywhere.</td></tr><tr><td>Every section the same: icon, heading, three cards</td><td>No. A row of photos, a pinned story, tabs, a comparison, a photo with a list, questions and a form.</td></tr><tr><td>Emoji, New badges, pulsing dots</td><td>None.</td></tr><tr><td>Made-up reviews, made-up logos, handshake stock photos</td><td>None. No reviews are shown until Dan has real ones, and the car photos carry a note saying what they are.</td></tr><tr><td>Italic accent words, fashion serifs</td><td>None.</td></tr><tr><td>Everything in the same bordered, rounded box</td><td>The sections are rounded panels on purpose, like Calibre. Inside them, most things are not boxed.</td></tr><tr><td>One default font, pale grey text</td><td>Geist, taken from the Calibre site as you asked. One grey on the phone comparison needs its contrast checked.</td></tr><tr><td>Uneven gaps</td><td>64px between every part on a computer. Three gaps on a phone are off and are on the fix list.</td></tr><tr><td>A page that doesn&#x27;t move</td><td>It moves all the way down, with two big moments.</td></tr></tbody>
+  </table>
+</section>
+<section class="card">
+  <h3>What is still weak, honestly</h3>
+  <ul class="plain" style="margin-top:16px">
+    <li>The 24 checks, the comparison and See what you get are plain next to the rest. They are the three changes above.</li>
+    <li>The car photos and Dan's portrait are stand-ins. The page will look more like Dan's once his own are in.</li>
+    <li>The logo in the header is too small to read.</li>
+  </ul>
+</section>
+
+<h2>Which tool does which job</h2>
+<section class="card"><ul class="plain"><li><b>21st.</b> The section patterns on this page. Once the homepage is built, its checker also reads our code against its rules for layout, type, motion and accessibility.</li><li><b>Unslop.</b> A pass over the built homepage before you see it, in this order: spacing, colour, icons, copy, type, layout, details, visuals, motion. You get before and after pictures.</li><li><b>Hallmark.</b> Its checker scans the finished page for the usual signs of an AI-made site and lists anything it finds.</li><li><b>Web design guidelines.</b> A review of the code for accessibility: keyboard use, focus, labels, contrast and tap sizes.</li><li><b>Modern web guidance.</b> Checks we use what browsers can now do on their own, so the page stays light and fast.</li><li><b>Hairline.</b> Line drawings that react to the pointer. Not used on this direction, as agreed.</li></ul></section>
+
+<h2>What happens next</h2>
+<div class="grid2">
+  <section class="card">
+    <h3>Order of work</h3>
+    <ol class="steps" style="margin-top:16px">
+      <li class="now">You sign off this page.</li>
+      <li>I build the homepage in the real site files, with the changes you chose, then run the Unslop pass.</li>
+      <li>You check the homepage on the preview link.</li>
+      <li>I roll the same look out to About, Privacy and Articles.</li>
+      <li>Final checks: phone widths from 320 to 430, speed, accessibility and being found on Google.</li>
+      <li>Dan sees it.</li>
+    </ol>
+  </section>
+  <section class="card">
+    <h3>Still needed from Dan</h3>
+    <ul class="plain" style="margin-top:16px">
+      <li>Photos of cars he has sourced, when he has them.</li>
+      <li>A proper portrait.</li>
+      <li>Two or three Google reviews, before the reviews strip appears.</li>
+      <li>His OK to show the example report on the site.</li>
+    </ul>
+  </section>
+</div>
+
+<section class="card send" style="margin-top:48px">
+  <h2>Your sign-off</h2>
+  <p>Your choices are remembered on this device, so you can come back to this page.</p>
+  <fieldset class="choice" style="border-top-color:rgba(245,232,213,.16);margin-top:24px">
+    <legend>Overall</legend>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="overall" value="Go ahead and build the homepage with these choices" checked><span>Go ahead and build the homepage</span></label>
+      <label class="opt"><input type="radio" name="overall" value="Hold, I want to talk it through first"><span>Hold, I want to talk it through first</span></label>
+    </div>
+    <label class="note"><span>Anything else (optional)</span><textarea name="overall-note" rows="2"></textarea></label>
+  </fieldset>
+  <div class="row"><button class="btn" type="button" id="copy">Copy my choices</button><p id="done" role="status"></p></div>
+  <textarea id="out" rows="8" hidden style="margin-top:16px" aria-label="Your choices as text"></textarea>
+</section>
+
+</form>
+<script>
+(function(){
+ var K='dcPlanA-15122026',f=document.getElementById('plan'),st={};
+ try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+ Object.keys(st).forEach(function(n){
+  var els=f.elements[n];if(!els)return;
+  if(els.type==='textarea'){els.value=st[n]}
+  else{[].forEach.call(els.length?els:[els],function(r){r.checked=(r.value===st[n])})}
+ });
+ function save(){
+  var o={};[].forEach.call(f.elements,function(el){
+   if(!el.name)return;
+   if(el.type==='radio'){if(el.checked)o[el.name]=el.value}else{o[el.name]=el.value}
+  });
+  try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}
+  return o;
+ }
+ f.addEventListener('input',save);f.addEventListener('change',save);
+ function text(){
+  var o=save(),L=['DC Motoring section plan, canvas A (15.12.2026). My choices:',''];
+  [].forEach.call(document.querySelectorAll('.sec'),function(s,i){
+   var k=s.dataset.key,line=(i+1)+'. '+s.dataset.title+': '+(o[k]||'no choice');
+   if(o[k+'-note'])line+='\n   Note: '+o[k+'-note'];
+   L.push(line);
+  });
+  L.push('','Overall: '+(o.overall||'no choice'));
+  if(o['overall-note'])L.push('Note: '+o['overall-note']);
+  return L.join('\n');
+ }
+ document.getElementById('copy').addEventListener('click',function(){
+  var t=text(),d=document.getElementById('done');
+  function ok(){d.textContent='Copied. Paste it to Claude.'}
+  function manual(){var a=document.getElementById('out');a.hidden=false;a.value=t;a.focus();a.select();d.textContent='Copy the text in the box.'}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,manual)}else{manual()}
+ });
+})();
+</script>
+</body>
+</html>
