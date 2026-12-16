@@ -25,18 +25,16 @@
 <link rel="preload" href="../fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <script>var d=document.documentElement;d.classList.replace('no-js','js');</script>
 <style>
-/* Hallmark: DC Motoring, "One canvas" (rebuilt 16.12.2026 after Tom's Calibre brief). Every light section sits on one
-   paper canvas with no boxes; big bold titles are the only dividers. Full-width stone bands for the dark moments: hero,
-   How it works, With me, and the closing call. Geist 600 headings (Calibre scale), sentence case, no underlines.
+/* Hallmark: DC Motoring, "One canvas" (16.12.2026, Tom's Calibre brief, corrected the same evening). Below the hero
+   EVERYTHING sits on one paper canvas: no dark, black or green sections and no full-width bands, footer included.
+   Big bold titles and empty paper are the only dividers. Geist 600 headings (Calibre scale), sentence case, no underlines.
    Spacing scale 4/8/12/16/24/32/48 (+64 and 96 between sections). Radii: 10 buttons, 14 images, 16 controls. */
 @font-face{font-family:"Geist";src:url(../fonts/Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @view-transition{navigation:auto}
 :root{
 --green:#0D2F1F;--verm:#E34234;--verm-d:#C93A2E;--verm-h:#B3332A;--cream:#F5E8D5;--obs:#0B0D0C;
---paper:#FBF8F1;--ink:#111513;--grey:#4A504C;--tint:#ECF1ED;--dark2:#151917;--mute-d:#9AA09B;
+--paper:#FBF8F1;--ink:#111513;--grey:#4A504C;--tint:#ECF1ED;
 --canvas:#F3F0E9;--m:64px;--sec:96px;--hh:120px;--hh-s:88px;
---stone-g:url(../img/stone-green-tile.webp) center/700px 700px repeat var(--green);
---stone-o:url(../img/stone-obsidian-tile.webp) center/700px 700px repeat var(--obs);
 --ease:cubic-bezier(.16,1,.3,1);--ease-move:cubic-bezier(.65,0,.35,1);
 --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -58,10 +56,7 @@ button{font:inherit;color:inherit}
 p{margin:0}
 .nw{white-space:nowrap}
 :root,.t-paper,.t-white,.t-cream,.t-tint{--bg:transparent;--fg:var(--ink);--mute:var(--grey);--line:rgba(17,21,19,.14);--card:rgba(17,21,19,.05);--acc:var(--verm-d);--acc-t:var(--verm-h);--sel-bg:var(--ink);--sel-fg:var(--paper)}
-.t-green{--bg:var(--stone-g);--fg:var(--cream);--mute:rgba(245,232,213,.78);--line:rgba(245,232,213,.18);--card:rgba(245,232,213,.08);--acc:var(--verm);--acc-t:#F0645A;--sel-bg:var(--cream);--sel-fg:var(--green)}
-.t-dark{--bg:var(--stone-o);--fg:var(--paper);--mute:var(--mute-d);--line:rgba(251,248,241,.14);--card:rgba(251,248,241,.07);--acc:var(--verm);--acc-t:#F0645A;--sel-bg:var(--paper);--sel-fg:var(--ink)}
 .pnl{position:relative;background:var(--bg);color:var(--fg);padding:var(--sec) var(--m)}
-:is(.t-green,.t-dark).pnl+.pnl:is(.t-green,.t-dark){padding-top:0}
 .in{max-width:1400px;margin:0 auto}
 h1,h2,h3{margin:0;font-weight:600;color:var(--fg)}
 :is(h1,h2,.count b){font-size:clamp(40px,5.4vw,80px);line-height:1;letter-spacing:-.04em}
@@ -184,7 +179,6 @@ html.no-js [role=tablist]{display:none}
 html.js .tp{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .45s var(--ease),visibility 0s .45s}
 html.js .tp.on{visibility:visible;opacity:1;transition:opacity .6s var(--ease),visibility 0s}
 html.no-js .tps{gap:48px}
-.how-wrap{background:var(--stone-o)}
 .how-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end}
 .how-head .lede{margin:0;justify-self:end}
 .how-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:48px}
@@ -209,7 +203,7 @@ html.js .how-p .big{opacity:0;transform:translateY(24px);transition:opacity .5s 
 html.js .how-p.on .big{opacity:1;transform:none;transition-delay:.25s}
 .how-p .txt{display:flex;flex-direction:column;gap:16px;min-width:0}
 .how-p h3{font-size:clamp(28px,2.6vw,40px);line-height:1.05;letter-spacing:-.035em}
-.how-p p{margin:0;color:rgba(245,232,213,.88);font-size:19px;line-height:28px;max-width:40ch}
+.how-p p{margin:0;color:var(--mute);font-size:19px;line-height:28px;max-width:40ch}
 .pts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .pts li{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:17px;line-height:24px;font-weight:500}
 .pts li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--acc)}
@@ -248,6 +242,8 @@ html.js .how-pin .get .lbl{display:inline;margin-right:8px}
 @media (max-width:899px){
 .how-head{grid-template-columns:1fr;gap:16px}
 .how-head .lede{justify-self:start}
+.how .tps{position:relative}
+html.js .how .tp:not(.on){position:absolute;inset:0 0 auto}
 .how-list{display:flex;gap:8px;margin-top:32px}
 .how-list [role=tab]{flex:1;align-items:center;justify-content:center;padding:0;border:0;border-radius:8px;background:var(--card);color:var(--fg)}
 .how-list [role=tab]::before{display:none}
@@ -302,37 +298,37 @@ html.js .chk-p.on .chk li{opacity:1;transform:none}
 .chk li{font-size:17px;line-height:26px}
 .chk{grid-template-columns:1fr}
 }
-.compare{--l:max(var(--m),calc((100vw - 1400px)/2));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"h me" "you me";grid-template-rows:auto 1fr}
-.cmp-h{grid-area:h;padding:var(--sec) 64px 0 var(--l)}
-.cmp-you{grid-area:you;padding:48px 64px var(--sec) var(--l);color:var(--grey)}
+.compare{--l:max(var(--m),calc((100vw - 1400px)/2));display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:48px;
+grid-template-areas:"h me" "you me";grid-template-rows:auto 1fr;padding:var(--sec) var(--l)}
+.cmp-h{grid-area:h}
+.cmp-you{grid-area:you;padding-top:48px;color:var(--grey)}
+@media (min-width:900px){.cmp-you{align-self:start;position:sticky;top:var(--hh-s)}}
 .cmp-you h3{color:var(--grey);font-size:21px;line-height:28px;font-weight:500;letter-spacing:-.01em}
 .cmp-you ul{list-style:none;margin:16px 0 0;padding:0;max-width:44ch}
 .cmp-you li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);font-size:16px;line-height:24px}
 .cmp-you .x{flex:none;width:20px;height:20px;margin-top:2px;color:rgba(17,21,19,.4)}
 .cmp-you .x svg{width:20px;height:20px;display:block}
-.cmp-me{grid-area:me;background:var(--stone-g);color:var(--fg);padding:var(--sec) var(--l) var(--sec) 64px;display:flex;align-items:center}
-.cmp-me-in{max-width:640px;width:100%}
-.cmp-me h3{font-size:clamp(48px,5.4vw,80px);line-height:1;letter-spacing:-.045em;color:var(--cream)}
+.cmp-me{grid-area:me;background:var(--paper);color:var(--fg);border-radius:24px;box-shadow:inset 0 0 0 1px rgba(17,21,19,.08);padding:48px}
+.cmp-me h3{font-size:clamp(48px,5.4vw,80px);line-height:1;letter-spacing:-.045em;color:var(--green)}
 .cmp-me ul{list-style:none;margin:32px 0 0;padding:0}
 .cmp-me li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;align-items:start;padding:24px 0;border-top:1px solid var(--line)}
-.cmp-me .ok{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--verm);color:var(--paper)}
+.cmp-me .ok{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--green);color:var(--cream)}
 .cmp-me .ok svg{width:20px;height:20px}
-.cmp-me li b{display:block;color:var(--cream);font-size:24px;line-height:28px;font-weight:600;letter-spacing:-.03em}
+.cmp-me li b{display:block;color:var(--fg);font-size:24px;line-height:28px;font-weight:600;letter-spacing:-.03em}
 .cmp-me li span:not(.ok){display:block;margin-top:4px;color:var(--mute);font-size:17px;line-height:26px}
-.cmp-me .btns{margin-top:32px}
+.cmp-me .btns{margin-top:8px}
+@media (max-width:1100px){.compare{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px}.cmp-me{padding:32px}}
 @media (max-width:899px){
-.compare{grid-template-columns:1fr;grid-template-areas:"h" "me" "you"}
-.cmp-h{padding:var(--sec) 24px 32px}
-.cmp-me{padding:48px 24px}
+.compare{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "me" "you";padding:var(--sec) 24px}
+.cmp-me{margin-top:32px;padding:24px;border-radius:16px}
 .cmp-me h3{font-size:48px}
+.cmp-me ul{margin-top:24px}
 .cmp-me li{grid-template-columns:32px minmax(0,1fr);padding:16px 0}
 .cmp-me .ok{width:32px;height:32px}
 .cmp-me .ok svg{width:16px;height:16px}
 .cmp-me li b{font-size:21px;line-height:26px}
-.cmp-you{padding:48px 24px var(--sec)}
+.cmp-you{padding-top:48px}
 }
-.close-band{background:var(--stone-g)}
-.close-band>.pnl{background:none}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
 .ph-r{border-radius:16px;overflow:hidden;background:var(--card)}
 .ph-r img{width:100%;height:100%;object-fit:cover}
@@ -384,10 +380,10 @@ details[open] .pm::after{transform:rotate(0)}
 .ending .lede{margin-inline:auto;max-width:48ch}
 .ending .btns{justify-content:center;margin-top:32px}
 .ending .note{margin-top:24px}
-@media (min-width:900px){.ending{padding-block:144px}}
+@media (min-width:900px){.ending{padding-block:144px 48px}}
 .call .in{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
 .call .ph-r{margin-top:32px;aspect-ratio:1600/917}
-.form-card{background:var(--paper);color:var(--ink);border-radius:16px;padding:32px}
+.form-card{background:var(--paper);color:var(--ink);border-radius:16px;padding:32px;box-shadow:inset 0 0 0 1px rgba(17,21,19,.08)}
 .f{margin:0 0 24px;padding:0;border:0;min-width:0}
 .f label,.f legend{display:block;margin-bottom:8px;padding:0}
 .opt-word{color:var(--grey);font-weight:400}
@@ -420,19 +416,21 @@ html.js .nojs-note{display:none}
 html.no-js #call-form{display:none}
 .nojs-note a{color:var(--ink);font-weight:500;text-decoration:none}
 @media (max-width:899px){.call .in{grid-template-columns:1fr;gap:32px}.form-card{padding:24px}.call .ph-r{display:none}}
-.ftr{margin:0;padding:96px var(--m);background:var(--stone-o);color:var(--paper)}
+.ftr{margin:0;padding:64px var(--m) 96px;color:var(--ink)}
+.ftr>.in{padding-top:64px;border-top:1px solid var(--line)}
 .ftr-top{display:grid;grid-template-columns:5fr 3fr 3fr;gap:48px}
 .ftr-top img{width:200px;height:auto}
 .ftr-top>div:first-child p{margin-top:24px}
-.ftr p,.ftr li{color:var(--mute-d)}
+.ftr p,.ftr li{color:var(--grey)}
 .ftr ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.ftr a{color:var(--paper);text-decoration:none;transition:opacity .2s}
-.ftr a:hover{opacity:.8}
-.ftr .lbl{color:var(--mute-d);display:block;margin-bottom:12px}
-.legal{margin-top:48px;padding-top:24px;border-top:1px solid rgba(251,248,241,.12);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.ftr a{color:var(--ink);text-decoration:none;transition:color .2s}
+.ftr a:hover{color:var(--verm-h)}
+.ftr .lbl{color:var(--grey);display:block;margin-bottom:12px}
+.legal{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .legal p{max-width:72ch}
 @media (max-width:899px){
-.ftr{padding:64px 24px}
+.ftr{padding:32px 24px 64px}
+.ftr>.in{padding-top:48px}
 .ftr-top{grid-template-columns:1fr;gap:32px}
 .ftr-top img{width:160px}
 }
@@ -643,7 +641,7 @@ transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
   </div>
 </section>
 
-<section class="pnl t-green band-call" aria-labelledby="call-h"><div class="in">
+<section class="pnl t-paper band-call" aria-labelledby="call-h"><div class="in">
   <div>
     <h2 id="call-h" class="mr"><span class="ln"><span>Tell me the car you want</span></span></h2>
     <p class="lede rv">Start with a call. Tell me what you’re after and I’ll tell you honestly how I’d find it.</p>
@@ -655,7 +653,7 @@ transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
   <div class="in">
     <div class="ftr-top">
       <div>
-        <img src="../img/logo-cream-full-440.webp" width="651" height="440" alt="DC Motoring" loading="lazy">
+        <img src="../img/logo-light-480.webp" width="480" height="310" alt="DC Motoring" loading="lazy">
         <p>Chorley, Lancashire. Sourcing UK-wide.</p>
       </div>
       <div>
@@ -674,7 +672,7 @@ transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
     <div class="legal">
       <p>DC Motoring Ltd. Registered in England and Wales, company number 17519090. Registered office: 1&nbsp;Suffolk Court, Buckshaw Village, Chorley PR7&nbsp;7HN.</p>
       <p><a href="../privacy/">Privacy policy</a></p>
-      <a class="tmn" href="https://withtomoni.com/" aria-label="Website by Tomoni AI"><span class="tmn-m" aria-hidden="true"><svg viewBox="-4.434 -4.434 725.868 747.868"><g transform="translate(-158.0000 733.0000) scale(1 -1)" fill="currentColor"><path d="M158.0 256.0Q158.0 328.0 171.5 410.5Q185.0 493.0 211.0 605.0Q215.0 627.0 215.0 635.0Q215.0 677.0 185.0 713.0Q180.0 720.0 180.0 724.0Q180.0 733.0 192.0 733.0Q198.0 733.0 201.0 731.0Q227.0 717.0 253.5 679.5Q280.0 642.0 280.0 605.0Q280.0 586.0 273.0 571.0Q211.0 435.0 211.0 299.0Q211.0 257.0 217.0 224.0Q223.0 191.0 231.0 172.0Q239.0 153.0 246.0 153.0Q251.0 153.0 254.0 168.0Q263.0 222.0 277.5 264.5Q292.0 307.0 313.0 353.0Q323.0 374.0 331.0 374.0Q339.0 374.0 339.0 359.0Q339.0 349.0 335.0 338.0Q316.0 281.0 300.5 220.5Q285.0 160.0 285.0 98.0Q285.0 69.0 289.0 48.0Q291.0 34.0 291.0 30.0Q291.0 12.0 282.5 3.0Q274.0 -6.0 261.0 -6.0Q249.0 -6.0 237.0 0.5Q225.0 7.0 219.0 16.0Q158.0 114.0 158.0 256.0ZM589.0 441.0Q582.0 441.0 582.0 449.0Q582.0 457.0 592.0 470.0Q605.0 485.0 632.5 507.0Q660.0 529.0 677.0 541.0Q682.0 544.0 682.0 547.0Q682.0 553.0 664.5 556.5Q647.0 560.0 611.0 564.0L568.0 570.0Q538.0 576.0 511.5 591.5Q485.0 607.0 474.0 621.0Q470.0 626.0 470.0 630.0Q470.0 635.0 474.5 637.5Q479.0 640.0 484.0 640.0Q492.0 640.0 505.0 632.0Q508.0 631.0 521.0 625.5Q534.0 620.0 551.0 617.0Q582.0 612.0 620.0 612.0Q666.0 612.0 763.0 622.0Q791.0 625.0 808.5 613.0Q826.0 601.0 826.0 590.0Q826.0 574.0 808.5 563.0Q791.0 552.0 748.0 535.0Q699.0 516.0 666.5 498.5Q634.0 481.0 608.0 453.0Q598.0 441.0 589.0 441.0ZM457.0 213.0Q457.0 240.0 464.0 271.0Q467.0 284.0 479.5 306.5Q492.0 329.0 500.0 328.0Q510.0 328.0 510.0 320.0Q510.0 315.0 504.0 301.0Q498.0 287.0 495.0 279.0Q487.0 258.0 487.0 237.0Q487.0 204.0 507.0 174.5Q527.0 145.0 569.5 127.0Q612.0 109.0 676.0 109.0Q737.0 109.0 801.0 124.0Q811.0 126.0 815.0 126.0Q839.0 126.0 857.0 112.0Q875.0 98.0 875.0 82.0Q875.0 66.0 854.0 59.0Q811.0 45.0 726.0 42.0Q577.0 37.0 517.0 86.5Q457.0 136.0 457.0 213.0Z"/></g></svg></span><span class="tmn-t" aria-hidden="true"><small>Website by</small><svg class="tmn-w" viewBox="0 958 1600 120"><g transform="translate(0.0000 1072.8978) scale(0.156482 -0.156482)" fill="currentColor"><path d="M220 0V614H0V700H531V614H312V0Z"/><path d="M1643.1 -15.0Q1548.1 -15.0 1475.1 30.0Q1402.1 75.0 1360.6 157.0Q1319.1 239.0 1319.1 350.0Q1319.1 461.0 1360.6 543.5Q1402.1 626.0 1475.1 671.5Q1548.1 717.0 1643.1 717.0Q1738.1 717.0 1810.6 671.5Q1883.1 626.0 1924.6 543.5Q1966.1 461.0 1966.1 350.0Q1966.1 239.0 1924.6 157.0Q1883.1 75.0 1810.6 30.0Q1738.1 -15.0 1643.1 -15.0ZM1643.1 75.0Q1711.1 75.0 1762.6 109.0Q1814.1 143.0 1842.6 204.5Q1871.1 266.0 1871.1 350.0Q1871.1 435.0 1842.6 496.5Q1814.1 558.0 1762.6 592.0Q1711.1 626.0 1643.1 626.0Q1575.1 626.0 1523.6 592.0Q1472.1 558.0 1443.1 496.5Q1414.1 435.0 1414.1 350.0Q1414.1 266.0 1443.1 204.5Q1472.1 143.0 1523.6 109.0Q1575.1 75.0 1643.1 75.0Z"/><path d="M2754.2 0.0V700.0H2845.2L3063.2 353.0L3280.2 700.0H3373.2V0.0H3279.2V541.0L3089.2 233.0H3037.2L2846.2 541.0V0.0Z"/><path d="M4485.3 -15.0Q4390.3 -15.0 4317.3 30.0Q4244.3 75.0 4202.8 157.0Q4161.3 239.0 4161.3 350.0Q4161.3 461.0 4202.8 543.5Q4244.3 626.0 4317.3 671.5Q4390.3 717.0 4485.3 717.0Q4580.3 717.0 4652.8 671.5Q4725.3 626.0 4766.8 543.5Q4808.3 461.0 4808.3 350.0Q4808.3 239.0 4766.8 157.0Q4725.3 75.0 4652.8 30.0Q4580.3 -15.0 4485.3 -15.0ZM4485.3 75.0Q4553.3 75.0 4604.8 109.0Q4656.3 143.0 4684.8 204.5Q4713.3 266.0 4713.3 350.0Q4713.3 435.0 4684.8 496.5Q4656.3 558.0 4604.8 592.0Q4553.3 626.0 4485.3 626.0Q4417.3 626.0 4365.8 592.0Q4314.3 558.0 4285.3 496.5Q4256.3 435.0 4256.3 350.0Q4256.3 266.0 4285.3 204.5Q4314.3 143.0 4365.8 109.0Q4417.3 75.0 4485.3 75.0Z"/><path d="M5596.400000000001 0.0V700.0H5687.400000000001L6046.400000000001 161.0V700.0H6138.400000000001V0.0H6050.400000000001L5687.400000000001 549.0V0.0Z"/><path d="M6926.500000000001 0.0V700.0H7017.500000000001V0.0Z"/><path d="M7805.60 366.00a54.90 54.90 0 1 0 109.80 0a54.90 54.90 0 1 0 -109.80 0Z"/><path d="M8703.500000000002 0.0 8976.500000000002 700.0H9057.500000000002L9330.500000000002 0.0H9227.500000000002L9160.500000000002 179.0H8871.500000000002L8804.500000000002 0.0ZM8902.500000000002 265.0H9129.500000000002L9017.500000000002 569.0Z"/><path d="M10118.600000000002 0.0V700.0H10209.600000000002V0.0Z"/></g></svg></span></a>
+      <a class="tmn tmn-light" href="https://withtomoni.com/" aria-label="Website by Tomoni AI"><span class="tmn-m" aria-hidden="true"><svg viewBox="-4.434 -4.434 725.868 747.868"><g transform="translate(-158.0000 733.0000) scale(1 -1)" fill="currentColor"><path d="M158.0 256.0Q158.0 328.0 171.5 410.5Q185.0 493.0 211.0 605.0Q215.0 627.0 215.0 635.0Q215.0 677.0 185.0 713.0Q180.0 720.0 180.0 724.0Q180.0 733.0 192.0 733.0Q198.0 733.0 201.0 731.0Q227.0 717.0 253.5 679.5Q280.0 642.0 280.0 605.0Q280.0 586.0 273.0 571.0Q211.0 435.0 211.0 299.0Q211.0 257.0 217.0 224.0Q223.0 191.0 231.0 172.0Q239.0 153.0 246.0 153.0Q251.0 153.0 254.0 168.0Q263.0 222.0 277.5 264.5Q292.0 307.0 313.0 353.0Q323.0 374.0 331.0 374.0Q339.0 374.0 339.0 359.0Q339.0 349.0 335.0 338.0Q316.0 281.0 300.5 220.5Q285.0 160.0 285.0 98.0Q285.0 69.0 289.0 48.0Q291.0 34.0 291.0 30.0Q291.0 12.0 282.5 3.0Q274.0 -6.0 261.0 -6.0Q249.0 -6.0 237.0 0.5Q225.0 7.0 219.0 16.0Q158.0 114.0 158.0 256.0ZM589.0 441.0Q582.0 441.0 582.0 449.0Q582.0 457.0 592.0 470.0Q605.0 485.0 632.5 507.0Q660.0 529.0 677.0 541.0Q682.0 544.0 682.0 547.0Q682.0 553.0 664.5 556.5Q647.0 560.0 611.0 564.0L568.0 570.0Q538.0 576.0 511.5 591.5Q485.0 607.0 474.0 621.0Q470.0 626.0 470.0 630.0Q470.0 635.0 474.5 637.5Q479.0 640.0 484.0 640.0Q492.0 640.0 505.0 632.0Q508.0 631.0 521.0 625.5Q534.0 620.0 551.0 617.0Q582.0 612.0 620.0 612.0Q666.0 612.0 763.0 622.0Q791.0 625.0 808.5 613.0Q826.0 601.0 826.0 590.0Q826.0 574.0 808.5 563.0Q791.0 552.0 748.0 535.0Q699.0 516.0 666.5 498.5Q634.0 481.0 608.0 453.0Q598.0 441.0 589.0 441.0ZM457.0 213.0Q457.0 240.0 464.0 271.0Q467.0 284.0 479.5 306.5Q492.0 329.0 500.0 328.0Q510.0 328.0 510.0 320.0Q510.0 315.0 504.0 301.0Q498.0 287.0 495.0 279.0Q487.0 258.0 487.0 237.0Q487.0 204.0 507.0 174.5Q527.0 145.0 569.5 127.0Q612.0 109.0 676.0 109.0Q737.0 109.0 801.0 124.0Q811.0 126.0 815.0 126.0Q839.0 126.0 857.0 112.0Q875.0 98.0 875.0 82.0Q875.0 66.0 854.0 59.0Q811.0 45.0 726.0 42.0Q577.0 37.0 517.0 86.5Q457.0 136.0 457.0 213.0Z"/></g></svg></span><span class="tmn-t" aria-hidden="true"><small>Website by</small><svg class="tmn-w" viewBox="0 958 1600 120"><g transform="translate(0.0000 1072.8978) scale(0.156482 -0.156482)" fill="currentColor"><path d="M220 0V614H0V700H531V614H312V0Z"/><path d="M1643.1 -15.0Q1548.1 -15.0 1475.1 30.0Q1402.1 75.0 1360.6 157.0Q1319.1 239.0 1319.1 350.0Q1319.1 461.0 1360.6 543.5Q1402.1 626.0 1475.1 671.5Q1548.1 717.0 1643.1 717.0Q1738.1 717.0 1810.6 671.5Q1883.1 626.0 1924.6 543.5Q1966.1 461.0 1966.1 350.0Q1966.1 239.0 1924.6 157.0Q1883.1 75.0 1810.6 30.0Q1738.1 -15.0 1643.1 -15.0ZM1643.1 75.0Q1711.1 75.0 1762.6 109.0Q1814.1 143.0 1842.6 204.5Q1871.1 266.0 1871.1 350.0Q1871.1 435.0 1842.6 496.5Q1814.1 558.0 1762.6 592.0Q1711.1 626.0 1643.1 626.0Q1575.1 626.0 1523.6 592.0Q1472.1 558.0 1443.1 496.5Q1414.1 435.0 1414.1 350.0Q1414.1 266.0 1443.1 204.5Q1472.1 143.0 1523.6 109.0Q1575.1 75.0 1643.1 75.0Z"/><path d="M2754.2 0.0V700.0H2845.2L3063.2 353.0L3280.2 700.0H3373.2V0.0H3279.2V541.0L3089.2 233.0H3037.2L2846.2 541.0V0.0Z"/><path d="M4485.3 -15.0Q4390.3 -15.0 4317.3 30.0Q4244.3 75.0 4202.8 157.0Q4161.3 239.0 4161.3 350.0Q4161.3 461.0 4202.8 543.5Q4244.3 626.0 4317.3 671.5Q4390.3 717.0 4485.3 717.0Q4580.3 717.0 4652.8 671.5Q4725.3 626.0 4766.8 543.5Q4808.3 461.0 4808.3 350.0Q4808.3 239.0 4766.8 157.0Q4725.3 75.0 4652.8 30.0Q4580.3 -15.0 4485.3 -15.0ZM4485.3 75.0Q4553.3 75.0 4604.8 109.0Q4656.3 143.0 4684.8 204.5Q4713.3 266.0 4713.3 350.0Q4713.3 435.0 4684.8 496.5Q4656.3 558.0 4604.8 592.0Q4553.3 626.0 4485.3 626.0Q4417.3 626.0 4365.8 592.0Q4314.3 558.0 4285.3 496.5Q4256.3 435.0 4256.3 350.0Q4256.3 266.0 4285.3 204.5Q4314.3 143.0 4365.8 109.0Q4417.3 75.0 4485.3 75.0Z"/><path d="M5596.400000000001 0.0V700.0H5687.400000000001L6046.400000000001 161.0V700.0H6138.400000000001V0.0H6050.400000000001L5687.400000000001 549.0V0.0Z"/><path d="M6926.500000000001 0.0V700.0H7017.500000000001V0.0Z"/><path d="M7805.60 366.00a54.90 54.90 0 1 0 109.80 0a54.90 54.90 0 1 0 -109.80 0Z"/><path d="M8703.500000000002 0.0 8976.500000000002 700.0H9057.500000000002L9330.500000000002 0.0H9227.500000000002L9160.500000000002 179.0H8871.500000000002L8804.500000000002 0.0ZM8902.500000000002 265.0H9129.500000000002L9017.500000000002 569.0Z"/><path d="M10118.600000000002 0.0V700.0H10209.600000000002V0.0Z"/></g></svg></span></a>
     </div>
   </div>
 </footer>
