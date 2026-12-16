@@ -64,28 +64,35 @@ p{margin:0}
 .pnl{position:relative;background:var(--bg);color:var(--fg);padding:var(--sec) var(--m)}
 .in{max-width:1400px;margin:0 auto}
 h1,h2,h3{margin:0;font-weight:600;color:var(--fg)}
-:is(h1,h2,.count b){font-size:clamp(40px,5.4vw,80px);line-height:1;letter-spacing:-.04em}
+:is(h1,h2,.count b){font-size:clamp(40px,5.4vw,80px);line-height:.98;letter-spacing:-.04em}
 h2{text-wrap:balance}
 .sec-l{margin:0 0 8px;color:var(--acc);font:500 15px/22px var(--sans)}
 h2 .t2{color:var(--fg2)}
-:is(h3,.card b,.sheet a,.t-title){font-size:24px;line-height:28px;letter-spacing:-.03em;font-weight:600}
+:is(h3,.card b,.sheet a,.t-title){font-size:24px;line-height:26px;letter-spacing:-.03em;font-weight:600}
 :is(.lbl,.note,.small,.get .lbl,.ftr p,.ftr li,.f label,.f legend,.art-meta,.ar-meta,.ar-draft,.form-foot p){font:500 15px/22px var(--sans)}
 .big-n{font-variant-numeric:tabular-nums}
 .lbl{color:var(--mute)}
 .lede{color:var(--mute);margin:24px 0 0;max-width:46ch;font-size:21px;line-height:30px;letter-spacing:-.01em;text-wrap:pretty}
 .note{color:var(--mute)}
 @media (max-width:899px){
-:is(h1,h2,.count b){font-size:clamp(36px,10.4vw,48px);line-height:1.02}
+:is(h1,h2,.count b){font-size:clamp(36px,10.4vw,48px);line-height:.98}
 .lede{font-size:19px;line-height:28px;margin-top:16px}
 }
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 24px;border-radius:10px;border:0;
-font:500 17px/1 var(--sans);text-decoration:none;cursor:pointer;background:var(--verm-d);color:var(--paper);
-transition:background-color .3s var(--ease),box-shadow .3s var(--ease),transform .12s var(--ease)}
-.btn:hover{background:var(--verm-h)}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:0 8px 0 24px;border-radius:999px;border:0;
+font:500 16px/19px var(--sans);letter-spacing:-.01em;text-decoration:none;cursor:pointer;background:var(--b-bg,var(--ink));color:var(--b-fg,var(--paper));
+box-shadow:inset 0 1px 0 rgba(251,248,241,.18),0 16px 30px -18px rgba(17,21,19,.32);
+transition:background-color .3s var(--ease),box-shadow .3s var(--ease),transform .3s var(--ease)}
+.btn .bi{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--b-ci,rgba(251,248,241,.18));overflow:hidden;transition:background-color .3s var(--ease)}
+.btn .bi svg{width:18px;height:18px;transition:transform .4s var(--ease)}
+.btn:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(251,248,241,.18),0 20px 34px -18px rgba(17,21,19,.42)}
+.btn:hover .bi svg{transform:translate(2px,-2px)}
+.btn:hover .bi-d svg{transform:translateY(2px)}
+.btn:hover .bi-r svg{transform:translateX(3px)}
 .btn:active{transform:scale(.97)}
-.btn-line{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px var(--line)}
-.btn-line:hover{background:var(--card)}
+.btn-line{--b-bg:transparent;--b-fg:var(--fg);--b-ci:rgba(17,21,19,.07);box-shadow:inset 0 0 0 1.5px rgba(17,21,19,.28)}
+.btn-line:hover{box-shadow:inset 0 0 0 1.5px rgba(17,21,19,.5)}
+.btn-lt{--b-bg:#F3EEE6;--b-fg:var(--ink);--b-ci:rgba(17,21,19,.1);box-shadow:inset 0 1px 0 #fff,0 16px 30px -18px rgba(0,0,0,.5)}
 .report-soon{color:var(--mute)}
 .hdr{position:fixed;top:0;left:0;right:0;z-index:50;height:var(--hh);display:flex;align-items:center;justify-content:space-between;gap:16px;
 padding:0 var(--m);color:var(--cream);font-size:17px;font-weight:500;
@@ -125,12 +132,13 @@ html.no-js .hdr nav ul{flex-wrap:wrap;gap:0 16px}
 .hero-scrim{position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(to top,rgba(11,13,12,.66),rgba(11,13,12,0));pointer-events:none}
 .hero-in{position:absolute;inset:0;z-index:2;padding:calc(var(--hh) + 32px) var(--m) 48px;display:flex;flex-direction:column;justify-content:space-between}
 .hero h1,.hero .lede,.hero-sub{color:var(--cream)}
-.hero h1{font-size:clamp(48px,8.6vw,124px);line-height:.94;letter-spacing:-.045em}
+.hero h1{font-size:clamp(48px,8.6vw,124px);line-height:.93;letter-spacing:-.045em}
 .hero-sub{margin:24px 0 0;font-size:28px;line-height:34px;font-weight:600;letter-spacing:-.025em;max-width:30ch;text-wrap:balance}
 .hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:48px}
 .hero .lede{max-width:36ch;margin:0;color:var(--cream)}
-.hero .btn-line{box-shadow:inset 0 0 0 1px rgba(245,232,213,.4);color:var(--cream)}
-.hero .btn-line:hover{background:rgba(245,232,213,.1)}
+.hero .btn:not(.btn-line){--b-bg:#F3EEE6;--b-fg:var(--ink);--b-ci:rgba(17,21,19,.1);box-shadow:inset 0 1px 0 #fff,0 16px 30px -18px rgba(0,0,0,.5)}
+.hero .btn-line{--b-fg:var(--cream);--b-ci:rgba(245,232,213,.16);box-shadow:inset 0 0 0 1.5px rgba(245,232,213,.6)}
+.hero .btn-line:hover{box-shadow:inset 0 0 0 1.5px rgba(245,232,213,.9)}
 @media (min-width:900px) and (max-height:800px){.hero h1{font-size:clamp(44px,7vw,96px)}.hero-sub{font-size:24px;line-height:28px;margin-top:16px}.hero-in{padding-top:calc(var(--hh) + 8px)}}
 @media (max-width:899px){
 .hero-media{inset:auto 0;top:50%;transform:translateY(-46%);display:flex;justify-content:center}
@@ -139,22 +147,45 @@ html.no-js .hdr nav ul{flex-wrap:wrap;gap:0 16px}
 .hero-media::after{display:none}
 .hero-in{padding:calc(var(--hh) + 24px) 24px 32px}
 .hero-foot{flex-direction:column;align-items:flex-start;gap:24px}
-.hero h1{font-size:clamp(40px,12.4vw,60px);line-height:.98}
+.hero h1{font-size:clamp(40px,12.4vw,60px);line-height:.93}
 .hero-sub{font-size:21px;line-height:26px;margin-top:16px}
 .hero .btns{width:100%}
 .hero .btn{flex:1 1 auto;white-space:nowrap}
 }
 @media (max-width:899px) and (max-height:700px){.hero .lede{display:none}}
 .ln{display:block;overflow:hidden;padding:.1em 0 .14em;margin:-.1em 0 -.14em}
+.ln+.ln{margin-top:-.24em}
 .ln>span{display:block}
 html.mo:not(.mo-go) .hero .ln>span{transform:translate3d(0,110%,0)}
 html.mo:not(.mo-go) :is(.hero-sub,.hero .lede,.hero .btns){opacity:0}
 html.mo:not(.mo-go) .hdr :is(.logo,nav li,.menu-btn){opacity:0;transform:translateY(-140%)}
-.facts{padding:64px var(--m) 0;display:grid;grid-template-columns:repeat(3,1fr);gap:48px;max-width:calc(1400px + 2*var(--m));margin:0 auto}
-.fact{border-top:2px solid var(--ink);padding-top:24px;display:flex;flex-direction:column;gap:8px}
-.fact b{font-weight:600;font-size:32px;line-height:34px;letter-spacing:-.035em}
-.fact>span{color:var(--grey);font-size:17px;line-height:26px}
-@media (max-width:899px){.facts{grid-template-columns:1fr;gap:32px;padding-top:48px}.fact b{font-size:28px;line-height:30px}}
+.strip{list-style:none;margin:0 auto;padding:64px var(--m) 0;max-width:calc(1400px + 2*var(--m));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.strip li{display:flex;align-items:center;gap:16px;padding:20px 24px;background:#fff;border-radius:24px}
+.strip .si{flex:none;display:grid;place-items:center;color:var(--si,var(--ink))}
+.strip .si svg{display:block;width:28px;height:28px}
+.strip b{display:block;font-weight:600;font-size:17px;line-height:24px;letter-spacing:-.01em}
+.strip li span:not(.si){display:block;color:var(--grey);font:400 15px/22px var(--sans)}
+html.ic-green .strip{--si:var(--green)}
+html.ic-verm .strip{--si:var(--verm-d)}
+html.sv-b .strip li{gap:12px;padding:20px}
+html.sv-b .strip .si{width:44px;height:44px;border-radius:50%;background:var(--tint)}
+html.sv-b .strip .si svg{width:24px;height:24px}
+html.sv-b.ic-verm .strip .si{background:#FBE9E6}
+html.sv-c .strip{gap:0}
+html.sv-c .strip li{border-radius:0;padding:24px 32px}
+html.sv-c .strip li:first-child{border-radius:24px 0 0 24px}
+html.sv-c .strip li:last-child{border-radius:0 24px 24px 0}
+html.sv-c .strip li+li{box-shadow:inset 1px 0 0 rgba(17,21,19,.1)}
+html.sv-d .strip li{flex-direction:column;align-items:flex-start;gap:24px;padding:24px}
+html.sv-d .strip .si svg{width:32px;height:32px}
+html.sv-d .strip b{font-size:24px;line-height:26px;letter-spacing:-.03em;margin-bottom:4px}
+@media (max-width:1100px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:600px) and (max-width:1100px){
+html.sv-c .strip li{border-radius:0!important}html.sv-c .strip li:nth-child(1){border-radius:24px 0 0 0!important}html.sv-c .strip li:nth-child(2){border-radius:0 24px 0 0!important}
+html.sv-c .strip li:nth-child(3){border-radius:0 0 0 24px!important;box-shadow:inset 0 1px 0 rgba(17,21,19,.1)}html.sv-c .strip li:nth-child(4){border-radius:0 0 24px 0!important;box-shadow:inset 1px 1px 0 rgba(17,21,19,.1)}}
+@media (max-width:599px){.strip{grid-template-columns:1fr;gap:8px;padding-top:48px}.strip li{padding:16px 24px}
+html.sv-c .strip{gap:0}html.sv-c .strip li{border-radius:0!important;box-shadow:inset 0 1px 0 rgba(17,21,19,.1)!important}html.sv-c .strip li:first-child{border-radius:24px 24px 0 0!important;box-shadow:none!important}html.sv-c .strip li:last-child{border-radius:0 0 24px 24px!important}
+html.sv-d .strip li{gap:16px;padding:20px 24px}html.sv-d .strip b{font-size:20px;line-height:24px}html.sv-d .strip .si svg{width:28px;height:28px}}
 .sec-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;margin-bottom:48px}
 @media (max-width:899px){.sec-head{grid-template-columns:1fr;margin-bottom:32px}}
 .rail-ctl{display:flex;gap:8px}
@@ -266,7 +297,7 @@ html.js .how .tp:not(.on){position:absolute;inset:0 0 auto}
 .how-p{grid-template-columns:minmax(0,1fr);gap:24px;align-content:start}
 .how-p .ph{aspect-ratio:4/3}
 .how-p .big{left:16px;font-size:96px}
-.how-p h3{font-size:28px;line-height:32px}
+.how-p h3{font-size:28px;line-height:30px}
 .how-p p{font-size:17px;line-height:26px}
 .get{margin-top:8px}
 }
@@ -322,7 +353,7 @@ grid-template-areas:"h me" "you me";grid-template-rows:auto 1fr;padding:var(--se
 .cmp-you .x{flex:none;width:20px;height:20px;margin-top:2px;color:rgba(17,21,19,.4)}
 .cmp-you .x svg{width:20px;height:20px;display:block}
 .cmp-me{--fg:var(--cream);--mute:var(--on-green-mute);--line:var(--on-green-line);grid-area:me;background:var(--stone-g);color:var(--fg);border-radius:24px;padding:48px}
-.cmp-me h3{font-size:clamp(48px,5.4vw,80px);line-height:1;letter-spacing:-.045em;color:var(--cream)}
+.cmp-me h3{font-size:clamp(48px,5.4vw,80px);line-height:.98;letter-spacing:-.045em;color:var(--cream)}
 .cmp-me ul{list-style:none;margin:32px 0 0;padding:0}
 .cmp-me li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;align-items:start;padding:24px 0;border-top:1px solid var(--line)}
 .cmp-me .ok{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--cream);color:var(--green)}
@@ -330,6 +361,7 @@ grid-template-areas:"h me" "you me";grid-template-rows:auto 1fr;padding:var(--se
 .cmp-me li b{display:block;color:var(--fg);font-size:24px;line-height:28px;font-weight:600;letter-spacing:-.03em}
 .cmp-me li span:not(.ok){display:block;margin-top:4px;color:var(--mute);font-size:17px;line-height:26px}
 .cmp-me .btns{margin-top:8px}
+.cmp-me .btn{--b-bg:#F3EEE6;--b-fg:var(--ink);--b-ci:rgba(17,21,19,.1);box-shadow:inset 0 1px 0 #fff,0 16px 30px -18px rgba(0,0,0,.5)}
 .ab-cars .btns{margin-top:24px}
 @media (max-width:1100px){.compare{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px}.cmp-me{padding:32px}}
 @media (max-width:899px){
@@ -570,16 +602,17 @@ transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
     </div>
     <div class="hero-foot">
       <p class="lede">Found, personally inspected and test-driven before you make your decision. Sourcing exceptional cars UK-wide.</p>
-      <div class="btns"><a class="btn" href="#call">Start your search</a><a class="btn btn-line" href="#how">How it works</a></div>
+      <div class="btns"><a class="btn" href="#call"><span class="bl">Start your search</span><span class="bi" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 7L7 17M8 7h9v9"/></svg></span></a><a class="btn btn-line" href="#how"><span class="bl">How it works</span><span class="bi bi-d" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m6 9l6 6l6-6"/></svg></span></a></div>
     </div>
   </div>
 </section>
 
-<div class="facts">
-  <div class="fact rv"><b>Ex-Porsche</b><span>specialist, where my love for cars started</span></div>
-  <div class="fact rv" style="--d:.06s"><b>Nearly <span class="big-n" data-count="10">10</span> years</b><span>of client relations experience</span></div>
-  <div class="fact rv" style="--d:.12s"><b>UK-wide</b><span>car search, from my base in Chorley</span></div>
-</div>
+<ul class="strip" aria-label="Why use DC Motoring">
+  <li class="rv"><span class="si" data-i="award"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M6 9a6 6 0 1 0 12 0A6 6 0 1 0 6 9"/><path d="m12 15l3.4 5.89l1.598-3.233l3.598.232l-3.4-5.889M6.802 12l-3.4 5.89L7 17.657l1.598 3.232l3.4-5.889"/></g></svg></span><div><b>Ex-Porsche specialist</b><span>Where my love for cars started</span></div></li>
+  <li class="rv" style="--d:.06s"><span class="si" data-i="users"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-17.87a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.85"/></svg></span><div><b>Nearly 10 years</b><span>Of client relations experience</span></div></li>
+  <li class="rv" style="--d:.12s"><span class="si" data-i="map-pin"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0-6 0"/><path d="M17.657 16.657L13.414 20.9a2 2 0 0 1-2.827 0l-4.244-4.243a8 8 0 1 1 11.314 0"/></g></svg></span><div><b>UK-wide search</b><span>From my base in Chorley</span></div></li>
+  <li class="rv" style="--d:.18s"><span class="si" data-i="clipboard-check"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2m0 9l2 2l4-4"/></g></svg></span><div><b>24 checks</b><span>Before you commit to a car</span></div></li>
+</ul>
 
 <section class="pnl t-paper cars" id="source" aria-labelledby="cars-h">
   <div class="in">
@@ -708,7 +741,7 @@ transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
     <div class="cmp-me-in">
       <h3>With me</h3>
       <ul><li class="rv" style="--d:.00s"><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>I search the whole UK market</b><span>Dealers, specialists, auctions and private sellers, including cars that never reach the big websites.</span></div></li><li class="rv" style="--d:.06s"><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Every record checked</b><span>MOT history, mileage, finance and write-off status, and the logbook matched to the car.</span></div></li><li class="rv" style="--d:.12s"><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Inspected in person</b><span>Paint depth on every panel, panel gaps, tyres, brakes and underneath, with photos in your report.</span></div></li><li class="rv" style="--d:.18s"><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>A proper test drive</b><span>I thoroughly test drive your car on different road surfaces, checking the gearbox, brakes and steering.</span></div></li><li class="rv" style="--d:.24s"><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>I negotiate for you</b><span>I agree the price and terms with the seller. Nothing is agreed until you say yes.</span></div></li></ul>
-      <div class="btns rv"><a class="btn" href="#call">Start your search</a></div>
+      <div class="btns rv"><a class="btn" href="#call"><span class="bl">Start your search</span><span class="bi" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 7L7 17M8 7h9v9"/></svg></span></a></div>
     </div>
   </div>
 </section>
@@ -721,7 +754,7 @@ transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
       <h2 id="rep-h" class="mr"><span class="ln"><span>See what you get</span></span> <span class="ln t2"><span>before you decide</span></span></h2>
       <p class="lede rv">Every car I find comes with a report like this.</p>
       <ol class="olist rv"><li>Photos of the car, inside and out</li><li>A score out of 100, so you know where it stands</li><li>The official DVLA and DVSA records</li><li>MOT history, with the miles at every test</li><li>The result of every check I’ve done</li><li>My honest view, and what I’d do next</li></ol>
-      <a class="btn" href="downloads/dc-motoring-example-report.pdf" download>Download an example report</a>
+      <a class="btn" href="downloads/dc-motoring-example-report.pdf" download><span class="bl">Download an example report</span><span class="bi bi-d" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 5v14m6-6l-6 6m-6-6l6 6"/></svg></span></a>
     </div>
   </div>
 </section>
@@ -738,7 +771,7 @@ transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
         <p>DC Motoring brings the two together. You tell me the car you want. I find it, check it and look after you until it’s yours, wherever it is in the UK.</p>
       </div>
       <dl class="dl rv"><div><dt>Based in</dt><dd>Chorley, Lancashire</dd></div><div><dt>Favourite car</dt><dd>Lamborghini Aventador</dd></div></dl>
-      <a class="btn btn-line" href="about/">Read my story</a>
+      <a class="btn btn-line" href="about/"><span class="bl">Read my story</span><span class="bi" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 7L7 17M8 7h9v9"/></svg></span></a>
     </div>
   </div>
 </section>
@@ -803,7 +836,7 @@ transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
       </div>
     </li>
     </ul>
-    <div class="btns ar-all"><a class="btn btn-line" href="articles/">All articles</a></div>
+    <div class="btns ar-all"><a class="btn btn-line" href="articles/"><span class="bl">All articles</span><span class="bi" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 7L7 17M8 7h9v9"/></svg></span></a></div>
   </div>
 </section>
 
@@ -836,7 +869,7 @@ transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
         </div>
         <div class="hp" aria-hidden="true"><label for="cf-website">Website</label><input id="cf-website" name="website" tabindex="-1" autocomplete="off"></div>
         <div class="form-foot">
-          <button class="btn" type="submit">Request a call</button>
+          <button class="btn" type="submit"><span class="bl">Request a call</span><span class="bi bi-r" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14m-6 6l6-6m-6-6l6 6"/></svg></span></button>
           <p>I’ll only use your details to call you back and help with your car. <a href="privacy/">Privacy</a></p>
           <p class="form-status" role="status"></p>
         </div>

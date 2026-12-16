@@ -276,7 +276,7 @@ var DC = { still: window.matchMedia('(prefers-reduced-motion: reduce)'), lenis: 
   }
   function fail(text) {
     btn.disabled = false;
-    btn.textContent = 'Request a call';
+    (btn.querySelector('.bl') || btn).textContent = 'Request a call';
     status.textContent = text;
     // a disabled button drops focus to the page; put it back so keyboard users can try again
     if (!document.activeElement || document.activeElement === document.body) btn.focus();
@@ -293,7 +293,7 @@ var DC = { still: window.matchMedia('(prefers-reduced-motion: reduce)'), lenis: 
     if (navigator.onLine === false) return fail("You're offline. Check your connection and try again, or ring me on " + PHONE + '.');
     data.delete('website');
     btn.disabled = true;                                   // only after a valid submit, to stop double sends
-    btn.textContent = 'Sending…';
+    (btn.querySelector('.bl') || btn).textContent = 'Sending…';
     var ctl = new AbortController();
     var timer = setTimeout(function () { ctl.abort(); }, 15000);
     fetch(hook, { method: 'POST', body: new URLSearchParams(data), signal: ctl.signal })
