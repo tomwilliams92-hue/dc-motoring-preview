@@ -41,8 +41,6 @@ var DC = { still: window.matchMedia('(prefers-reduced-motion: reduce)'), lenis: 
   document.querySelectorAll('[role=tablist]').forEach(function (list) {
     var ts = Array.prototype.slice.call(list.querySelectorAll('[role=tab]'));
     var ps = ts.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
-    var box = list.closest('section');
-    var roll = box && box.querySelectorAll('.how-big .roll span');
     ps.forEach(function (p) {
       p.querySelectorAll('.chk li').forEach(function (li, j) { li.style.setProperty('--i', j); });
     });
@@ -55,7 +53,6 @@ var DC = { still: window.matchMedia('(prefers-reduced-motion: reduce)'), lenis: 
         ps[k].classList.toggle('on', on);
         ps[k].inert = !on;
       });
-      if (roll) roll.forEach(function (s) { s.style.transform = 'translateY(' + (-i * 100) + '%)'; });
       list._i = i;
       if (focus) ts[i].focus();
     }
@@ -342,13 +339,13 @@ var DC = { still: window.matchMedia('(prefers-reduced-motion: reduce)'), lenis: 
     return function () { st.kill(); img.style.translate = ''; };
   });
 
-  mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', function () {
+  mm.add('(min-width: 900px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)', function () {
     // How it works holds still while the six steps change as you scroll. Pins the plain wrapper, not the section.
     var wrap = document.getElementById('how-wrap'), list = wrap && wrap.querySelector('.how-list');
     if (!list) return;
     var n = list.querySelectorAll('[role=tab]').length;
     var st = ScrollTrigger.create({
-      trigger: wrap, start: 'top -4px', end: function () { return '+=' + innerHeight * 0.55 * (n - 1); }, pin: true,
+      trigger: wrap, start: 'top top', end: function () { return '+=' + innerHeight * 0.55 * (n - 1); }, pin: true,
       onUpdate: function (s) { var i = Math.min(n - 1, Math.floor(s.progress * n)); if (i !== list._i) list._go(i, false); }
     });
     list._click = function (i, focus) {
