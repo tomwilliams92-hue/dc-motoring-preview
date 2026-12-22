@@ -38,12 +38,12 @@
 --verm-l:#F0645A;--grey-2:#6F736F;--on-obs-mute:rgba(251,248,241,.72);--on-obs-line:rgba(251,248,241,.88);--on-green-mute:rgba(245,232,213,.88);--on-green-line:rgba(245,232,213,.2);
 --stone-g:url(../img/stone-green-tile.webp) center/700px 700px repeat var(--green);
 --stone-o:url(../img/stone-obsidian-tile.webp) center/700px 700px repeat var(--obs);
---canvas:#F3F0E9;--m:64px;--sec:64px;--hh:120px;--hh-s:88px;
+--canvas:#F3F0E9;--m:64px;--sec:64px;--hh:120px;--hh-s:120px;
 --ease:cubic-bezier(.16,1,.3,1);--ease-move:cubic-bezier(.65,0,.35,1);
 --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (max-width:1100px){:root{--m:48px}}
-@media (max-width:899px){:root{--m:24px;--sec:48px;--hh:88px;--hh-s:72px}}
+@media (max-width:899px){:root{--m:24px;--sec:48px;--hh:88px;--hh-s:88px}}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html.lenis,html.lenis body{height:auto}
@@ -99,7 +99,6 @@ transition:height .4s var(--ease),background-color .3s var(--ease),color .3s var
 .hdr.solid,.hdr:has(~ .sheet:not([hidden])){background:var(--paper);color:var(--ink);box-shadow:0 1px 0 rgba(17,21,19,.08)}
 .logo{display:block;flex:none}
 .logo img{height:96px;width:auto;transition:height .4s var(--ease)}
-.hdr.solid .logo img,.hdr:has(~ .sheet:not([hidden])) .logo img{height:68px}
 .logo .on-light,.hdr.solid .logo .on-dark,.hdr:has(~ .sheet:not([hidden])) .logo .on-dark{display:none}
 .hdr.solid .logo .on-light,.hdr:has(~ .sheet:not([hidden])) .logo .on-light{display:block}
 .hdr nav ul{display:flex;gap:32px;list-style:none;margin:0;padding:0}
@@ -117,7 +116,6 @@ transition:height .4s var(--ease),background-color .3s var(--ease),color .3s var
 @media (max-width:899px){
 .hdr{padding:0 12px 0 24px}
 .logo img{height:68px}
-.hdr.solid .logo img,.hdr:has(~ .sheet:not([hidden])) .logo img{height:56px}
 html.js .hdr nav{display:none}
 html.js .menu-btn{display:grid}
 html.no-js .hdr{position:absolute;height:auto;flex-wrap:wrap;padding:12px 24px}
@@ -566,7 +564,7 @@ transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="hdr">
-  <a class="logo" href="../" aria-label="DC Motoring home"><img class="on-dark" src="../img/logo-dark-480.webp" width="480" height="310" alt=""><img class="on-light" src="../img/logo-green-480.webp" width="480" height="310" alt=""></a>
+  <a class="logo" href="../" aria-label="DC Motoring home"><img class="on-dark" src="../img/logo-dark-480.webp" width="480" height="310" alt=""><img class="on-light" src="../img/logo-green-480.webp?v=2" width="480" height="310" alt=""></a>
   <nav aria-label="Main"><ul><li><a href="../#source">What I source</a></li><li><a href="../#how">How it works</a></li><li><a href="../about/" aria-current="page">About Dan</a></li><li><a href="../articles/">Articles</a></li><li><a href="../#faqs">FAQs</a></li><li><a class="nav-call" href="../#call">Contact</a></li></ul></nav>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><span></span></button>
 </header>
@@ -681,7 +679,7 @@ transform:translateX(-110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
   <div class="in">
     <div class="ftr-top">
       <div>
-        <img src="../img/logo-green-480.webp" width="480" height="310" alt="DC Motoring" loading="lazy">
+        <img src="../img/logo-green-480.webp?v=2" width="480" height="310" alt="DC Motoring" loading="lazy">
         <p>Chorley, Lancashire. Sourcing UK-wide.</p>
       </div>
       <div>
