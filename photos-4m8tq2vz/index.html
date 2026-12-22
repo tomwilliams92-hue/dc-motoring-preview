@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>DC Motoring: do these look like you?</title>
+<style>
+@font-face{font-family:Geist;src:url(../fonts/Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#111513;--body:#3B403D;--grey:#4A504C;--paper:#FBF8F1;--canvas:#F3F0E9;--line:#D6D1C6;--green:#0D2F1F;--tint:#ECF1ED;
+  --verm:#E34234;--verm-d:#C93A2E;--cream:#F5E8D5;--ok:#2F6B47;--bad:#B3261E;
+  --type:Geist,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;background:var(--canvas);color:var(--ink);font-family:var(--type);font-size:18px;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.narrow{max-width:680px}
+.wrap > .narrow{margin:0}
+.intro > *{max-width:680px}
+header.top{background:var(--green);color:#fff;border-bottom:3px solid var(--verm)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px}
+header.top b{font-size:18px;letter-spacing:.14em;font-weight:700} header.top span{font-size:15px;opacity:.85}
+h1{font-size:48px;line-height:1.05;font-weight:700;letter-spacing:-.02em;margin:48px 0 16px;color:var(--green)}
+h2{font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.01em;margin:48px 0 8px;color:var(--green)}
+.lead{font-size:20px;color:var(--body);margin:0 0 24px}
+p,li{text-wrap:pretty}
+.sub{color:var(--body);margin:0 0 24px}
+.listen{display:flex;align-items:center;gap:12px;font:inherit;font-size:17px;font-weight:600;min-height:48px;padding:0 16px 0 8px;margin:0 0 24px;border:2px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);cursor:pointer;transition:border-color .2s}
+.listen:hover,.listen:focus-visible{border-color:var(--green);outline:none}
+.listen i{width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px}
+.notes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.notes li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 48px;position:relative;color:var(--body);font-size:17px}
+.notes li b{color:var(--ink)}
+.notes li::before{content:"";position:absolute;left:16px;top:19px;width:16px;height:10px;border-left:3px solid var(--green);border-bottom:3px solid var(--green);transform:rotate(-45deg)}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.five{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:8px;display:flex;flex-direction:column;
+  opacity:0;transform:translateY(12px);transition:opacity .5s var(--ease),transform .5s var(--ease),border-color .2s}
+.card.in{opacity:1;transform:none}
+.card.pick{border:2px solid var(--green)}
+.shot{position:relative;display:block;border-radius:12px;overflow:hidden;isolation:isolate;background:#ddd;aspect-ratio:3/4}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.shot:hover img{transform:scale(1.02)}
+.tag{position:absolute;left:8px;top:8px;background:var(--green);color:#fff;font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px;display:flex;align-items:center;gap:8px}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--verm-l,#F0645A)}
+.zoom{position:absolute;right:8px;bottom:8px;background:rgba(11,13,12,.72);color:#fff;font-size:14px;padding:4px 12px;border-radius:999px}
+.body{padding:16px 8px 8px;display:flex;flex-direction:column;gap:12px;flex:1}
+.body h3{margin:0;font-size:20px;line-height:1.25;font-weight:700}
+.body h3 small{display:block;font-size:16px;font-weight:400;color:var(--grey);margin-top:4px}
+.why{margin:0;font-size:16px;color:var(--body)}
+fieldset{border:0;margin:0;padding:0}
+legend{font-size:15px;font-weight:600;margin:0 0 8px;padding:0}
+.seg{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:4px;background:var(--canvas);border-radius:12px;padding:4px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:4px 6px;border-radius:8px;font-size:15px;white-space:nowrap;font-weight:600;color:var(--ink);transition:background .2s,color .2s}
+.seg input:hover + span{background:#fff}
+.seg input:checked + span{background:var(--green);color:#fff}
+.seg input[value="Not me"]:checked + span{background:var(--verm-d)}
+.seg input:focus-visible + span{outline:3px solid var(--verm);outline-offset:1px}
+textarea{font:inherit;font-size:17px;width:100%;min-height:80px;padding:12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);resize:vertical}
+textarea::placeholder{color:#5A5F5B;opacity:1}
+textarea:focus{outline:none;border-color:var(--green)}
+.send{background:var(--paper);border:2px solid var(--green);border-radius:20px;padding:24px 16px;display:flex;flex-direction:column}
+.send #overall{flex:1;min-height:120px}
+.send h2{margin:0 0 8px;font-size:26px}
+label.f{display:block;font-size:16px;font-weight:600;margin:16px 0 8px}
+.count{font-size:16px;color:var(--grey);margin:12px 0 16px}
+.go{font:inherit;font-size:18px;font-weight:700;width:100%;min-height:60px;margin:0;border:0;border-radius:14px;background:var(--green);color:#fff;cursor:pointer;transition:background .2s}
+.go:hover{background:#17402c}
+.go.alt{background:#fff;color:var(--green);border:2px solid var(--green);margin-top:12px;font-size:17px;min-height:52px}
+.go:focus-visible{outline:3px solid var(--verm);outline-offset:3px}
+.status{font-size:17px;font-weight:700;margin:16px 0 0} .status:empty{display:none}
+.status.ok{color:var(--ok)} .status.bad{color:var(--bad)}
+.after{display:none;margin-top:12px;padding:16px;border-radius:12px;background:var(--tint);font-size:17px}
+.after.on{display:block}
+.copy{font:inherit;font-size:17px;font-weight:700;margin-top:12px;min-height:48px;padding:0 16px;border:2px solid var(--ok);border-radius:12px;background:#fff;color:var(--ok);cursor:pointer}
+footer{font-size:16px;color:var(--grey);padding:8px 0 48px}
+@media (max-width:899px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:599px){
+  body{font-size:17px} .wrap{padding:0 16px} h1{font-size:36px;margin-top:32px} h2{font-size:26px;margin-top:40px}
+  .lead{font-size:18px} .grid,.grid.five{grid-template-columns:1fr;gap:16px}
+  header.top span{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){.card{opacity:1;transform:none;transition:none}.shot img{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><b>DC MOTORING</b><span>From Tom at Tomoni</span></div></header>
+<main>
+  <div class="wrap intro">
+    <h1>Do these look like you?</h1>
+    <p class="lead">These are the first test photos, made by AI from the pictures you sent me. Before I make the full set for the website, I want to check they actually look like you. Be honest. It only helps.</p>
+    <button type="button" class="listen" id="listen"><i aria-hidden="true">▶</i><span>Listen to this page</span></button>
+    <ul class="notes">
+      <li><b>Small details will be tidied.</b> The little logos on the jumpers, number plates, badges and any writing are made up by the AI. I take those out of every photo we keep.</li>
+      <li><b>Nothing is used without your OK.</b> No photo goes on the website, Google or social media until you've said yes to it.</li>
+      <li><b>No ties, ever.</b> Dark smart casual only, as you asked.</li>
+    </ul>
+  </div>
+
+  <div class="wrap">
+    <div class="narrow"><h2>My picks: closest to you</h2>
+    <p class="sub">I think these three have the best likeness. Tell me if you agree.</p></div>
+    <div class="grid" id="picks"></div>
+
+    <div class="narrow"><h2>The other five</h2>
+    <p class="sub">I think these are a bit further off, mainly the face and hair. Tell me if you see it differently.</p></div>
+    <div class="grid five" id="rest">
+<section class="send" id="send">
+      <h2>Send to Tom</h2>
+      <p class="sub" style="margin:0">Answer as many as you like. Even one or two helps.</p>
+      <label class="f" for="overall">Anything else? Hair, beard, build, clothes, or the cars and places you'd like to be shown with</label>
+      <textarea id="overall" rows="4" placeholder="For example: hair's a bit too long, I'd never wear a quarter-zip, more Range Rovers"></textarea>
+      <p class="count" id="count">No answers yet.</p>
+      <button type="button" class="go" id="go">Send on WhatsApp</button>
+      <button type="button" class="go alt" id="mail">Or send by email</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <div class="after" id="after">If nothing opened, press Copy, then paste it into a WhatsApp to Tom or an email to <b>tom@withtomoni.com</b>.<br>
+        <button type="button" class="copy" id="copy">Copy my feedback</button></div>
+    </section>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <footer style="padding-top:32px">Your answers are kept on this phone or computer until you send them, so you can come back to it. Questions? WhatsApp Tom any time.</footer>
+  </div>
+</main>
+<script>
+const PHOTOS = [
+  {n:3, pick:1, t:"On the phone", s:"Mountain road, old-shape Defender", alt:"AI test photo of Dan on the phone beside a green Defender on a mountain road"},
+  {n:5, pick:1, t:"With a 911", s:"Private driveway, looking at the camera", alt:"AI test photo of Dan in a navy jumper beside a Porsche 911 on a driveway"},
+  {n:7, pick:1, t:"Reading his phone", s:"Mountain road, old-shape Defender", alt:"AI test photo of Dan reading his phone beside a Defender on a mountain road"},
+  {n:1, t:"With a 911", s:"Private driveway, looking at the camera", alt:"AI test photo of Dan beside a Porsche 911 on a driveway"},
+  {n:2, t:"Torch on the paint", s:"Prestige forecourt", alt:"AI test photo of Dan checking a car's paintwork with a torch on a forecourt"},
+  {n:4, t:"Checking a tyre", s:"Garage", alt:"AI test photo of Dan crouched checking a tyre in a garage"},
+  {n:6, t:"Torch on the paint", s:"Prestige forecourt", alt:"AI test photo of Dan checking paintwork with a torch on a forecourt"},
+  {n:8, t:"Checking a tyre", s:"Garage", alt:"AI test photo of Dan checking a tyre in a garage"}
+];
+const OPTS = ["Looks like me","Close","Not me"];
+const KEY = "dc-photos-feedback-v1";
+const SAY = "Do these look like you? These are the first test photos, made by AI from the pictures you sent me. Before I make the full set for the website, I want to check they actually look like you. Small details like the logos on the jumpers, number plates and badges are made up by the AI, and I take those out of every photo we keep. Nothing is used without your OK. And no ties, ever. Photos 3, 5 and 7 are my picks, I think they look most like you. Under each photo, tap Looks like me, Close, or Not me, and add a comment if something's off. Then press Send on WhatsApp at the bottom, and it sends your answers to me on WhatsApp.";
+const $ = s => document.querySelector(s);
+const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+
+function card(p){
+  const id = "p" + p.n, src = "img/d0" + p.n;
+  const el = document.createElement("article");
+  el.className = "card" + (p.pick ? " pick" : "");
+  el.innerHTML =
+    '<a class="shot" href="' + src + '-1200.jpg" target="_blank" rel="noopener">' +
+      '<img src="' + src + '-720.jpg" srcset="' + src + '-720.jpg 720w, ' + src + '-1200.jpg 1200w" sizes="(max-width:599px) 100vw, (max-width:899px) 50vw, 360px" width="720" height="960" alt="' + p.alt + '" loading="' + (p.pick ? "eager" : "lazy") + '">' +
+      (p.pick ? '<span class="tag">Tom’s pick</span>' : '') +
+      '<span class="zoom">Tap to see it bigger</span></a>' +
+    '<div class="body"><h3>Photo ' + p.n + ': ' + p.t + '<small>' + p.s + '</small></h3>' +
+    '<fieldset><legend>Does this look like you?</legend><div class="seg">' +
+      OPTS.map(o => '<label><input type="radio" name="' + id + '" value="' + o + '"><span>' + o + '</span></label>').join("") +
+    '</div></fieldset>' +
+    '<textarea id="' + id + 'c" rows="2" aria-label="Comments on photo ' + p.n + '" placeholder="What’s off? Face, hair, beard, build…"></textarea></div>';
+  const s = saved[id] || {};
+  if (s.v) { const r = el.querySelector('input[value="' + s.v + '"]'); if (r) r.checked = true; }
+  if (s.c) el.querySelector("textarea").value = s.c;
+  return el;
+}
+PHOTOS.forEach(p => p.pick ? $("#picks").appendChild(card(p)) : $("#rest").insertBefore(card(p), $("#send")));
+if (saved.overall) $("#overall").value = saved.overall;
+
+function collect(){
+  const data = {}; let lines = [], n = 0;
+  PHOTOS.forEach(p => {
+    const id = "p" + p.n;
+    const v = (document.querySelector('input[name="' + id + '"]:checked') || {}).value || "";
+    const c = document.getElementById(id + "c").value.trim();
+    data[id] = {v, c};
+    if (v || c) { n++; lines.push("Photo " + p.n + (p.pick ? " (your pick)" : "") + ": " + (v || "no answer") + (c ? ". " + c : "")); }
+  });
+  data.overall = $("#overall").value.trim();
+  localStorage.setItem(KEY, JSON.stringify(data));
+  return {data, lines, n};
+}
+function refresh(){
+  const {n, data} = collect();
+  $("#count").textContent = n ? n + " of 8 photos answered" + (data.overall ? ", plus your other comments." : ".") : (data.overall ? "Your other comments are ready to send." : "No answers yet.");
+}
+document.addEventListener("input", refresh); document.addEventListener("change", refresh); refresh();
+
+let text = "";
+function ready(){
+  const {lines, data} = collect(), st = $("#status");
+  if (!lines.length && !data.overall) { st.className = "status bad"; st.textContent = "Answer at least one photo first, or write something in the box above."; return false; }
+  text = ["Dan's feedback on the AI test photos", ""].concat(lines, data.overall ? ["", "Anything else: " + data.overall] : []).join("\n");
+  return true;
+}
+function done(where){
+  const st = $("#status");
+  st.className = "status ok"; st.textContent = where + " should open with your feedback in it. Press Send there.";
+  $("#after").classList.add("on");
+}
+$("#go").addEventListener("click", () => { if (!ready()) return; window.open("https://wa.me/447971512158?text=" + encodeURIComponent(text), "_blank", "noopener"); done("WhatsApp"); });
+$("#mail").addEventListener("click", () => { if (!ready()) return; location.href = "mailto:tom@withtomoni.com?subject=" + encodeURIComponent("AI photos: my feedback") + "&body=" + encodeURIComponent(text); done("Your email"); });
+$("#copy").addEventListener("click", async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText(text); b.textContent = "Copied ✓"; }
+  catch (err) { const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); b.textContent = "Copied ✓"; } catch (x) {} t.remove(); }
+});
+$("#listen").addEventListener("click", () => {
+  if (!("speechSynthesis" in window)) return;
+  if (speechSynthesis.speaking) { speechSynthesis.cancel(); $("#listen span").textContent = "Listen to this page"; return; }
+  const u = new SpeechSynthesisUtterance(SAY), v = speechSynthesis.getVoices().find(v => v.lang === "en-GB");
+  if (v) u.voice = v; u.lang = "en-GB"; u.rate = .95;
+  u.onend = () => { $("#listen span").textContent = "Listen to this page"; };
+  $("#listen span").textContent = "Stop"; speechSynthesis.speak(u);
+});
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.08}) : null;
+document.querySelectorAll(".card").forEach((c, i) => { c.style.transitionDelay = (i % 3) * 60 + "ms"; io ? io.observe(c) : c.classList.add("in"); });
+</script>
+</body>
+</html>
