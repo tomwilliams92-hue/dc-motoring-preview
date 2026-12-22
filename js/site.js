@@ -30,8 +30,23 @@ var DC = { still: window.matchMedia('(prefers-reduced-motion: reduce)'), lenis: 
 (function () {
   var els = document.querySelectorAll('.rv, .mr, .wipe');
   if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('seen'); }); return; }
+  // A photo wipes in once it has arrived, so its space is never left empty by a wipe that ran over nothing.
+  // Two seconds is the longest it waits.
+  function show(el) {
+    var img = el.classList.contains('wipe') && el.querySelector('img');
+    if (!img || img.complete) { el.classList.add('seen'); return; }
+    var done = function () { el.classList.add('seen'); };
+    img.addEventListener('load', done, { once: true });
+    img.addEventListener('error', done, { once: true });
+    setTimeout(done, 2000);
+  }
+  // Fetch each picture about two screens before it is reached (phones start lazy pictures late).
+  var ahead = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.loading = 'eager'; ahead.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px 1600px 0px' });
+  document.querySelectorAll('img[loading="lazy"]').forEach(function (img) { ahead.observe(img); });
   var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } });
+    es.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -10% 0px' });
   els.forEach(function (el) { io.observe(el); });
 })();
