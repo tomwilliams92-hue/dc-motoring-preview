@@ -373,3 +373,24 @@ var DC = { still: window.matchMedia('(prefers-reduced-motion: reduce)'), lenis: 
 
   addEventListener('load', function () { ScrollTrigger.refresh(); });
 })();
+(function(){
+  var rm=window.matchMedia('(prefers-reduced-motion: reduce)');
+  function pulse(m){m.classList.remove('tms-hit');void m.offsetWidth;m.classList.add('tms-hit')}
+  function wake(m){
+    if(rm.matches||m.classList.contains('tms-go'))return;
+    m.classList.add('tms-go');pulse(m);
+    setTimeout(function(){m.classList.remove('tms-go')},2000);
+  }
+  [].forEach.call(document.querySelectorAll('.tms:not(.tms-still)'),function(m){
+    var z=m.closest('.tmc,.pane,figure')||m;
+    z.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')wake(m)});
+    z.addEventListener('focus',function(){if(z.matches(':focus-visible'))wake(m)});
+    z.addEventListener('click',function(e){
+      if(rm.matches)return;
+      if(m.classList.contains('tms-go'))pulse(m);else wake(m);
+    });
+    if('IntersectionObserver' in window&&z.matches('.tmc,.pane')){
+      new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setTimeout(function(){wake(m)},350)})},{threshold:1}).observe(m);
+    }
+  });
+})();
