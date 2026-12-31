@@ -66,7 +66,7 @@ p{margin:0}
 h1,h2,h3{margin:0;font-weight:600;color:var(--fg)}
 :is(h1,h2,.count b){font-size:clamp(40px,5.4vw,80px);line-height:.98;letter-spacing:-.04em}
 h2{text-wrap:balance}
-.sec-l{margin:0 0 8px;color:var(--acc);font:500 15px/22px var(--sans)}
+.sec-l{margin:0 0 8px;color:var(--acc-t);font:500 15px/22px var(--sans)}
 h2 .t2{color:var(--fg2)}
 :is(h3,.card b,.sheet a,.t-title){font-size:24px;line-height:26px;letter-spacing:-.03em;font-weight:600}
 :is(.lbl,.note,.small,.get .lbl,.ftr p,.ftr li,.f label,.f legend,.art-meta,.ar-meta,.ar-draft,.form-foot p){font:500 15px/22px var(--sans)}
@@ -104,7 +104,7 @@ transition:height .4s var(--ease),background-color .3s var(--ease),color .3s var
 .logo .on-light,.hdr.solid .logo .on-dark,.hdr:has(~ .sheet:not([hidden])) .logo .on-dark{display:none}
 .hdr.solid .logo .on-light,.hdr:has(~ .sheet:not([hidden])) .logo .on-light{display:block}
 .hdr nav ul{display:flex;gap:32px;list-style:none;margin:0;padding:0}
-.hdr nav a{min-height:44px;display:inline-flex;align-items:center;opacity:.82;text-decoration:none;transition:opacity .2s}
+.hdr nav a{min-height:44px;display:inline-flex;align-items:center;opacity:.9;text-decoration:none;transition:opacity .2s}
 .hdr nav a:hover,.hdr nav a[aria-current]{opacity:1}
 .menu-btn{display:none;width:44px;height:44px;border:0;border-radius:8px;background:transparent;cursor:pointer;place-items:center}
 .menu-btn span{position:relative;display:block;width:16px;height:1.5px;background:currentColor;box-shadow:0 -5px 0 currentColor,0 5px 0 currentColor;transition:transform .3s var(--ease),box-shadow .2s}
@@ -126,7 +126,7 @@ html.no-js .hdr nav ul{flex-wrap:wrap;gap:0 16px}
 .hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--obs);color:var(--cream)}
 .hero-media{position:absolute;inset:0}
 .hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform-origin:50% 58%}
-.hero-media::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 62% 58% at 0% 42%,rgba(11,13,12,.74),rgba(11,13,12,.5) 55%,rgba(11,13,12,0) 100%),linear-gradient(to bottom,rgba(11,13,12,.68),rgba(11,13,12,.32) 32%,rgba(11,13,12,0) 54%)}
+.hero-media::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 62% 58% at 0% 42%,rgba(11,13,12,.74),rgba(11,13,12,.5) 55%,rgba(11,13,12,0) 100%),linear-gradient(to bottom,rgba(11,13,12,.76),rgba(11,13,12,.32) 32%,rgba(11,13,12,0) 54%)}
 .hero-scrim{position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(to top,rgba(11,13,12,.66),rgba(11,13,12,0));pointer-events:none}
 .hero-in{position:absolute;inset:0;z-index:2;padding:calc(var(--hh) + 32px) var(--m) 48px;display:flex;flex-direction:column;justify-content:space-between}
 .hero h1,.hero .lede,.hero-sub{color:var(--cream)}
@@ -186,8 +186,8 @@ box-shadow:inset 0 0 0 1px var(--line);transition:opacity .2s,background-color .
 .card .ph{height:min(560px,62svh);aspect-ratio:var(--ar,4/5);max-width:calc(100vw - 2*var(--m) - 48px);border-radius:14px;overflow:hidden;position:relative;background:var(--card)}
 .card img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .card:hover img{transform:scale(1.03)}
-.card figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px;border-radius:0 0 14px 14px;background:linear-gradient(to top,rgba(11,13,12,.72),transparent);color:var(--paper);display:flex;flex-direction:column;gap:4px}
-.card figcaption .lbl{color:var(--paper);opacity:.8}
+.card figcaption{position:absolute;left:0;right:0;bottom:0;padding:64px 24px 24px;border-radius:0 0 14px 14px;background:linear-gradient(to top,rgba(11,13,12,.84),rgba(11,13,12,.66) 64%,transparent);color:var(--paper);display:flex;flex-direction:column;gap:4px}
+.card figcaption .lbl{color:var(--paper);opacity:.9}
 .card figcaption span:last-child{max-width:40ch;opacity:.9}
 .rail-foot{display:flex;align-items:center;gap:24px;margin-top:32px}
 .rail-bar{flex:1;height:2px;background:var(--line);overflow:hidden}
@@ -286,7 +286,6 @@ html.js .how .tp:not(.on){position:absolute;inset:0 0 auto}
 .how-p .ph{aspect-ratio:4/3}
 .how-p .big{left:16px;font-size:72px}
 .how-p h3{font-size:24px;line-height:28px;text-wrap:balance}
-.card figcaption{padding-top:48px;background:linear-gradient(to top,rgba(11,13,12,.82),rgba(11,13,12,.6) 60%,transparent)}
 .how-p p{font-size:17px;line-height:26px}
 .get{margin-top:8px}
 }
